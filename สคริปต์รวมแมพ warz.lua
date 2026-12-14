@@ -1,12 +1,4170 @@
---[[
- .____                  ________ ___.    _____                           __                
- |    |    __ _______   \_____  \\_ |___/ ____\_ __  ______ ____ _____ _/  |_  ___________ 
- |    |   |  |  \__  \   /   |   \| __ \   __\  |  \/  ___// ___\\__  \\   __\/  _ \_  __ \
- |    |___|  |  // __ \_/    |    \ \_\ \  | |  |  /\___ \\  \___ / __ \|  | (  <_> )  | \/
- |_______ \____/(____  /\_______  /___  /__| |____//____  >\___  >____  /__|  \____/|__|   
-         \/          \/         \/    \/                \/     \/     \/                   
-          \_Welcome to LuaObfuscator.com   (Alpha 0.10.9) ~  Much Love, Ferib 
+-- [PROSCRIPT HUB - UNIVERSAL ALL-MAP EDITION V8 (PC & MOBILE OPTIMIZED - ZERO LAG + STEALTH ESP + X-RAY)]
+-- 1. Keyless Standalone Execution: Runs immediately across all Roblox maps on both PC and Mobile.
+-- 2. Mobile & PC Smooth UI Engine: Adaptive UIScale with off-screen viewport clamping, touch-friendly controls, snappy tweens, and zero-stutter event-driven hooks.
+-- 3. Zero-Lag ESP & Scanner Architecture:
+--    - 0% CPU idle when ESP is disabled (instant early-exit in Heartbeat & Scanner).
+--    - Dirty-flag property caching & pre-allocated Vector3 constants (eliminates GC spikes & redundant C++ bridge calls).
+--    - Event-driven Name Spoofer & Jump Binder (no heavy Descendant loops every 0.25s).
+-- 4. Zero-Workspace-Footprint Stealth ESP + Streaming Wall X-Ray + Deadzone Anti-Jitter Lock.
 
-]]--
+-- Services
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+local RunService = game:GetService("RunService")
+local Lighting = game:GetService("Lighting")
+local Workspace = game:GetService("Workspace")
+local CoreGui = game:GetService("CoreGui")
+local VirtualUser = game:GetService("VirtualUser")
+local HttpService = game:GetService("HttpService")
+local TeleportService = game:GetService("TeleportService")
 
-local v0=game:GetService("Players");local v1=game:GetService("TweenService");local v2=game:GetService("UserInputService");local v3=game:GetService("RunService");local v4=game:GetService("Lighting");local v5=game:GetService("Workspace");local v6=game:GetService("CoreGui");local v7=game:GetService("VirtualUser");local v8=game:GetService("HttpService");local v9=game:GetService("TeleportService");local v10=v0.LocalPlayer or v0.PlayerAdded:Wait() ;local v11=v10:WaitForChild("PlayerGui");local v12=v5.CurrentCamera;local v13=v2.TouchEnabled;local v14=math.floor;local v15=math.clamp;local v16=math.min;local v17=math.max;local v18=math.abs;local v19=math.sqrt;local v20=math.atan2;local v21=math.deg;local v22=math.cos;local v23=math.sin;local v24=tick;local v25=string.lower;local v26=string.find;local v27=string.sub;local v28=string.gsub;local v29=string.format;local v30=table.insert;local v31=table.clear;local v32=table.sort;local v33=((type(gethui)=="function") and gethui) or nil ;local v34=((type(writefile)=="function") and writefile) or nil ;local v35=((type(readfile)=="function") and readfile) or nil ;local v36=((type(isfile)=="function") and isfile) or nil ;local v37=((type(isfolder)=="function") and isfolder) or nil ;local v38=((type(makefolder)=="function") and makefolder) or nil ;local v39=((type(setclipboard)=="function") and setclipboard) or ((type(toclipboard)=="function") and toclipboard) or nil ;local v40=((type(hookmetamethod)=="function") and hookmetamethod) or nil ;local v41=((type(hookfunction)=="function") and hookfunction) or nil ;local v42=((type(getnamecallmethod)=="function") and getnamecallmethod) or nil ;local v43=((type(checkcaller)=="function") and checkcaller) or function() return false;end ;local v44=((type(newcclosure)=="function") and newcclosure) or function(v359) return v359;end ;local v45=((type(getcustomasset)=="function") and getcustomasset) or ((type(getsynasset)=="function") and getsynasset) or nil ;local function v46() local v360=732 -(16 + 716) ;local v361;local v362;while true do if (v360==(1 -0)) then if (v361 and v362) then return v362;end return v11;end if (v360==(97 -(11 + 86))) then if v33 then local v1839=0;local v1840;local v1841;while true do if (v1839==(0 -0)) then v1840,v1841=pcall(v33);if (v1840 and v1841) then return v1841;end break;end end end v361,v362=pcall(function() local v1693=Instance.new("Folder");v1693.Parent=v6;v1693:Destroy();return v6;end);v360=286 -(175 + 110) ;end end end local v47={};local function v48() for v1095,v1096 in pairs(v47) do if (v1095 and v1095.Parent) then pcall(function() v1095.LocalTransparencyModifier=0 -0 ;end);end end v31(v47);end local function v49() local v363=0 -0 ;local v364;while true do if (v363==1) then if _G.ProScriptDrawings then for v1916,v1917 in ipairs(_G.ProScriptDrawings) do pcall(function() local v1994=1796 -(503 + 1293) ;while true do if (v1994==0) then v1917.Visible=false;v1917:Remove();break;end end end);end end _G.ProScriptDrawings={};v48();v364={v11};v363=2 + 0 ;end if ((1063 -(810 + 251))==v363) then if v33 then pcall(function() v30(v364,v33());end);end v30(v364,v6);for v1696,v1697 in ipairs(v364) do pcall(function() if (v1697 and v1697:FindFirstChild("ProScriptHub")) then v1697.ProScriptHub:Destroy();end end);end pcall(function() if v5:FindFirstChild("ProScriptHLContainer") then v5.ProScriptHLContainer:Destroy();end end);v363=3;end if (v363==(0 + 0)) then pcall(function() v3:UnbindFromRenderStep("ProScriptMovementOverride");end);pcall(function() v3:UnbindFromRenderStep("ProScriptESPRender");end);if _G.ProScriptConnections then for v1918,v1919 in ipairs(_G.ProScriptConnections) do pcall(function() v1919:Disconnect();end);end end _G.ProScriptConnections={};v363=1;end if (v363==3) then if v4:FindFirstChild("ProScriptBlur") then v4.ProScriptBlur:Destroy();end if v4:FindFirstChild("ProScriptNightVision") then v4.ProScriptNightVision:Destroy();end break;end end end v49();local v50=_G.ProScriptConnections;local function v51(v365) v30(v50,v365);return v365;end local v52=v46();local v53={ESPMaster=false,ESPChams=true,ESPWallXRay=false,ESPBox2D=true,ESPSilhouette=false,ESPRadar=false,ESPTeamCheck=false,ESPUseTeamColor=false,ESPRainbow=false,ESPColorHex="3EEB82",ESPThickness=1 + 1 ,ESPTracer=false,ESPTracerOrigin="ล่างจอ",ESPNameDist=true,ESPWeapon=true,ESPHealth=true,ESPHeadDot=false,ESPLookLine=false,ESPItems=false,ESPZombies=false,ESPExtras=false,ESPMaxDist=1803 + 197 ,SpeedBoost=false,WalkSpeed=571 -(43 + 490) ,SpeedMethod="ผสม (แนะนำ)",FastSlide=false,SlideSpeed=68,FastCar=false,CarSpeed=858 -(711 + 22) ,HighJump=false,JumpPower=328 -243 ,InfiniteJump=false,FlyMode=false,FlySpeed=915 -(240 + 619) ,Noclip=false,FullBright=false,NightVision=false,NoFog=false,UnlockSkins=false,NeonWeapon=false,CharacterAura=false,ReduceEffects=false,LowGraphics=false,FPSBoost=false,AntiBan=true,AntiServerHop=true,HideNameAdmin=true,SpoofedName="Player_Anon",AntiAFK=true,UIBlur=false,UITransparency=0.04 + 0 ,ThemePreset="เขียวมรกต",UIFontScale=100};local v54=Color3.fromHex(v53.ESPColorHex);local v55={["เขียวมรกต"]={Background=Color3.fromRGB(20 -7 ,18,15),Sidebar=Color3.fromRGB(17,24,2 + 18 ),ColumnBg=Color3.fromRGB(1764 -(1344 + 400) ,434 -(255 + 150) ,19 + 5 ),CardBg=Color3.fromRGB(14 + 12 ,162 -124 ,100 -69 ),CardStroke=Color3.fromRGB(40,64,1788 -(404 + 1335) ),AccentLight=Color3.fromRGB(72,232,540 -(183 + 223) ),AccentDark=Color3.fromRGB(38,235 -41 ,65 + 33 ),Stroke=Color3.fromRGB(18 + 30 ,423 -(10 + 327) ,62),TextPrimary=Color3.fromRGB(242,252,245),TextSecondary=Color3.fromRGB(117 + 51 ,540 -(118 + 220) ,60 + 118 )},["เขียวซอฟต์"]={Background=Color3.fromRGB(471 -(108 + 341) ,15 + 17 ,109 -83 ),Sidebar=Color3.fromRGB(1520 -(711 + 782) ,76 -36 ,33),ColumnBg=Color3.fromRGB(500 -(270 + 199) ,15 + 31 ,37),CardBg=Color3.fromRGB(38,56,46),CardStroke=Color3.fromRGB(54,1901 -(580 + 1239) ,196 -130 ),AccentLight=Color3.fromRGB(88 + 4 ,9 + 233 ,66 + 84 ),AccentDark=Color3.fromRGB(124 -76 ,127 + 77 ,1275 -(645 + 522) ),Stroke=Color3.fromRGB(64,1892 -(1010 + 780) ,79 + 0 ),TextPrimary=Color3.fromRGB(246,1214 -959 ,249),TextSecondary=Color3.fromRGB(185,638 -420 ,195)},["น้ำเงินไซเบอร์"]={Background=Color3.fromRGB(1848 -(1045 + 791) ,40 -24 ,36 -12 ),Sidebar=Color3.fromRGB(521 -(351 + 154) ,1596 -(1281 + 293) ,33),ColumnBg=Color3.fromRGB(285 -(28 + 238) ,57 -31 ,1598 -(1381 + 178) ),CardBg=Color3.fromRGB(24 + 1 ,28 + 6 ,22 + 28 ),CardStroke=Color3.fromRGB(38,186 -132 ,42 + 38 ),AccentLight=Color3.fromRGB(538 -(381 + 89) ,165 + 20 ,173 + 82 ),AccentDark=Color3.fromRGB(61 -25 ,1298 -(1074 + 82) ,493 -268 ),Stroke=Color3.fromRGB(1830 -(214 + 1570) ,1525 -(990 + 465) ,45 + 63 ),TextPrimary=Color3.fromRGB(105 + 135 ,248,248 + 7 ),TextSecondary=Color3.fromRGB(165,190,865 -645 )},["ม่วงนีออน"]={Background=Color3.fromRGB(1743 -(1668 + 58) ,639 -(512 + 114) ,62 -38 ),Sidebar=Color3.fromRGB(47 -24 ,18,33),ColumnBg=Color3.fromRGB(28,22,139 -99 ),CardBg=Color3.fromRGB(17 + 19 ,28,52),CardStroke=Color3.fromRGB(58,9 + 35 ,74 + 10 ),AccentLight=Color3.fromRGB(640 -450 ,2104 -(109 + 1885) ,1724 -(1269 + 200) ),AccentDark=Color3.fromRGB(277 -132 ,883 -(98 + 717) ,225),Stroke=Color3.fromRGB(900 -(802 + 24) ,54,110),TextPrimary=Color3.fromRGB(248,416 -174 ,255),TextSecondary=Color3.fromRGB(195,221 -46 ,33 + 189 )},["แดงดาร์ก"]={Background=Color3.fromRGB(17 + 5 ,3 + 10 ,4 + 11 ),Sidebar=Color3.fromRGB(83 -53 ,56 -39 ,20),ColumnBg=Color3.fromRGB(13 + 23 ,9 + 11 ,24),CardBg=Color3.fromRGB(46,22 + 4 ,23 + 8 ),CardStroke=Color3.fromRGB(76,19 + 21 ,48),AccentLight=Color3.fromRGB(255,1521 -(797 + 636) ,102),AccentDark=Color3.fromRGB(1043 -828 ,1667 -(1427 + 192) ,23 + 41 ),Stroke=Color3.fromRGB(222 -126 ,44 + 4 ,27 + 31 ),TextPrimary=Color3.fromRGB(255,568 -(192 + 134) ,244),TextSecondary=Color3.fromRGB(1496 -(316 + 960) ,172,101 + 79 )}};local v56={Background=v55["เขียวมรกต"].Background,Sidebar=v55["เขียวมรกต"].Sidebar,ColumnBg=v55["เขียวมรกต"].ColumnBg,CardBg=v55["เขียวมรกต"].CardBg,CardStroke=v55["เขียวมรกต"].CardStroke,AccentLight=v55["เขียวมรกต"].AccentLight,AccentDark=v55["เขียวมรกต"].AccentDark,Stroke=v55["เขียวมรกต"].Stroke,TextPrimary=v55["เขียวมรกต"].TextPrimary,TextSecondary=v55["เขียวมรกต"].TextSecondary,DangerBg=Color3.fromRGB(50 + 14 ,21 + 1 ,106 -78 ),DangerHover=Color3.fromRGB(771 -(83 + 468) ,1854 -(1202 + 604) ,60),DangerStroke=Color3.fromRGB(235,350 -275 ,141 -56 ),DangerIcon=Color3.fromRGB(706 -451 ,430 -(45 + 280) ,115)};local v57="ProScriptHub_Configs";local v58=v57   .. "/Universal_V8_Config.json" ;local function v59() if  not v34 then return false;end local v366=pcall(function() if (v37 and v38 and  not v37(v57)) then v38(v57);end local v1097=v8:JSONEncode(v53);v34(v58,v1097);end);return v366;end local function v60() local v367=0 + 0 ;local v368;local v369;while true do if (v367==(1 + 0)) then if (v368 and (type(v369)=="table")) then for v1920,v1921 in pairs(v369) do if ((v53[v1920]~=nil) and (type(v53[v1920])==type(v1921))) then v53[v1920]=v1921;end end if (v53.ESPTracerOrigin=="ล่างตัว") then v53.ESPTracerOrigin="ล่างจอ";end if (v53.ESPTracerOrigin=="กลางตัว") then v53.ESPTracerOrigin="กลางจอ";end pcall(function() v54=Color3.fromHex(v53.ESPColorHex);end);return true;end return false;end if (0==v367) then if  not (v35 and v36) then return false;end v368,v369=pcall(function() local v1698=0 + 0 ;while true do if (v1698==(0 + 0)) then if v36(v58) then return v8:JSONDecode(v35(v58));end return nil;end end end);v367=1 + 0 ;end end end v60();local v61={{Name="เขียว",Hex="3EEB82",Color=Color3.fromRGB(1973 -(340 + 1571) ,93 + 142 ,1902 -(1733 + 39) )},{Name="เหลือง",Hex="FFD741",Color=Color3.fromRGB(700 -445 ,1249 -(125 + 909) ,2013 -(1096 + 852) )},{Name="แดง",Hex="FF4650",Color=Color3.fromRGB(255,70,114 -34 )},{Name="ฟ้า",Hex="37C3FF",Color=Color3.fromRGB(54 + 1 ,707 -(409 + 103) ,255)},{Name="ม่วง",Hex="B969FF",Color=Color3.fromRGB(185,200 -(51 + 44) ,255)},{Name="ชมพู",Hex="FF69C3",Color=Color3.fromRGB(1572 -(1114 + 203) ,105,195)},{Name="ส้ม",Hex="FF9132",Color=Color3.fromRGB(56 + 199 ,81 + 64 ,713 -(174 + 489) )},{Name="ขาว",Hex="FFFFFF",Color=Color3.fromRGB(664 -409 ,255,2160 -(830 + 1075) )}};local v62={FontHeading=Enum.Font.GothamBlack,FontBold=Enum.Font.GothamBold,FontMedium=Enum.Font.GothamMedium,TitleSize=541 -(303 + 221) ,SubTitleSize=1281 -(231 + 1038) ,SectionHeader=15,TabText=12 + 2 ,ItemTitle=1176 -(171 + 991) ,ItemDesc=12,ControlText=49 -37 ,ProfileTitle=34 -21 ,ProfileSub=11};local v63=TweenInfo.new(0.15,Enum.EasingStyle.Quad,Enum.EasingDirection.Out);local v64=TweenInfo.new(0.09 -0 ,Enum.EasingStyle.Quad,Enum.EasingDirection.Out);local function v65(v370,v371,v372) if ( not v370 or  not v370.Parent) then return nil;end local v373=v1:Create(v370,v371,v372);v373:Play();return v373;end local v66=Instance.new("BlurEffect");v66.Name="ProScriptBlur";v66.Size=10 + 2 ;v66.Enabled=v53.UIBlur;v66.Parent=v4;local v72=Instance.new("ScreenGui");v72.Name="ProScriptHub";v72.ZIndexBehavior=Enum.ZIndexBehavior.Sibling;v72.DisplayOrder=2803444954 -1803444955 ;v72.ResetOnSpawn=false;v72.IgnoreGuiInset=true;pcall(function() if (syn and syn.protect_gui) then syn.protect_gui(v72);end end);v72.Parent=v52;local v80="rbxassetid://10723414902";local v81="https://i.postimg.cc/BQHJQMyH/loko-kemm-ng-P-re-xng-por-Hub-(1).png";local function v82(v374,v375) local v376=0 -0 ;local v377;local v378;local v379;local v380;local v381;local v382;local v383;local v384;local v385;local v386;while true do if (v376==(1 -0)) then v378=v374.AbsolutePosition;v379=v374.AbsoluteSize;v380=v375 or 8 ;v376=2;end if (v376==(6 -4)) then v381=v380;v382=v17(v380,(v377.X-v379.X) -v380 );v383=v380;v376=1251 -(111 + 1137) ;end if (v376==(162 -(91 + 67))) then if ((v18(v385-v378.X )>(2 -1)) or (v18(v386-v378.Y )>(1 + 0))) then local v1842=523 -(423 + 100) ;local v1843;while true do if (v1842==(0 + 0)) then v1843=v374.AnchorPoint;v374.Position=UDim2.new(0,v385 + (v379.X * v1843.X) ,0 -0 ,v386 + (v379.Y * v1843.Y) );break;end end end break;end if (v376==(2 + 1)) then v384=v17(v380,(v377.Y-v379.Y) -v380 );v385=v15(v378.X,v381,v382);v386=v15(v378.Y,v383,v384);v376=775 -(326 + 445) ;end if ((0 -0)==v376) then if ( not v374 or  not v374.Parent) then return;end v12=v5.CurrentCamera;v377=(v12 and v12.ViewportSize) or Vector2.new(2851 -1571 ,1680 -960 ) ;v376=1;end end end local function v83(v387,v388,v389,v390) local v391=711 -(530 + 181) ;local v392;local v393;local v394;local v395;local v396;while true do if (v391==(883 -(614 + 267))) then v396=32 -(19 + 13) ;v51(v387.InputBegan:Connect(function(v1699) if ((v1699.UserInputType==Enum.UserInputType.MouseButton1) or (v1699.UserInputType==Enum.UserInputType.Touch)) then local v1922=0 -0 ;while true do if (v1922==(0 -0)) then v392=true;v394=v1699.Position;v1922=1;end if (v1922==2) then v1699.Changed:Connect(function() if (v1699.UserInputState==Enum.UserInputState.End) then if v392 then v392=false;if v390 then v82(v388,8);end if (v389 and (v396<(28 -18))) then v389();end end end end);break;end if (v1922==(1 + 0)) then v395=v388.Position;v396=0 -0 ;v1922=3 -1 ;end end end end));v391=1815 -(1293 + 519) ;end if (v391==(1 -0)) then v394=nil;v395=nil;v391=2;end if (v391==0) then v392=false;v393=nil;v391=2 -1 ;end if (v391==3) then v51(v387.InputChanged:Connect(function(v1700) if ((v1700.UserInputType==Enum.UserInputType.MouseMovement) or (v1700.UserInputType==Enum.UserInputType.Touch)) then v393=v1700;end end));v51(v2.InputChanged:Connect(function(v1701) if ((v1701==v393) and v392) then local v1923=v1701.Position-v394 ;v396=v1923.Magnitude;v388.Position=UDim2.new(v395.X.Scale,v395.X.Offset + v1923.X ,v395.Y.Scale,v395.Y.Offset + v1923.Y );end end));break;end end end local v84={MainBg={},SubBg={},CardBg={},AccentBg={},AccentText={},Stroke={},CardStroke={},TextPrimary={},TextSecondary={},Toggles={},Sliders={},Selectors={}};local v85={};local function v86(v397,v398) local v399=0;while true do if (v399==0) then v397.TextSize=v398;v30(v85,{Instance=v397,BaseSize=v398});break;end end end local function v87(v400) local v401=0;local v402;while true do if (v401==(0 -0)) then v53.UIFontScale=v400;v402=v400/(431 -331) ;v401=2 -1 ;end if ((1 + 0)==v401) then for v1702,v1703 in ipairs(v85) do if (v1703.Instance and v1703.Instance.Parent) then v1703.Instance.TextSize=v15(v14((v1703.BaseSize * v402) + 0.5 ),10,26);end end break;end end end local function v88(v403) v53.UITransparency=v403;local v405=v15(v403 * (0.85 + 0) ,0 -0 ,0.88 + 0 );local v406=v15(v403 * (0.65 + 0) ,0 + 0 ,1096.82 -(709 + 387) );for v1098,v1099 in ipairs(v84.MainBg) do if (v1099 and v1099.Parent) then v1099.BackgroundTransparency=v403;end end for v1100,v1101 in ipairs(v84.SubBg) do if (v1101 and v1101.Parent) then v1101.BackgroundTransparency=v405;end end for v1102,v1103 in ipairs(v84.CardBg) do if (v1103 and v1103.Parent) then v1103.BackgroundTransparency=v406;end end end local v89=1859 -(673 + 1185) ;local v90={};local function v91(v407) local v408=v55[v407];if  not v408 then return;end v53.ThemePreset=v407;for v1104,v1105 in pairs(v408) do v56[v1104]=v1105;end for v1107,v1108 in ipairs(v84.MainBg) do if (v1108 and v1108.Parent) then v1108.BackgroundColor3=v56.Background;end end for v1109,v1110 in ipairs(v84.SubBg) do if (v1110 and v1110.Parent) then v1110.BackgroundColor3=v56.Sidebar;end end for v1111,v1112 in ipairs(v84.CardBg) do if (v1112 and v1112.Parent) then v1112.BackgroundColor3=v56.CardBg;end end for v1113,v1114 in ipairs(v84.AccentBg) do if (v1114 and v1114.Parent) then v1114.BackgroundColor3=v56.AccentDark;end end for v1115,v1116 in ipairs(v84.AccentText) do if (v1116 and v1116.Parent) then v1116.TextColor3=v56.AccentLight;end end for v1117,v1118 in ipairs(v84.Stroke) do if (v1118 and v1118.Parent) then v1118.Color=v56.Stroke;end end for v1119,v1120 in ipairs(v84.CardStroke) do if (v1120 and v1120.Parent) then v1120.Color=v56.CardStroke;end end for v1121,v1122 in ipairs(v84.TextPrimary) do if (v1122 and v1122.Parent) then v1122.TextColor3=v56.TextPrimary;end end for v1123,v1124 in ipairs(v84.TextSecondary) do if (v1124 and v1124.Parent) then v1124.TextColor3=v56.TextSecondary;end end for v1125,v1126 in ipairs(v90) do if (v1125==v89) then v1126.Button.BackgroundColor3=v56.AccentDark;v1126.Label.TextColor3=v56.Background;v1126.Pill.BackgroundColor3=v56.Background;else local v1269=0;while true do if (v1269==(0 -0)) then v1126.Button.BackgroundColor3=v56.CardBg;v1126.Label.TextColor3=v56.TextSecondary;v1269=1;end if (v1269==1) then v1126.Pill.BackgroundColor3=v56.TextSecondary;break;end end end end for v1127,v1128 in ipairs(v84.Toggles) do v1128.Refresh();end for v1129,v1130 in ipairs(v84.Sliders) do v1130.Refresh();end for v1131,v1132 in ipairs(v84.Selectors) do v1132.Refresh();end end local v92=UDim2.new(0.28 -0 ,0 -0 ,0.08,0 + 0 );local v93=(v13 and (39 + 13)) or (72 -18) ;local v94=Instance.new("TextButton");v94.Name="OpenButton";v94.Parent=v72;v94.AnchorPoint=Vector2.new(0.5 + 0 ,0.5);v94.BackgroundColor3=v56.Background;v94.BackgroundTransparency=0.04 -0 ;v94.Position=v92;v94.Size=UDim2.new(0 -0 ,v93,1880 -(446 + 1434) ,v93);v94.AutoButtonColor=false;v94.Text="";v94.ZIndex=200;v30(v84.MainBg,v94);local v106=Instance.new("ImageLabel");local v107=Instance.new("Frame");do local v410=0;local v411;local v412;local v413;local v414;local v415;while true do if (v410==2) then v106.Parent=v94;v106.BackgroundTransparency=1284 -(1040 + 243) ;v106.Position=UDim2.new(0,8 -5 ,1847 -(559 + 1288) ,1934 -(609 + 1322) );v106.Size=UDim2.new(455 -(13 + 441) , -(22 -16),2 -1 , -6);v410=14 -11 ;end if ((1 + 6)==v410) then v415.Thickness=7 -5 ;v415.Parent=v107;break;end if (v410==1) then v412.Color=v56.AccentLight;v412.Thickness=2.2;v412.Transparency=0.08 + 0 ;v412.Parent=v94;v410=2;end if (v410==(3 + 3)) then v414.CornerRadius=UDim.new(2 -1 ,0 + 0 );v414.Parent=v107;v415=Instance.new("UIStroke");v415.Color=v56.Background;v410=7;end if (3==v410) then v106.Image=v80;v106.ScaleType=Enum.ScaleType.Fit;v106.ZIndex=201;v413=Instance.new("UICorner");v410=4;end if (v410==(8 -3)) then v107.Position=UDim2.new(1 + 0 , -13,1, -(8 + 5));v107.Size=UDim2.new(0 + 0 ,10 + 1 ,0 + 0 ,444 -(153 + 280) );v107.ZIndex=582 -380 ;v414=Instance.new("UICorner");v410=6 + 0 ;end if ((2 + 2)==v410) then v413.CornerRadius=UDim.new(1 + 0 ,0 + 0 );v413.Parent=v106;v107.Parent=v94;v107.BackgroundColor3=v56.AccentLight;v410=4 + 1 ;end if (v410==0) then v411=Instance.new("UICorner");v411.CornerRadius=UDim.new(1 -0 ,0 + 0 );v411.Parent=v94;v412=Instance.new("UIStroke");v410=668 -(89 + 578) ;end end end local v108,v109=529 + 211 ,945 -490 ;local v110,v111=1589 -(572 + 477) ,330;local v112,v113=980,84 + 536 ;local v114=Instance.new("Frame");v114.Name="MainFrame";v114.Parent=v72;v114.BackgroundColor3=v56.Background;v114.BackgroundTransparency=v53.UITransparency;v114.BorderSizePixel=0;v114.AnchorPoint=Vector2.new(0.5,0.5 + 0 );v114.Position=UDim2.new(0.5 + 0 ,86 -(84 + 2) ,0.5 -0 ,0 + 0 );v114.Size=UDim2.new(842 -(497 + 345) ,v108,0 + 0 ,v109);v114.ClipsDescendants=true;v114.Visible=true;v114.Active=true;v114.ZIndex=17 + 83 ;v30(v84.MainBg,v114);local v128=Instance.new("UIScale");v128.Parent=v114;local function v130() local v416=1333 -(605 + 728) ;local v417;local v418;local v419;local v420;local v421;while true do if (v416==(1 + 0)) then v419=(v417.X-v418)/v108 ;v420=(v417.Y-v418)/v109 ;v416=3 -1 ;end if (v416==(1 + 2)) then return 3 -2 ;end if (v416==(0 + 0)) then v417=(v12 and v12.ViewportSize) or Vector2.new(3546 -2266 ,544 + 176 ) ;v418=(v13 and (505 -(457 + 32))) or (11 + 13) ;v416=1403 -(832 + 570) ;end if (v416==(2 + 0)) then v421=v16(v419,v420);if (v421<(1 + 0)) then return v15(v421,0.44 -0 ,0.98);end v416=2 + 1 ;end end end local v131=v130();v128.Scale=v131;do local v422=796 -(588 + 208) ;local v423;local v424;while true do if (2==v422) then v424.Color=v56.Stroke;v424.Thickness=2.8 -1 ;v422=1803 -(884 + 916) ;end if (v422==(8 -4)) then v30(v84.Stroke,v424);break;end if (v422==0) then v423=Instance.new("UICorner");v423.CornerRadius=UDim.new(0 + 0 ,667 -(232 + 421) );v422=1;end if (v422==(1890 -(1569 + 320))) then v423.Parent=v114;v424=Instance.new("UIStroke");v422=1 + 1 ;end if (3==v422) then v424.Transparency=0.15 + 0 ;v424.Parent=v114;v422=4;end end end local v133=true;local v134=false;local function v135(v425) v133=v425;v131=v130();if v425 then local v1174=0 -0 ;while true do if (v1174==2) then v107.BackgroundColor3=v56.AccentLight;if (v53.UIBlur and  not v134) then local v1997=0;while true do if (v1997==0) then v66.Enabled=true;v66.Size=12;break;end end end break;end if (v1174==(605 -(316 + 289))) then v114.Visible=true;v128.Scale=v131 * (0.94 -0) ;v1174=1 + 0 ;end if (v1174==(1454 -(666 + 787))) then v65(v128,v63,{Scale=v131});v65(v94,v64,{Size=UDim2.new(425 -(360 + 65) ,v93,0 + 0 ,v93)});v1174=256 -(79 + 175) ;end end else v65(v128,v64,{Scale=v131 * 0.94 });v65(v94,v64,{Size=UDim2.new(0,v93-(9 -3) ,0 + 0 ,v93-6 )});v107.BackgroundColor3=v56.DangerHover;if v53.UIBlur then v66.Enabled=false;end task.delay(0.1,function() if  not v133 then v114.Visible=false;end end);end end v83(v94,v94,function() v135( not v133);end,true);local v136=Instance.new("Frame");v136.Name="TopBar";v136.Parent=v114;v136.BackgroundColor3=v56.Sidebar;v136.BackgroundTransparency=v53.UITransparency * (0.85 -0) ;v136.BorderSizePixel=0 -0 ;v136.Size=UDim2.new(900 -(503 + 396) ,181 -(92 + 89) ,0 -0 ,29 + 27 );v136.Active=true;v30(v84.SubBg,v136);local v145=Instance.new("Frame");local v146=Instance.new("Frame");local v147=Instance.new("ImageLabel");do local v426=Instance.new("UICorner");v426.CornerRadius=UDim.new(0 + 0 ,14);v426.Parent=v136;v145.Parent=v136;v145.BackgroundColor3=v56.Sidebar;v145.BackgroundTransparency=v53.UITransparency * 0.85 ;v145.BorderSizePixel=0 -0 ;v145.Position=UDim2.new(0 + 0 ,0 -0 ,1 + 0 , -(7 + 7));v145.Size=UDim2.new(2 -1 ,0 + 0 ,0,20 -6 );v30(v84.SubBg,v145);v146.Parent=v136;v146.BackgroundColor3=v56.Stroke;v146.BackgroundTransparency=1244.55 -(485 + 759) ;v146.BorderSizePixel=0 -0 ;v146.Position=UDim2.new(0,1189 -(442 + 747) ,1136 -(832 + 303) , -(947 -(88 + 858)));v146.Size=UDim2.new(1 + 0 ,0,0 + 0 ,1);v83(v136,v114,nil,false);v147.Parent=v136;v147.BackgroundColor3=v56.CardBg;v147.Position=UDim2.new(0,1 + 13 ,789.5 -(766 + 23) , -19);v147.Size=UDim2.new(0,38,0 -0 ,38);v147.Image=v80;v30(v84.CardBg,v147);local v449=Instance.new("UICorner");v449.CornerRadius=UDim.new(1 -0 ,0);v449.Parent=v147;local v452=Instance.new("UIStroke");v452.Color=v56.AccentLight;v452.Thickness=2.5 -1 ;v452.Parent=v147;end task.spawn(function() pcall(function() if (v45 and v34 and v36) then local v1306="ProScript_Logo_V4.png";if  not v36(v1306) then v34(v1306,game:HttpGet(v81));end local v1307=v45(v1306);if v1307 then v106.Image=v1307;v147.Image=v1307;end end end);end);local v148=Instance.new("TextLabel");v148.Parent=v136;v148.BackgroundTransparency=1;v148.Position=UDim2.new(0 -0 ,1135 -(1036 + 37) ,0,6 + 2 );v148.Size=UDim2.new(1 -0 , -(130 + 35),1480 -(641 + 839) ,935 -(910 + 3) );v148.Font=v62.FontHeading;v148.Text="เรื่องโปร Hub | ProScript V8";v148.TextColor3=v56.TextPrimary;v148.TextXAlignment=Enum.TextXAlignment.Left;v86(v148,v62.TitleSize);v30(v84.TextPrimary,v148);local v160=Instance.new("TextButton");v160.Parent=v136;v160.BackgroundTransparency=2 -1 ;v160.Position=UDim2.new(1684 -(1466 + 218) ,62,0 + 0 ,1178 -(556 + 592) );v160.Size=UDim2.new(1 + 0 , -165,0,826 -(329 + 479) );v160.Font=v62.FontMedium;v160.Text="ช่องนี้เรื่องโปร | ดิสคอร์ด: https://discord.gg/gZpkSgmR8";v160.TextColor3=v56.AccentLight;v160.TextXAlignment=Enum.TextXAlignment.Left;v86(v160,v62.SubTitleSize);v30(v84.AccentText,v160);v160.MouseButton1Click:Connect(function() pcall(function() if v39 then v39("https://discord.gg/gZpkSgmR8");v160.Text="คัดลอกลิงก์ดิสคอร์ดเรียบร้อยแล้ว!";task.wait(1.5);v160.Text="ช่องนี้เรื่องโปร | ดิสคอร์ด: https://discord.gg/gZpkSgmR8";end end);end);local v171=Instance.new("TextButton");v171.Name="MinimizeButton";v171.Parent=v136;v171.BackgroundColor3=v56.CardBg;v171.BackgroundTransparency=854.1 -(174 + 680) ;v171.Position=UDim2.new(1, -96,0.5 -0 , -(37 -19));v171.Size=UDim2.new(0 + 0 ,775 -(396 + 343) ,0 + 0 ,1513 -(29 + 1448) );v171.AutoButtonColor=false;v171.Text="";v30(v84.CardBg,v171);local v181=Instance.new("Frame");local v182=Instance.new("TextButton");do local v457=Instance.new("UICorner");v457.CornerRadius=UDim.new(1389 -(135 + 1254) ,33 -24 );v457.Parent=v171;local v460=Instance.new("UIStroke");v460.Color=v56.Stroke;v460.Thickness=4.2 -3 ;v460.Transparency=0.25 + 0 ;v460.Parent=v171;v30(v84.Stroke,v460);local v466=Instance.new("Frame");v466.Parent=v171;v466.AnchorPoint=Vector2.new(1527.5 -(389 + 1138) ,574.5 -(102 + 472) );v466.BackgroundColor3=v56.TextPrimary;v466.BorderSizePixel=0;v466.Position=UDim2.new(0.5 + 0 ,0 + 0 ,0.5 + 0 ,0);v466.Size=UDim2.new(1545 -(320 + 1225) ,14,0,2.5 -0 );v181.Parent=v171;v181.AnchorPoint=Vector2.new(0.5 + 0 ,0.5);v181.BackgroundColor3=v56.TextPrimary;v181.BorderSizePixel=1464 -(157 + 1307) ;v181.Position=UDim2.new(1859.5 -(821 + 1038) ,0 -0 ,0.5,0 + 0 );v181.Size=UDim2.new(0,2.5,0,0 -0 );v181.Visible=false;v182.Name="CloseButton";v182.Parent=v136;v182.BackgroundColor3=v56.DangerBg;v182.BackgroundTransparency=0.08 + 0 ;v182.Position=UDim2.new(2 -1 , -(1076 -(834 + 192)),0.5, -(2 + 16));v182.Size=UDim2.new(0 + 0 ,1 + 35 ,0 -0 ,36);v182.AutoButtonColor=false;v182.Text="";local v490=Instance.new("UICorner");v490.CornerRadius=UDim.new(304 -(300 + 4) ,9);v490.Parent=v182;local v493=Instance.new("UIStroke");v493.Color=v56.DangerStroke;v493.Thickness=1.3 + 0 ;v493.Transparency=0.15;v493.Parent=v182;local v499=Instance.new("Frame");v499.Parent=v182;v499.AnchorPoint=Vector2.new(0.5 -0 ,362.5 -(112 + 250) );v499.BackgroundColor3=v56.DangerIcon;v499.BorderSizePixel=0;v499.Position=UDim2.new(0.5 + 0 ,0 -0 ,0.5 + 0 ,0);v499.Size=UDim2.new(0,9 + 7 ,0,2.5 + 0 );v499.Rotation=45;local v508=Instance.new("Frame");v508.Parent=v182;v508.AnchorPoint=Vector2.new(0.5 + 0 ,0.5 + 0 );v508.BackgroundColor3=v56.DangerIcon;v508.BorderSizePixel=0;v508.Position=UDim2.new(1414.5 -(1001 + 413) ,0 -0 ,0.5,882 -(244 + 638) );v508.Size=UDim2.new(693 -(627 + 66) ,16,0 -0 ,2.5);v508.Rotation= -(647 -(512 + 90));end local v183=Instance.new("Frame");v183.Name="BodyFrame";v183.Parent=v114;v183.BackgroundTransparency=1907 -(1665 + 241) ;v183.Position=UDim2.new(717 -(373 + 344) ,0 + 0 ,0 + 0 ,147 -91 );v183.Size=UDim2.new(1 -0 ,1099 -(35 + 1064) ,1, -(41 + 15));local v189=Instance.new("TextButton");v189.Name="ResizeHandle";v189.Parent=v114;v189.BackgroundTransparency=1;v189.Position=UDim2.new(2 -1 , -(1 + 27),1, -(1264 -(298 + 938)));v189.Size=UDim2.new(1259 -(233 + 1026) ,1694 -(636 + 1030) ,0 + 0 ,28 + 0 );v189.AutoButtonColor=false;v189.Text="";v189.ZIndex=35 + 80 ;do local v516=Instance.new("Frame");v516.Parent=v189;v516.AnchorPoint=Vector2.new(0.5,0.5 + 0 );v516.BackgroundColor3=v56.AccentLight;v516.BorderSizePixel=221 -(55 + 166) ;v516.Position=UDim2.new(0.6 + 0 ,0 + 0 ,0.6 -0 ,297 -(36 + 261) );v516.Rotation= -(78 -33);v516.Size=UDim2.new(0,1381 -(34 + 1334) ,0,1 + 1 );local v525=Instance.new("Frame");v525.Parent=v189;v525.AnchorPoint=Vector2.new(0.5 + 0 ,1283.5 -(1035 + 248) );v525.BackgroundColor3=v56.AccentLight;v525.BorderSizePixel=0;v525.Position=UDim2.new(21.75 -(20 + 1) ,0 + 0 ,319.75 -(134 + 185) ,1133 -(549 + 584) );v525.Rotation= -(730 -(314 + 371));v525.Size=UDim2.new(0 -0 ,7,0,970 -(478 + 490) );end local v198=UDim2.new(0 + 0 ,v108,1172 -(786 + 386) ,v109);v171.MouseButton1Click:Connect(function() local v533=0;while true do if (v533==(0 -0)) then v134= not v134;if v134 then v198=v114.Size;v183.Visible=false;v189.Visible=false;v146.Visible=false;v145.Visible=false;v181.Visible=true;v65(v181,v64,{Size=UDim2.new(0,1381.5 -(1055 + 324) ,1340 -(1093 + 247) ,14)});v65(v114,v63,{Size=UDim2.new(0 + 0 ,v198.X.Offset,0,6 + 50 )});if v53.UIBlur then v66.Enabled=false;end else local v1857=0 -0 ;while true do if (v1857==(9 -6)) then task.delay(0.1 -0 ,function() if  not v134 then local v2225=0 -0 ;while true do if ((0 + 0)==v2225) then v183.Visible=true;v189.Visible=true;break;end end end end);break;end if (v1857==1) then v146.Visible=true;v145.Visible=true;v1857=7 -5 ;end if (v1857==2) then v65(v114,v63,{Size=v198});if v53.UIBlur then local v2207=0 -0 ;while true do if (v2207==0) then v66.Enabled=true;v66.Size=10 + 2 ;break;end end end v1857=7 -4 ;end if (v1857==0) then v65(v181,v64,{Size=UDim2.new(688 -(364 + 324) ,5.5 -3 ,0 -0 ,0 + 0 )});task.delay(0.1 -0 ,function() if  not v134 then v181.Visible=false;end end);v1857=1;end end end break;end end end);v182.MouseButton1Click:Connect(function() v135(false);end);local v199=Instance.new("Frame");v199.Name="Sidebar";v199.Parent=v183;v199.BackgroundColor3=v56.Sidebar;v199.BackgroundTransparency=v53.UITransparency * 0.85 ;v199.BorderSizePixel=0 -0 ;v199.Position=UDim2.new(0 -0 ,1278 -(1249 + 19) ,0,10 + 0 );v199.Size=UDim2.new(0 -0 ,176,1087 -(686 + 400) , -(16 + 4));v30(v84.SubBg,v199);local v207=Instance.new("ScrollingFrame");do local v534=Instance.new("UICorner");v534.CornerRadius=UDim.new(229 -(73 + 156) ,1 + 10 );v534.Parent=v199;local v537=Instance.new("UIStroke");v537.Color=v56.Stroke;v537.Thickness=812.1 -(721 + 90) ;v537.Transparency=0.3 + 0 ;v537.Parent=v199;v30(v84.Stroke,v537);v207.Parent=v199;v207.Active=true;v207.BackgroundTransparency=1;v207.BorderSizePixel=0 -0 ;v207.Position=UDim2.new(0,8,470 -(224 + 246) ,8);v207.Size=UDim2.new(1, -(25 -9),1 -0 , -(13 + 55));v207.CanvasSize=UDim2.new(0 + 0 ,0,0 + 0 ,477 -237 );v207.ScrollBarThickness=(v13 and (9 -6)) or 2 ;v207.ScrollBarImageColor3=v56.AccentLight;v207.ScrollingDirection=Enum.ScrollingDirection.Y;v207.ElasticBehavior=Enum.ElasticBehavior.WhenScrollable;local v557=Instance.new("UIListLayout");v557.Parent=v207;v557.SortOrder=Enum.SortOrder.LayoutOrder;v557.Padding=UDim.new(513 -(203 + 310) ,6);v51(v557:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function() v207.CanvasSize=UDim2.new(0,0,1993 -(1238 + 755) ,v557.AbsoluteContentSize.Y + 1 + 11 );end));end local v208=Instance.new("Frame");do v208.Parent=v199;v208.BackgroundColor3=v56.CardBg;v208.BackgroundTransparency=v53.UITransparency * (1534.65 -(709 + 825)) ;v208.Position=UDim2.new(0,14 -6 ,1, -(78 -24));v208.Size=UDim2.new(1, -(880 -(196 + 668)),0,46);v30(v84.CardBg,v208);local v568=Instance.new("UICorner");v568.CornerRadius=UDim.new(0 -0 ,18 -9 );v568.Parent=v208;local v571=Instance.new("UIStroke");v571.Color=v56.CardStroke;v571.Thickness=834 -(171 + 662) ;v571.Transparency=0.35;v571.Parent=v208;v30(v84.CardStroke,v571);local v577=Instance.new("ImageLabel");v577.Parent=v208;v577.BackgroundColor3=v56.Background;v577.Position=UDim2.new(93 -(4 + 89) ,24 -17 ,0.5, -(6 + 10));v577.Size=UDim2.new(0 -0 ,32,0 + 0 ,1518 -(35 + 1451) );v577.Image="rbxthumb://type=AvatarHeadShot&id="   .. tostring(v10.UserId)   .. "&w=150&h=150" ;local v584=Instance.new("UICorner");v584.CornerRadius=UDim.new(1454 -(28 + 1425) ,1993 -(941 + 1052) );v584.Parent=v577;end local v209=Instance.new("TextLabel");v209.Parent=v208;v209.BackgroundTransparency=1;v209.Position=UDim2.new(0 + 0 ,1560 -(822 + 692) ,0 -0 ,3 + 3 );v209.Size=UDim2.new(298 -(45 + 252) , -52,0 + 0 ,17);v209.Font=v62.FontBold;v209.Text=(v53.HideNameAdmin and (v53.SpoofedName   .. "***")) or (v27(v10.Name,1,2 + 3 )   .. "***") ;v209.TextColor3=v56.TextPrimary;v209.TextXAlignment=Enum.TextXAlignment.Left;v86(v209,v62.ProfileTitle);v30(v84.TextPrimary,v209);local v219=Instance.new("TextLabel");v219.Parent=v208;v219.BackgroundTransparency=1;v219.Position=UDim2.new(0,111 -65 ,433 -(114 + 319) ,32 -9 );v219.Size=UDim2.new(1 -0 , -(34 + 18),0 -0 ,33 -17 );v219.Font=v62.FontMedium;v219.Text=(v13 and "Mobile + PC ลื่นๆ") or "PC + Mobile ลื่นๆ" ;v219.TextColor3=v56.AccentLight;v219.TextXAlignment=Enum.TextXAlignment.Left;v86(v219,v62.ProfileSub);v30(v84.AccentText,v219);local v228=Instance.new("Frame");v228.Name="PagesHolder";v228.Parent=v183;v228.BackgroundTransparency=1;v228.Position=UDim2.new(1963 -(556 + 1407) ,1402 -(741 + 465) ,465 -(170 + 295) ,6 + 4 );v228.Size=UDim2.new(1 + 0 , -206,2 -1 , -(17 + 3));local function v234(v587,v588,v589,v590) local v591=Instance.new("TextButton");v591.Name=v587   .. "Tab" ;v591.Parent=v207;v591.BackgroundColor3=v56.CardBg;v591.BackgroundTransparency=v53.UITransparency * (0.65 + 0) ;v591.BorderSizePixel=0;v591.Size=UDim2.new(1,0 + 0 ,1230 -(957 + 273) ,12 + 32 );v591.AutoButtonColor=false;v591.Text="";v591.LayoutOrder=v588;local v602=Instance.new("UICorner");v602.CornerRadius=UDim.new(0,8);v602.Parent=v591;local v605=Instance.new("Frame");v605.Parent=v591;v605.AnchorPoint=Vector2.new(0 + 0 ,0.5 -0 );v605.BackgroundColor3=v56.TextSecondary;v605.Position=UDim2.new(0 -0 ,30 -20 ,0.5 -0 ,1780 -(389 + 1391) );v605.Size=UDim2.new(0 + 0 ,4,0 + 0 ,31 -17 );local v612=Instance.new("UICorner");v612.CornerRadius=UDim.new(952 -(783 + 168) ,0 -0 );v612.Parent=v605;local v615=Instance.new("TextLabel");v615.Parent=v591;v615.BackgroundTransparency=1 + 0 ;v615.Position=UDim2.new(311 -(309 + 2) ,22,0 -0 ,1212 -(1090 + 122) );v615.Size=UDim2.new(1, -(10 + 18),3 -2 ,0 + 0 );v615.Font=v62.FontBold;v615.Text=v587;v615.TextColor3=v56.TextSecondary;v615.TextXAlignment=Enum.TextXAlignment.Left;v86(v615,v62.TabText);local v626=Instance.new("Frame");v626.Name=v587   .. "Page" ;v626.Parent=v228;v626.BackgroundTransparency=1;v626.Size=UDim2.new(1119 -(628 + 490) ,0 + 0 ,2 -1 ,0 -0 );v626.Visible=false;local function v632(v1134,v1135,v1136) local v1137=774 -(431 + 343) ;local v1138;local v1139;local v1140;local v1141;local v1142;local v1143;local v1144;while true do if (v1137==(0 -0)) then v1138=Instance.new("Frame");v1138.Parent=v626;v1138.BackgroundColor3=v56.ColumnBg;v1138.BackgroundTransparency=v53.UITransparency * (0.85 -0) ;v1138.Position=v1135;v1137=1 + 0 ;end if (v1137==8) then v1143.Size=UDim2.new(1, -(3 + 13),1696 -(556 + 1139) , -48);v1143.CanvasSize=UDim2.new(15 -(6 + 9) ,0 + 0 ,0,175 + 165 );v1143.ScrollBarThickness=(v13 and 4) or (171 -(28 + 141)) ;v1143.ScrollBarImageColor3=v56.AccentLight;v1143.ScrollingDirection=Enum.ScrollingDirection.Y;v1137=4 + 5 ;end if (v1137==(6 -1)) then v86(v1141,v62.SectionHeader);v30(v84.AccentText,v1141);v1142=Instance.new("Frame");v1142.Parent=v1138;v1142.BackgroundColor3=v56.Stroke;v1137=6;end if ((3 + 1)==v1137) then v1141.Size=UDim2.new(1318 -(486 + 831) , -(72 -44),0 -0 ,5 + 17 );v1141.Font=v62.FontHeading;v1141.Text=v1134;v1141.TextColor3=v56.AccentLight;v1141.TextXAlignment=Enum.TextXAlignment.Left;v1137=15 -10 ;end if (v1137==(1270 -(668 + 595))) then v1143.Parent=v1138;v1143.Active=true;v1143.BackgroundTransparency=1 + 0 ;v1143.BorderSizePixel=0 + 0 ;v1143.Position=UDim2.new(0 -0 ,8,290 -(23 + 267) ,1984 -(1129 + 815) );v1137=395 -(371 + 16) ;end if (v1137==2) then v1140=Instance.new("UIStroke");v1140.Color=v56.Stroke;v1140.Thickness=1.1;v1140.Transparency=0.3;v1140.Parent=v1138;v1137=1753 -(1326 + 424) ;end if (v1137==6) then v1142.BackgroundTransparency=0.55;v1142.BorderSizePixel=0 -0 ;v1142.Position=UDim2.new(0 -0 ,130 -(88 + 30) ,0,805 -(720 + 51) );v1142.Size=UDim2.new(1, -24,0 -0 ,1777 -(421 + 1355) );v1143=Instance.new("ScrollingFrame");v1137=10 -3 ;end if (v1137==(2 + 1)) then v30(v84.Stroke,v1140);v1141=Instance.new("TextLabel");v1141.Parent=v1138;v1141.BackgroundTransparency=1084 -(286 + 797) ;v1141.Position=UDim2.new(0 -0 ,14,0 -0 ,448 -(397 + 42) );v1137=2 + 2 ;end if (v1137==(801 -(24 + 776))) then v1138.Size=v1136;v30(v84.SubBg,v1138);v1139=Instance.new("UICorner");v1139.CornerRadius=UDim.new(0 -0 ,11);v1139.Parent=v1138;v1137=787 -(222 + 563) ;end if ((19 -10)==v1137) then v1143.ElasticBehavior=Enum.ElasticBehavior.WhenScrollable;v1144=Instance.new("UIListLayout");v1144.Parent=v1143;v1144.SortOrder=Enum.SortOrder.LayoutOrder;v1144.Padding=UDim.new(0,7);v1137=8 + 2 ;end if (v1137==10) then v51(v1144:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function() v1143.CanvasSize=UDim2.new(190 -(23 + 167) ,1798 -(690 + 1108) ,0 + 0 ,v1144.AbsoluteContentSize.Y + 12 + 2 );end));return v1143;end end end local v633=v632(v589,UDim2.new(0,0,0,848 -(40 + 808) ),UDim2.new(0.5 + 0 , -5,3 -2 ,0 + 0 ));local v634=v632(v590,UDim2.new(0.5 + 0 ,3 + 2 ,571 -(47 + 524) ,0),UDim2.new(0.5 + 0 , -(13 -8),1 -0 ,0));local v635={Index=v588,Button=v591,Label=v615,Pill=v605,Page=v626,Left=v633,Right=v634};v30(v90,v635);v591.MouseButton1Click:Connect(function() local v1145=0 -0 ;while true do if (v1145==(1729 -(1165 + 561))) then v605.Size=UDim2.new(0 + 0 ,12 -8 ,0 + 0 ,501 -(341 + 138) );break;end if (v1145==1) then v626.Visible=true;v591.BackgroundColor3=v56.AccentDark;v1145=1 + 1 ;end if ((0 -0)==v1145) then v89=v588;for v1859,v1860 in ipairs(v90) do v1860.Page.Visible=false;v1860.Button.BackgroundColor3=v56.CardBg;v1860.Label.TextColor3=v56.TextSecondary;v1860.Pill.BackgroundColor3=v56.TextSecondary;v1860.Pill.Size=UDim2.new(326 -(89 + 237) ,12 -8 ,0,14);end v1145=1 -0 ;end if (v1145==2) then v615.TextColor3=v56.Background;v605.BackgroundColor3=v56.Background;v1145=884 -(581 + 300) ;end end end);return v635;end local function v235(v636,v637,v638,v639,v640) local v641=1220 -(855 + 365) ;local v642;local v643;local v644;local v645;local v646;local v647;local v648;local v649;local v650;local v651;local v652;local v653;while true do if (v641==7) then v650.BackgroundColor3=(v639 and v56.Background) or v56.TextSecondary ;v650.Position=(v639 and UDim2.new(1, -(52 -30),0.5 + 0 , -10)) or UDim2.new(1235 -(1030 + 205) ,2,0.5, -(10 + 0)) ;v650.Size=UDim2.new(0 + 0 ,20,0,20);v651=Instance.new("UICorner");v651.CornerRadius=UDim.new(287 -(156 + 130) ,0);v651.Parent=v650;v652=v639 or false ;v653=nil;v641=17 -9 ;end if (v641==2) then v645.Parent=v642;v645.BackgroundTransparency=1;v645.Position=UDim2.new(0 -0 ,23 -11 ,0 + 0 ,4 + 2 );v645.Size=UDim2.new(70 -(10 + 59) , -(20 + 48),0,98 -78 );v645.Font=v62.FontBold;v645.Text=v637;v645.TextColor3=v56.TextPrimary;v645.TextXAlignment=Enum.TextXAlignment.Left;v641=3;end if (v641==(1164 -(671 + 492))) then v643.Parent=v642;v644=Instance.new("UIStroke");v644.Color=v56.CardStroke;v644.Thickness=1 + 0 ;v644.Transparency=0.4;v644.Parent=v642;v30(v84.CardStroke,v644);v645=Instance.new("TextLabel");v641=1217 -(369 + 846) ;end if (v641==(1 + 2)) then v86(v645,v62.ItemTitle);v30(v84.TextPrimary,v645);v646=Instance.new("TextLabel");v646.Parent=v642;v646.BackgroundTransparency=1 + 0 ;v646.Position=UDim2.new(0,1957 -(1036 + 909) ,0,22 + 5 );v646.Size=UDim2.new(1 -0 , -(271 -(11 + 192)),0 + 0 ,207 -(135 + 40) );v646.Font=v62.FontMedium;v641=9 -5 ;end if (v641==(0 + 0)) then v642=Instance.new("Frame");v642.Parent=v636;v642.BackgroundColor3=v56.CardBg;v642.BackgroundTransparency=v53.UITransparency * (0.65 -0) ;v642.Size=UDim2.new(1,0,0 -0 ,240 -(50 + 126) );v30(v84.CardBg,v642);v643=Instance.new("UICorner");v643.CornerRadius=UDim.new(0 -0 ,8);v641=1 + 0 ;end if ((1419 -(1233 + 180))==v641) then v648.Parent=v647;v649=Instance.new("UIStroke");v649.Color=(v639 and v56.AccentLight) or v56.Stroke ;v649.Thickness=1;v649.Transparency=969.35 -(522 + 447) ;v649.Parent=v647;v650=Instance.new("Frame");v650.Parent=v647;v641=7;end if (v641==8) then function v653() local v1761=(v652 and UDim2.new(1422 -(107 + 1314) , -(11 + 11),0.5 -0 , -(5 + 5))) or UDim2.new(0 -0 ,7 -5 ,0.5, -(1920 -(716 + 1194))) ;local v1762=(v652 and v56.AccentDark) or v56.Sidebar ;local v1763=(v652 and v56.Background) or v56.TextSecondary ;local v1764=(v652 and v56.AccentLight) or v56.Stroke ;v647.BackgroundColor3=v1762;v649.Color=v1764;v65(v650,v64,{Position=v1761});v650.BackgroundColor3=v1763;end v30(v84.Toggles,{Refresh=v653,SetState=function(v1768) v652=v1768;v653();end});v647.MouseButton1Click:Connect(function() local v1769=0;while true do if (0==v1769) then v652= not v652;v653();v1769=1 + 0 ;end if (v1769==(1 + 0)) then if v640 then v640(v652);end break;end end end);break;end if (v641==(508 -(74 + 429))) then v647.Parent=v642;v647.BackgroundColor3=(v639 and v56.AccentDark) or v56.Sidebar ;v647.Position=UDim2.new(1, -54,0.5, -(24 -11));v647.Size=UDim2.new(0 + 0 ,100 -56 ,0,19 + 7 );v647.AutoButtonColor=false;v647.Text="";v648=Instance.new("UICorner");v648.CornerRadius=UDim.new(2 -1 ,0 -0 );v641=439 -(279 + 154) ;end if (v641==(782 -(454 + 324))) then v646.Text=v638;v646.TextColor3=v56.TextSecondary;v646.TextWrapped=true;v646.TextXAlignment=Enum.TextXAlignment.Left;v646.TextYAlignment=Enum.TextYAlignment.Top;v86(v646,v62.ItemDesc);v30(v84.TextSecondary,v646);v647=Instance.new("TextButton");v641=5;end end end local function v236(v654,v655,v656,v657,v658,v659) local v660=0;local v661;local v662;local v663;local v664;local v665;local v666;local v667;local v668;local v669;local v670;local v671;local v672;local v673;local v674;local v675;while true do if (v660==(0 + 0)) then v661=Instance.new("Frame");v661.Parent=v654;v661.BackgroundColor3=v56.CardBg;v661.BackgroundTransparency=v53.UITransparency * (17.65 -(12 + 5)) ;v661.Size=UDim2.new(1 + 0 ,0,0,60);v30(v84.CardBg,v661);v662=Instance.new("UICorner");v660=2 -1 ;end if ((1 + 0)==v660) then v662.CornerRadius=UDim.new(0,8);v662.Parent=v661;v663=Instance.new("UIStroke");v663.Color=v56.CardStroke;v663.Thickness=1094 -(277 + 816) ;v663.Transparency=0.4 -0 ;v663.Parent=v661;v660=1185 -(1058 + 125) ;end if (v660==(1 + 4)) then v86(v665,v62.ItemTitle);v30(v84.AccentText,v665);v666=Instance.new("TextButton");v666.Parent=v661;v666.BackgroundTransparency=1;v666.Position=UDim2.new(975 -(815 + 160) ,42 -32 ,0 -0 ,7 + 21 );v666.Size=UDim2.new(1, -(58 -38),1898 -(41 + 1857) ,1919 -(1222 + 671) );v660=6;end if (v660==4) then v665.BackgroundTransparency=1;v665.Position=UDim2.new(0.68,0 -0 ,0 -0 ,1189 -(229 + 953) );v665.Size=UDim2.new(1774.32 -(1111 + 663) , -(1591 -(874 + 705)),0 + 0 ,14 + 6 );v665.Font=v62.FontHeading;v665.Text=tostring(v658);v665.TextColor3=v56.AccentLight;v665.TextXAlignment=Enum.TextXAlignment.Right;v660=5;end if (v660==(6 -3)) then v664.Text=v655;v664.TextColor3=v56.TextPrimary;v664.TextXAlignment=Enum.TextXAlignment.Left;v86(v664,v62.ItemTitle);v30(v84.TextPrimary,v664);v665=Instance.new("TextLabel");v665.Parent=v661;v660=4;end if (v660==(1 + 1)) then v30(v84.CardStroke,v663);v664=Instance.new("TextLabel");v664.Parent=v661;v664.BackgroundTransparency=1;v664.Position=UDim2.new(679 -(642 + 37) ,3 + 9 ,0 + 0 ,7);v664.Size=UDim2.new(0.68 -0 ,454 -(233 + 221) ,0 -0 ,18 + 2 );v664.Font=v62.FontBold;v660=3;end if (v660==(1548 -(718 + 823))) then v667.Size=UDim2.new(1 + 0 , -4,0,813 -(266 + 539) );v668=Instance.new("UICorner");v668.CornerRadius=UDim.new(2 -1 ,1225 -(636 + 589) );v668.Parent=v667;v669=v15((v658-v656)/(v657-v656) ,0 -0 ,1 -0 );v670=Instance.new("Frame");v670.Parent=v667;v660=7 + 1 ;end if (v660==8) then v670.BackgroundColor3=v56.AccentDark;v670.Size=UDim2.new(v669,0,1 + 0 ,1015 -(657 + 358) );v671=Instance.new("UICorner");v671.CornerRadius=UDim.new(2 -1 ,0 -0 );v671.Parent=v670;v672=Instance.new("Frame");v672.Parent=v667;v660=1196 -(1151 + 36) ;end if (v660==9) then v672.BackgroundColor3=v56.AccentLight;v672.Position=UDim2.new(v669, -(8 + 0),0.5 + 0 , -(23 -15));v672.Size=UDim2.new(0,1848 -(1552 + 280) ,834 -(64 + 770) ,11 + 5 );v673=Instance.new("UICorner");v673.CornerRadius=UDim.new(2 -1 ,0 + 0 );v673.Parent=v672;v30(v84.Sliders,{Refresh=function() local v1770=1243 -(157 + 1086) ;while true do if (v1770==(1 -0)) then v672.BackgroundColor3=v56.AccentLight;break;end if (v1770==(0 -0)) then v667.BackgroundColor3=v56.Sidebar;v670.BackgroundColor3=v56.AccentDark;v1770=1 -0 ;end end end});v660=13 -3 ;end if (v660==(825 -(599 + 220))) then v666.AutoButtonColor=false;v666.Text="";v667=Instance.new("Frame");v667.Parent=v666;v667.AnchorPoint=Vector2.new(0 -0 ,1931.5 -(1813 + 118) );v667.BackgroundColor3=v56.Sidebar;v667.Position=UDim2.new(0 + 0 ,1219 -(841 + 376) ,0.5 -0 ,0 + 0 );v660=19 -12 ;end if (v660==10) then v674=false;v675=nil;function v675(v1771) local v1772=v667.AbsolutePosition.X;local v1773=v667.AbsoluteSize.X;if (v1773<=(859 -(464 + 395))) then return;end local v1774=v15((v1771.Position.X-v1772)/v1773 ,0 -0 ,1);local v1775=v14(v656 + ((v657-v656) * v1774) + 0.5 + 0 );v665.Text=tostring(v1775);v670.Size=UDim2.new(v1774,837 -(467 + 370) ,1,0);v672.Position=UDim2.new(v1774, -8,0.5 -0 , -(6 + 2));if v659 then v659(v1775);end end v51(v666.InputBegan:Connect(function(v1779) if ((v1779.UserInputType==Enum.UserInputType.MouseButton1) or (v1779.UserInputType==Enum.UserInputType.Touch)) then v674=true;v654.ScrollingEnabled=false;v675(v1779);end end));v51(v2.InputEnded:Connect(function(v1780) if ((v1780.UserInputType==Enum.UserInputType.MouseButton1) or (v1780.UserInputType==Enum.UserInputType.Touch)) then if v674 then local v2086=0 -0 ;while true do if (v2086==0) then v674=false;v654.ScrollingEnabled=true;break;end end end end end));v51(v2.InputChanged:Connect(function(v1781) if (v674 and ((v1781.UserInputType==Enum.UserInputType.MouseMovement) or (v1781.UserInputType==Enum.UserInputType.Touch))) then v675(v1781);end end));break;end end end local function v237(v676,v677,v678,v679,v680,v681) local v682=0 + 0 ;local v683;local v684;local v685;local v686;local v687;local v688;local v689;local v690;local v691;local v692;local v693;local v694;while true do if (v682==(8 -4)) then v687.BackgroundColor3=v56.Sidebar;v687.Position=UDim2.new(520 -(150 + 370) ,1294 -(74 + 1208) ,0,73 -43 );v687.Size=UDim2.new(4 -3 , -(18 + 6),0,418 -(14 + 376) );v688=Instance.new("UICorner");v688.CornerRadius=UDim.new(0,10 -4 );v688.Parent=v687;v689=((v680==v679) and v679) or v678 ;v682=4 + 1 ;end if (v682==(2 + 0)) then v30(v84.CardStroke,v685);v686=Instance.new("TextLabel");v686.Parent=v683;v686.BackgroundTransparency=1 + 0 ;v686.Position=UDim2.new(0 -0 ,10 + 2 ,78 -(23 + 55) ,13 -7 );v686.Size=UDim2.new(1 + 0 , -(22 + 2),0 -0 ,7 + 13 );v686.Font=v62.FontBold;v682=904 -(652 + 249) ;end if (v682==(21 -13)) then v86(v692,v62.ControlText);v693=Instance.new("UICorner");v693.CornerRadius=UDim.new(1868 -(708 + 1160) ,6);v693.Parent=v692;v694=nil;function v694() local v1782=0 -0 ;while true do if (v1782==(0 -0)) then v687.BackgroundColor3=v56.Sidebar;if (v689==v678) then local v2117=27 -(10 + 17) ;while true do if (v2117==1) then v692.BackgroundColor3=v56.Sidebar;v692.TextColor3=v56.TextSecondary;break;end if (v2117==(0 + 0)) then v690.BackgroundColor3=v56.AccentDark;v690.TextColor3=v56.Background;v2117=1733 -(1400 + 332) ;end end else local v2118=0 -0 ;while true do if (v2118==1) then v690.BackgroundColor3=v56.Sidebar;v690.TextColor3=v56.TextSecondary;break;end if (v2118==(1908 -(242 + 1666))) then v692.BackgroundColor3=v56.AccentDark;v692.TextColor3=v56.Background;v2118=1;end end end break;end end end v30(v84.Selectors,{Refresh=v694});v682=4 + 5 ;end if ((3 + 3)==v682) then v690.TextColor3=((v689==v678) and v56.Background) or v56.TextSecondary ;v86(v690,v62.ControlText);v691=Instance.new("UICorner");v691.CornerRadius=UDim.new(0,6);v691.Parent=v690;v692=Instance.new("TextButton");v692.Parent=v687;v682=7;end if (v682==(3 + 0)) then v686.Text=v677;v686.TextColor3=v56.TextPrimary;v686.TextXAlignment=Enum.TextXAlignment.Left;v86(v686,v62.ItemTitle);v30(v84.TextPrimary,v686);v687=Instance.new("Frame");v687.Parent=v683;v682=944 -(850 + 90) ;end if (v682==(15 -6)) then v690.MouseButton1Click:Connect(function() v689=v678;v694();if v681 then v681(v678);end end);v692.MouseButton1Click:Connect(function() v689=v679;v694();if v681 then v681(v679);end end);break;end if (v682==0) then v683=Instance.new("Frame");v683.Parent=v676;v683.BackgroundColor3=v56.CardBg;v683.BackgroundTransparency=v53.UITransparency * (1390.65 -(360 + 1030)) ;v683.Size=UDim2.new(1 + 0 ,0 -0 ,0 -0 ,1727 -(909 + 752) );v30(v84.CardBg,v683);v684=Instance.new("UICorner");v682=1224 -(109 + 1114) ;end if (v682==(9 -4)) then v690=Instance.new("TextButton");v690.Parent=v687;v690.BackgroundColor3=((v689==v678) and v56.AccentDark) or v56.Sidebar ;v690.Size=UDim2.new(0.5 + 0 ,0,1,242 -(6 + 236) );v690.AutoButtonColor=false;v690.Font=v62.FontBold;v690.Text=v678;v682=4 + 2 ;end if (v682==(6 + 1)) then v692.BackgroundColor3=((v689==v679) and v56.AccentDark) or v56.Sidebar ;v692.Position=UDim2.new(0.5 -0 ,0 -0 ,1133 -(1076 + 57) ,0);v692.Size=UDim2.new(0.5 + 0 ,689 -(579 + 110) ,1 + 0 ,0 + 0 );v692.AutoButtonColor=false;v692.Font=v62.FontBold;v692.Text=v679;v692.TextColor3=((v689==v679) and v56.Background) or v56.TextSecondary ;v682=5 + 3 ;end if (v682==(408 -(174 + 233))) then v684.CornerRadius=UDim.new(0,8);v684.Parent=v683;v685=Instance.new("UIStroke");v685.Color=v56.CardStroke;v685.Thickness=2 -1 ;v685.Transparency=0.4 -0 ;v685.Parent=v683;v682=2;end end end local function v238(v695,v696,v697,v698) local v699=0 + 0 ;local v700;local v701;local v702;local v703;local v704;local v705;local v706;local v707;local v708;while true do if (v699==6) then v705.TextXAlignment=Enum.TextXAlignment.Right;v86(v705,v62.ControlText);v706=Instance.new("Frame");v706.Parent=v700;v706.BackgroundTransparency=1175 -(663 + 511) ;v706.Position=UDim2.new(0 + 0 ,3 + 9 ,0 -0 ,20 + 12 );v699=16 -9 ;end if (v699==4) then v86(v703,v62.ItemTitle);v30(v84.TextPrimary,v703);v704=v697[2 -1 ];for v1783,v1784 in ipairs(v697) do if (v1784.Hex==v53.ESPColorHex) then v704=v1784;break;end end v705=Instance.new("TextLabel");v705.Parent=v700;v699=3 + 2 ;end if (v699==(0 -0)) then v700=Instance.new("Frame");v700.Parent=v695;v700.BackgroundColor3=v56.CardBg;v700.BackgroundTransparency=v53.UITransparency * 0.65 ;v700.Size=UDim2.new(1 + 0 ,0 + 0 ,722 -(478 + 244) ,587 -(440 + 77) );v30(v84.CardBg,v700);v699=1;end if (v699==1) then v701=Instance.new("UICorner");v701.CornerRadius=UDim.new(0,4 + 4 );v701.Parent=v700;v702=Instance.new("UIStroke");v702.Color=v56.CardStroke;v702.Thickness=1;v699=7 -5 ;end if (v699==7) then v706.Size=UDim2.new(1557 -(655 + 901) , -(5 + 19),0 + 0 ,19 + 9 );v707=Instance.new("UIListLayout");v707.Parent=v706;v707.FillDirection=Enum.FillDirection.Horizontal;v707.HorizontalAlignment=Enum.HorizontalAlignment.Left;v707.VerticalAlignment=Enum.VerticalAlignment.Center;v699=32 -24 ;end if ((1448 -(695 + 750))==v699) then v703.Position=UDim2.new(0 -0 ,12,0,8 -2 );v703.Size=UDim2.new(0.65 -0 ,351 -(285 + 66) ,0 -0 ,1330 -(682 + 628) );v703.Font=v62.FontBold;v703.Text=v696;v703.TextColor3=v56.TextPrimary;v703.TextXAlignment=Enum.TextXAlignment.Left;v699=1 + 3 ;end if (v699==(304 -(176 + 123))) then v705.BackgroundTransparency=1 + 0 ;v705.Position=UDim2.new(0.65 + 0 ,0,269 -(239 + 30) ,6);v705.Size=UDim2.new(0.35 + 0 , -(12 + 0),0 -0 ,62 -42 );v705.Font=v62.FontBold;v705.Text=v704.Name;v705.TextColor3=v704.Color;v699=6;end if ((323 -(306 + 9))==v699) then v707.Padding=UDim.new(0,6);v708={};for v1785,v1786 in ipairs(v697) do local v1787=0;local v1788;local v1789;local v1790;while true do if (v1787==(6 -4)) then v1789.Parent=v1788;v1790=Instance.new("UIStroke");v1790.Color=Color3.fromRGB(45 + 210 ,255,157 + 98 );v1790.Thickness=((v1786.Hex==v704.Hex) and (1.2000000000000002 + 1)) or 0 ;v1787=8 -5 ;end if (v1787==0) then v1788=Instance.new("TextButton");v1788.Parent=v706;v1788.BackgroundColor3=v1786.Color;v1788.Size=UDim2.new(0,1399 -(1140 + 235) ,0,16 + 8 );v1787=1 + 0 ;end if (v1787==(1 + 0)) then v1788.AutoButtonColor=false;v1788.Text="";v1789=Instance.new("UICorner");v1789.CornerRadius=UDim.new(53 -(33 + 19) ,0 + 0 );v1787=5 -3 ;end if (v1787==(2 + 1)) then v1790.Parent=v1788;v30(v708,v1790);v1788.MouseButton1Click:Connect(function() local v2087=0 -0 ;while true do if ((2 + 0)==v2087) then if v698 then v698(v1786);end break;end if (v2087==(689 -(586 + 103))) then for v2303,v2304 in ipairs(v708) do v2304.Thickness=0;end v1790.Thickness=2.2;v2087=1 + 0 ;end if ((2 -1)==v2087) then v705.Text=v1786.Name;v705.TextColor3=v1786.Color;v2087=2;end end end);break;end end end break;end if (v699==(1490 -(1309 + 179))) then v702.Transparency=0.4;v702.Parent=v700;v30(v84.CardStroke,v702);v703=Instance.new("TextLabel");v703.Parent=v700;v703.BackgroundTransparency=1 -0 ;v699=2 + 1 ;end end end local function v239(v709,v710,v711,v712) local v713=Instance.new("Frame");v713.Parent=v709;v713.BackgroundColor3=v56.CardBg;v713.BackgroundTransparency=v53.UITransparency * (0.65 -0) ;v713.Size=UDim2.new(1 + 0 ,0,0 -0 ,99 -49 );v30(v84.CardBg,v713);local v719=Instance.new("UICorner");v719.CornerRadius=UDim.new(609 -(295 + 314) ,8);v719.Parent=v713;local v722=Instance.new("UIStroke");v722.Color=v56.CardStroke;v722.Thickness=2 -1 ;v722.Transparency=0.4;v722.Parent=v713;v30(v84.CardStroke,v722);local v728=Instance.new("TextLabel");v728.Parent=v713;v728.BackgroundTransparency=1963 -(1300 + 662) ;v728.Position=UDim2.new(0,37 -25 ,0,0);v728.Size=UDim2.new(1755.56 -(1178 + 577) ,0 + 0 ,2 -1 ,0);v728.Font=v62.FontBold;v728.Text=v710;v728.TextColor3=v56.TextPrimary;v728.TextXAlignment=Enum.TextXAlignment.Left;v86(v728,v62.ItemTitle);v30(v84.TextPrimary,v728);local v740=Instance.new("TextButton");v740.Parent=v713;v740.BackgroundColor3=v56.AccentDark;v740.Position=UDim2.new(1405.58 -(851 + 554) ,0 + 0 ,0.5, -(41 -26));v740.Size=UDim2.new(0.42 -0 , -(314 -(115 + 187)),0 + 0 ,29 + 1 );v740.AutoButtonColor=false;v740.Font=v62.FontBold;v740.Text=v711;v740.TextColor3=v56.Background;v86(v740,v62.ControlText);v30(v84.AccentBg,v740);local v751=Instance.new("UICorner");v751.CornerRadius=UDim.new(0,23 -17 );v751.Parent=v740;v740.MouseButton1Click:Connect(function() local v1146=1161 -(160 + 1001) ;while true do if (v1146==(0 + 0)) then v740.BackgroundColor3=v56.AccentLight;task.delay(0.12 + 0 ,function() if (v740 and v740.Parent) then v740.BackgroundColor3=v56.AccentDark;end end);v1146=1 -0 ;end if ((359 -(237 + 121))==v1146) then if v712 then v712(v740);end break;end end end);end local v240=function() end;local v241=function() end;local v242=function() end;local v243=function(v754) end;local v244=function() end;local v245={Ambient=v4.Ambient,OutdoorAmbient=v4.OutdoorAmbient,Brightness=v4.Brightness,ClockTime=v4.ClockTime,FogEnd=v4.FogEnd,GlobalShadows=v4.GlobalShadows};local v246=v234("มองทะลุ (ESP)",898 -(525 + 372) ,"มองทะลุทางอ้อม (ไม่แตะ Workspace)","ปรับแต่งสีและข้อมูลเสริม");local v247=v234("การเคลื่อนไหว",3 -1 ,"ระบบวิ่งไว สไลด์ และขับรถ","กระโดดไม่จำกัด ทะลุกำแพง และบิน");local v248=v234("แสง & บูสต์ FPS",3,"ปรับแสงแมพ สว่าง และเอฟเฟกต์","ลดหน่วง ลดกราฟิก บูสต์ FPS");local v249=v234("ตั้งค่า & กันแบน",4,"กันแบน กันย้ายเซิฟ ปกปิดชื่อ","เซฟตั้งค่า ธีม และเครดิต");v235(v246.Left,"เปิด/ปิด มองทะลุทั้งหมด (ทุกแมพ)","ทำงานนอก Workspace ทั้งหมด กันแมพตรวจจับ + กรองกันส่าย",v53.ESPMaster,function(v755) local v756=0;while true do if (v756==(0 -0)) then v53.ESPMaster=v755;v244();break;end end end);v235(v246.Left,"ไฮไลท์เรืองแสง Stealth Chams","เก็บ Highlight ใน gethui() ไม่ยุ่งกับ Workspace ตรวจจับไม่เจอ",v53.ESPChams,function(v757) v53.ESPChams=v757;end);v235(v246.Left,"X-Ray กำแพงโปร่งใส (อัปเดตอัตโนมัติ)","ปรับกำแพงในแมพให้โปร่งใส (หากแมพเข้มงวดตรวจเจอ ให้ปิดตัวนี้)",v53.ESPWallXRay,function(v759) local v760=142 -(96 + 46) ;while true do if (v760==0) then v53.ESPWallXRay=v759;v244();break;end end end);v235(v246.Left,"กรอบตำแหน่ง 2D HUD นิ่งสนิท","กรอบมองทะลุบนชั้น UI ลับ พร้อมระบบล็อกกันส่าย (Deadzone)",v53.ESPBox2D,function(v761) v53.ESPBox2D=v761;end);v235(v246.Left,"จำลองหุ่นเงา 3D Viewport (ทางอ้อม)","แสดงหุ่นเงา 3D ใน ViewportFrame ใช้ได้แม้แมพบล็อก Highlight",v53.ESPSilhouette,function(v763) v53.ESPSilhouette=v763;end);v235(v246.Left,"เรดาร์วงกลม 2D Tactical Radar","แสดงจุดตำแหน่งและทิศทางศัตรูรอบตัวมุมขวาบน (ลากย้ายได้)",v53.ESPRadar,function(v765) v53.ESPRadar=v765;end);v235(v246.Left,"เส้นชี้ตำแหน่ง HUD Laser Tracer","ลากเส้นบนหน้าจอลับไปยังเป้าหมาย ไม่สร้างวัตถุในตัวละคร",v53.ESPTracer,function(v767) v53.ESPTracer=v767;end);v237(v246.Left,"จุดเริ่มต้นเส้น Tracer","ล่างจอ","กลางจอ",v53.ESPTracerOrigin,function(v769) v53.ESPTracerOrigin=v769;end);v235(v246.Left,"เส้นทิศทางการมอง Look Line","แสดงเส้นชี้ทิศทางที่ศัตรูกำลังหันหน้ามองอยู่",v53.ESPLookLine,function(v771) v53.ESPLookLine=v771;end);v235(v246.Left,"จุดเล็งศีรษะ Head Dot (กันส่าย)","แสดงจุดเล็งบริเวณศีรษะที่ผ่านการกรองการสั่นแล้ว",v53.ESPHeadDot,function(v773) v53.ESPHeadDot=v773;end);v238(v246.Right,"เลือกสี ESP (ไฮไลท์/กรอบ/เส้น/ป้าย)",v61,function(v775) v53.ESPColorHex=v775.Hex;v54=v775.Color;v241();v242();end);v235(v246.Right,"โหมดสีรุ้ง Rainbow ESP (ทุกแมพ)","ไล่เฉดสี RGB อัตโนมัติทั้งไฮไลท์ กรอบ เส้น และป้ายชื่อ",v53.ESPRainbow,function(v779) v53.ESPRainbow=v779;end);v235(v246.Right,"ใช้สีตามทีมอัตโนมัติ (เฉพาะแมพมีทีม)","แสดงสีไฮไลท์และชื่อตามสีทีมของผู้เล่นแต่ละคน",v53.ESPUseTeamColor,function(v781) v53.ESPUseTeamColor=v781;end);v236(v246.Right,"ความหนากรอบและเส้น",1,5,v53.ESPThickness,function(v783) v53.ESPThickness=v783;end);v235(v246.Right,"แสดงชื่อและระยะห่างเหนือหัว","ล็อกป้ายชื่อกับลำตัวแบบไม่ส่ายตามการหันหัว",v53.ESPNameDist,function(v785) v53.ESPNameDist=v785;end);v235(v246.Right,"แสดงหลอดเลือดและตัวเลข","แสดงแถบพลังชีวิตใต้ชื่อเป้าหมาย",v53.ESPHealth,function(v787) v53.ESPHealth=v787;end);v235(v246.Right,"แสดงอาวุธที่ถืออยู่ (เฉพาะบางแมพ)","แสดงชื่อปืนหรือไอเทมในมือของเป้าหมายใต้ป้ายชื่อ",v53.ESPWeapon,function(v789) v53.ESPWeapon=v789;end);v235(v246.Right,"ซ่อนเพื่อนร่วมทีม (เฉพาะแมพมีทีม)","ไม่แสดง ESP กับผู้เล่นที่อยู่ทีมเดียวกัน",v53.ESPTeamCheck,function(v791) v53.ESPTeamCheck=v791;end);v235(v246.Right,"มองซอมบี้ / บอท / มอนสเตอร์","แสดงไฮไลท์และป้ายชื่อซอมบี้ บอท หรือมอนสเตอร์ในแมพ",v53.ESPZombies,function(v793) v53.ESPZombies=v793;end);v235(v246.Right,"มองของดรอป / กล่องไอเทม","แสดงตำแหน่งสิ่งของ อาวุธ และกล่องที่ตกอยู่ตามพื้น",v53.ESPItems,function(v795) v53.ESPItems=v795;end);v235(v246.Right,"มองพาหนะ / ร่างสลบ / โล่ตั้งพื้น","แสดงตำแหน่งรถยนต์ ร่างผู้เล่น และโล่กำบังในแมพ",v53.ESPExtras,function(v797) v53.ESPExtras=v797;end);v236(v246.Right,"ระยะมองทะลุสูงสุด (เมตร)",877 -(643 + 134) ,1083 + 1917 ,v53.ESPMaxDist,function(v799) v53.ESPMaxDist=v799;end);v235(v247.Left,"วิ่งไวพิเศษ Speed Boost (ทุกแมพ)","เพิ่มความเร็วเดินและวิ่ง ทะลุสคริปต์ล็อคความเร็วทุกแมพ",v53.SpeedBoost,function(v801) v53.SpeedBoost=v801;v240();end);v236(v247.Left,"ระดับความเร็ววิ่ง",38 -22 ,150,v53.WalkSpeed,function(v803) v53.WalkSpeed=v803;v240();end);v237(v247.Left,"โหมดเร่งความเร็ววิ่ง","ผสม (แนะนำ)","วาร์ปสเต็ป (ทะลุล็อค)",v53.SpeedMethod,function(v805) v53.SpeedMethod=v805;end);v235(v247.Left,"สไลด์ไวพิเศษ (เฉพาะบางแมพ)","เพิ่มความเร็วพุ่งตัวเวลากดย่อหรือสไลด์ (C / Ctrl)",v53.FastSlide,function(v807) v53.FastSlide=v807;end);v236(v247.Left,"ความเร็วการสไลด์",111 -81 ,173 + 7 ,v53.SlideSpeed,function(v809) v53.SlideSpeed=v809;end);v235(v247.Left,"ขับรถไวพิเศษ (เฉพาะแมพที่มีรถ)","เร่งความเร็วและแรงบิดเมื่อนั่งขับรถยนต์หรือพาหนะ",v53.FastCar,function(v811) v53.FastCar=v811;end);v236(v247.Left,"ความเร็วรถสูงสุด",98 -48 ,300,v53.CarSpeed,function(v813) v53.CarSpeed=v813;end);v235(v247.Right,"กระโดดสูงพิเศษ High Jump (ทุกแมพ)","ส่งแรงยกตัวละครต่อเนื่องเมื่อกดกระโดด ทะลุล็อคกระโดด",v53.HighJump,function(v815) v53.HighJump=v815;v240();end);v236(v247.Right,"ระดับความสูงกระโดด",102 -52 ,939 -(316 + 403) ,v53.JumpPower,function(v817) local v818=0 + 0 ;while true do if (v818==0) then v53.JumpPower=v817;v240();break;end end end);v235(v247.Right,"กระโดดไม่จำกัด Inf Jump (ทุกแมพ)","กดกระโดดซ้ำกลางอากาศได้ต่อเนื่องทั้งมือถือและคอม",v53.InfiniteJump,function(v819) v53.InfiniteJump=v819;end);v235(v247.Right,"เดินทะลุกำแพง Noclip (ทุกแมพ)","เดินทะลุสิ่งกีดขวาง กำแพง และประตูได้ทั้งหมด",v53.Noclip,function(v821) v53.Noclip=v821;if ( not v821 and v10.Character) then for v1527,v1528 in ipairs(v10.Character:GetDescendants()) do if (v1528:IsA("BasePart") and ((v1528.Name=="HumanoidRootPart") or (v1528.Name=="Torso") or (v1528.Name=="UpperTorso") or (v1528.Name=="LowerTorso"))) then v1528.CanCollide=true;end end end end);v235(v247.Right,"โหมดบินอิสระ Fly (มือถือ & คอม)","บินกลางอากาศตามทิศทางกล้อง พร้อมปุ่มขึ้น/ลงบนมือถือ",v53.FlyMode,function(v823) v53.FlyMode=v823;v243(v823);end);v236(v247.Right,"ความเร็วการบิน",41 -26 ,58 + 102 ,v53.FlySpeed,function(v825) v53.FlySpeed=v825;end);v235(v248.Left,"ปรับแสงแมพสว่าง FullBright (ทุกแมพ)","ปรับแสงแมพให้สว่างชัดเจนแม้เป็นเวลากลางคืนหรือในตึกมืด",v53.FullBright,function(v827) v53.FullBright=v827;if ( not v827 and  not v53.NightVision) then pcall(function() local v1529=0 -0 ;while true do if (v1529==(2 + 0)) then v4.FogEnd=v245.FogEnd;break;end if (v1529==1) then v4.Brightness=v245.Brightness;v4.ClockTime=v245.ClockTime;v1529=1 + 1 ;end if ((0 -0)==v1529) then v4.Ambient=v245.Ambient;v4.OutdoorAmbient=v245.OutdoorAmbient;v1529=4 -3 ;end end end);end end);v235(v248.Left,"โหมดมองกลางคืน Night Vision (ทุกแมพ)","เพิ่มความสว่างคมชัดพิเศษในที่มืดสนิทและลบหมอกทึบ",v53.NightVision,function(v829) v53.NightVision=v829;local v831=v4:FindFirstChild("ProScriptNightVision");if v829 then if  not v831 then local v1793=0 -0 ;while true do if (v1793==(0 + 0)) then v831=Instance.new("ColorCorrectionEffect");v831.Name="ProScriptNightVision";v1793=1;end if (v1793==(1 -0)) then v831.Brightness=0.22 + 0 ;v831.Contrast=0.15 -0 ;v1793=19 -(12 + 5) ;end if (v1793==(7 -5)) then v831.TintColor=Color3.fromRGB(469 -249 ,542 -287 ,574 -342 );v831.Parent=v4;break;end end end v831.Enabled=true;elseif v831 then v831:Destroy();end end);v235(v248.Left,"ลบหมอกในแมพ No Fog (ทุกแมพ)","มองเห็นระยะไกลได้ชัดเจนโดยไม่มีหมอกหรือควันบดบัง",v53.NoFog,function(v832) v53.NoFog=v832;if v832 then local v1178=0;while true do if ((0 + 0)==v1178) then v4.FogEnd=9000001461 -(1656 + 317) ;for v1944,v1945 in ipairs(v4:GetChildren()) do if v1945:IsA("Atmosphere") then v1945.Density=0 + 0 ;end end break;end end else v4.FogEnd=v245.FogEnd;end end);v235(v248.Left,"ออร่าเรืองแสงรอบตัว (ทุกแมพ)","สร้างวงแสงนีออนและประกายรอบตัวละครตามสี ESP",v53.CharacterAura,function(v834) local v835=0 + 0 ;while true do if (v835==(0 -0)) then v53.CharacterAura=v834;v241();break;end end end);v235(v248.Left,"อาวุธและมีดเรืองแสงนีออน (ทุกแมพ)","เปลี่ยนวัสดุมีด ปืน และไอเทมในมือเป็นนีออนตามสี ESP",v53.NeonWeapon,function(v836) v53.NeonWeapon=v836;v242();end);v235(v248.Left,"ปลดล็อกสกินทั้งหมด (เฉพาะบางแมพ)","เปิดค่าสกินอาวุธและไอเทมในข้อมูลผู้เล่น",v53.UnlockSkins,function(v838) v53.UnlockSkins=v838;if v838 then task.spawn(function() pcall(function() for v1870,v1871 in ipairs(v10:GetDescendants()) do local v1872=0 -0 ;local v1873;while true do if (0==v1872) then v1873=v25(v1871.Name);if (v1871:IsA("BoolValue") and (v26(v1873,"skin") or v26(v1873,"unlock") or v26(v1873,"owned"))) then v1871.Value=true;end v1872=355 -(5 + 349) ;end if (v1872==(4 -3)) then if ((v1870%(1471 -(266 + 1005)))==0) then task.wait();end break;end end end end);end);end end);v235(v248.Right,"ลดเอฟเฟกต์ ลดหน่วง (ทุกแมพ)","ปิดอนุภาค ควัน ไฟ แสงแฟลช และเอฟเฟกต์ระเบิดในแมพ",v53.ReduceEffects,function(v840) local v841=0 + 0 ;while true do if (v841==0) then v53.ReduceEffects=v840;if v840 then task.spawn(function() for v2025,v2026 in ipairs(v5:GetDescendants()) do local v2027=0 -0 ;while true do if (v2027==0) then if ((v2026:IsA("ParticleEmitter") or v2026:IsA("Smoke") or v2026:IsA("Fire") or v2026:IsA("Sparkles") or v2026:IsA("Trail") or v2026:IsA("Beam")) and (v2026.Name~="ProScriptAuraSpark")) then v2026.Enabled=false;elseif v2026:IsA("Explosion") then v2026.Visible=false;end if ((v2025%(460 -110))==(1696 -(561 + 1135))) then task.wait();end break;end end end end);end break;end end end);v235(v248.Right,"ลดกราฟิกพื้นผิว Low Graphics (ทุกแมพ)","ปรับวัสดุแมพให้เรียบเนียน ปิดเงาและลวดลายลดภาระเครื่อง",v53.LowGraphics,function(v842) v53.LowGraphics=v842;if v842 then v4.GlobalShadows=false;pcall(function() settings().Rendering.QualityLevel=Enum.QualityLevel.Level01;end);task.spawn(function() for v1794,v1795 in ipairs(v5:GetDescendants()) do if (v1795:IsA("BasePart") and  not (v10.Character and v1795:IsDescendantOf(v10.Character))) then local v1946=0;while true do if (v1946==0) then v1795.Material=Enum.Material.SmoothPlastic;v1795.Reflectance=0;v1946=1;end if (v1946==(1 -0)) then v1795.CastShadow=false;break;end end elseif (v1795:IsA("Decal") or v1795:IsA("Texture")) then v1795.Transparency=3 -2 ;elseif (v1795:IsA("MeshPart") and  not (v10.Character and v1795:IsDescendantOf(v10.Character))) then v1795.TextureID="";end if ((v1794%(1416 -(507 + 559)))==(0 -0)) then task.wait();end end end);else v4.GlobalShadows=v245.GlobalShadows;end end);v235(v248.Right,"บูสต์ FPS สูงสุด Max FPS (ทุกแมพ)","ปิด PostEffect หมอก น้ำสะท้อน และปรับแต่งเอนจินให้ลื่นสุด",v53.FPSBoost,function(v844) local v845=0;while true do if (v845==0) then v53.FPSBoost=v844;if v844 then v4.FogEnd=10451618007 -1451618519 ;v4.GlobalShadows=false;pcall(function() local v1947=v5:FindFirstChildOfClass("Terrain");if v1947 then local v2090=388 -(212 + 176) ;while true do if (1==v2090) then v1947.WaterReflectance=0;v1947.WaterTransparency=0;break;end if (v2090==(905 -(250 + 655))) then v1947.WaterWaveSize=0;v1947.WaterWaveSpeed=0;v2090=2 -1 ;end end end end);for v1948,v1949 in ipairs(v4:GetChildren()) do if (v1949:IsA("PostEffect") and (v1949.Name~="ProScriptBlur") and (v1949.Name~="ProScriptNightVision")) then v1949.Enabled=false;end end pcall(function() if (type(setfpscap)=="function") then setfpscap(1745 -746 );end end);end break;end end end);v239(v248.Right,"ล้างหน่วยความจำลดค้าง","เคลียร์แคชทันที",function(v846) pcall(function() collectgarbage("collect");v846.Text="ล้างแคชแล้ว!";task.wait(1.2 -0 );v846.Text="เคลียร์แคชทันที";end);end);v235(v249.Left,"กันโดนแบน Anti-Ban (ทุกแมพ)","บล็อกรีโมทตรวจจับความเร็ว การบิน และรายงานแอดมินอัตโนมัติ",v53.AntiBan,function(v847) v53.AntiBan=v847;end);v235(v249.Left,"กันโดนย้ายเซิฟ Anti-ServerHop","ป้องกันสคริปต์เซิร์ฟเวอร์เตะหรือย้ายห้องอัตโนมัติ (Teleport Block)",v53.AntiServerHop,function(v849) v53.AntiServerHop=v849;end);v235(v249.Left,"ปกปิดชื่อจากแอดมิน Name Spoof","ปลอมแปลงชื่อบนหัวตัวละคร รายชื่อ และแชทให้แอดมินตรวจไม่เจอ",v53.HideNameAdmin,function(v851) v53.HideNameAdmin=v851;v209.Text=(v851 and (v53.SpoofedName   .. "***")) or (v27(v10.Name,1,5)   .. "***") ;v219.Text=(v851 and "Stealth ESP + ปิดชื่อ") or "ปกปิดชื่อ: ปิดอยู่" ;end);v235(v249.Left,"ป้องกันหลุด Anti-AFK (ทุกแมพ)","ขยับสถานะจำลองอัตโนมัติไม่ให้โดนเตะออกจากเซิร์ฟเวอร์",v53.AntiAFK,function(v855) v53.AntiAFK=v855;end);v236(v249.Left,"ขนาดตัวอักษร (%)",2046 -(1869 + 87) ,125,v53.UIFontScale,function(v857) v87(v857);end);v236(v249.Left,"ความโปร่งใสพื้นหลัง (%)",0 -0 ,80,v14(v53.UITransparency * 100 ),function(v858) v88(v858/100 );end);v235(v249.Left,"เบลอฉากหลังขณะเปิดเมนู","เปิดเอฟเฟกต์เบลอภาพพื้นหลังเพื่อความสมูทสบายตา",v53.UIBlur,function(v859) v53.UIBlur=v859;v66.Enabled=v859 and v133 and  not v134 ;if v66.Enabled then v66.Size=1913 -(484 + 1417) ;end end);v239(v249.Right,"เปลี่ยนธีมสีเมนู (5 สไตล์)",v53.ThemePreset,function(v862) local v863=0;local v864;local v865;local v866;while true do if (v863==(2 -1)) then for v1796,v1797 in ipairs(v864) do if (v1797==v53.ThemePreset) then v865=(v1796% #v864) + (1 -0) ;break;end end v866=v864[v865];v863=2;end if (v863==(773 -(48 + 725))) then v864={"เขียวมรกต","เขียวซอฟต์","น้ำเงินไซเบอร์","ม่วงนีออน","แดงดาร์ก"};v865=1 + 0 ;v863=1;end if (v863==(1 + 1)) then v91(v866);v862.Text=v866;break;end end end);v239(v249.Right,"บันทึกการตั้งค่าทั้งหมด","เซฟลงเครื่อง",function(v867) if v59() then v867.Text="บันทึกสำเร็จ!";else v867.Text="ไม่รองรับเซฟไฟล์";end task.wait(854.4 -(152 + 701) );v867.Text="เซฟลงเครื่อง";end);v239(v249.Right,"โหลดการตั้งค่าที่บันทึกไว้","โหลดตั้งค่า",function(v869) if v60() then v91(v53.ThemePreset);v87(v53.UIFontScale);v88(v53.UITransparency);v869.Text="โหลดสำเร็จ!";else v869.Text="ไม่พบไฟล์เซฟ";end task.wait(1312.4 -(430 + 881) );v869.Text="โหลดตั้งค่า";end);v239(v249.Right,"ดิสคอร์ดกลุ่มพูดคุย","คัดลอกลิงก์",function(v871) pcall(function() if v39 then local v1537=0 + 0 ;while true do if (v1537==(895 -(557 + 338))) then v39("https://discord.gg/gZpkSgmR8");v871.Text="คัดลอกแล้ว!";v1537=1 + 0 ;end if (v1537==1) then task.wait(1.5);v871.Text="คัดลอกลิงก์";break;end end end end);end);v239(v249.Right,"รีเซ็ตตำแหน่งปุ่มเปิด/ปิด","ซ้ายบนกลางๆ",function() v65(v94,v63,{Position=v92});end);v239(v249.Right,"ปิดสคริปต์ถาวร","ลบเมนู",function() v53.ESPMaster=false;v53.ESPWallXRay=false;v53.SpeedBoost=false;v53.HighJump=false;v53.FlyMode=false;v53.Noclip=false;v53.CharacterAura=false;v240();v241();v49();end);v89=1;v90[1].Page.Visible=true;v90[2 -1 ].Button.BackgroundColor3=v56.AccentDark;v90[3 -2 ].Label.TextColor3=v56.Background;v90[2 -1 ].Pill.BackgroundColor3=v56.Background;v90[2 -1 ].Pill.Size=UDim2.new(801 -(499 + 302) ,870 -(39 + 827) ,0 -0 ,48 -26 );v91(v53.ThemePreset);v87(v53.UIFontScale);v88(v53.UITransparency);local v256=false;local v257=nil;local v258=nil;local v259=nil;v51(v189.InputBegan:Connect(function(v879) if ((v879.UserInputType==Enum.UserInputType.MouseButton1) or (v879.UserInputType==Enum.UserInputType.Touch)) then v256=true;v258=v879.Position;v259=v114.Size;v879.Changed:Connect(function() if (v879.UserInputState==Enum.UserInputState.End) then v256=false;end end);end end));v51(v189.InputChanged:Connect(function(v880) if ((v880.UserInputType==Enum.UserInputType.MouseMovement) or (v880.UserInputType==Enum.UserInputType.Touch)) then v257=v880;end end));v51(v2.InputChanged:Connect(function(v881) if ((v881==v257) and v256 and  not v134) then local v1191=v881.Position-v258 ;local v1192=((v128.Scale>(0 -0)) and v128.Scale) or 1 ;local v1193=v15(v259.X.Offset + (v1191.X/v1192) ,v110,v112);local v1194=v15(v259.Y.Offset + (v1191.Y/v1192) ,v111,v113);v114.Size=UDim2.new(0 -0 ,v1193,0,v1194);v198=v114.Size;end end));local v260=false;local v261=false;local v262=Instance.new("Frame");v262.Name="MobileFlyPad";v262.Parent=v72;v262.BackgroundTransparency=1 + 0 ;v262.AnchorPoint=Vector2.new(2 -1 ,0.5 + 0 );v262.Position=UDim2.new(1 -0 , -(132 -(103 + 1)),554.48 -(475 + 79) ,0 -0 );v262.Size=UDim2.new(0 -0 ,9 + 53 ,0,134);v262.Visible=false;v262.ZIndex=159 + 21 ;local function v271(v882,v883,v884) local v885=1503 -(1395 + 108) ;local v886;local v887;local v888;while true do if (v885==(0 -0)) then v886=Instance.new("TextButton");v886.Parent=v262;v886.BackgroundColor3=v56.Background;v886.BackgroundTransparency=1204.14 -(7 + 1197) ;v885=1;end if (v885==(3 + 2)) then v51(v886.InputEnded:Connect(function(v1798) if ((v1798.UserInputType==Enum.UserInputType.Touch) or (v1798.UserInputType==Enum.UserInputType.MouseButton1)) then v884(false);v886.BackgroundColor3=v56.Background;v886.TextColor3=v56.AccentLight;end end));break;end if (v885==(2 + 1)) then v887=Instance.new("UICorner");v887.CornerRadius=UDim.new(320 -(27 + 292) ,0 -0 );v887.Parent=v886;v888=Instance.new("UIStroke");v885=4 -0 ;end if (v885==(16 -12)) then v888.Color=v56.AccentLight;v888.Thickness=1.8 -0 ;v888.Parent=v886;v51(v886.InputBegan:Connect(function(v1799) if ((v1799.UserInputType==Enum.UserInputType.Touch) or (v1799.UserInputType==Enum.UserInputType.MouseButton1)) then local v1956=0 -0 ;while true do if ((139 -(43 + 96))==v1956) then v884(true);v886.BackgroundColor3=v56.AccentDark;v1956=1;end if (v1956==(4 -3)) then v886.TextColor3=v56.Background;break;end end end end));v885=5;end if (v885==2) then v886.Text=v882;v886.TextColor3=v56.AccentLight;v886.TextSize=18;v886.ZIndex=408 -227 ;v885=3 + 0 ;end if (v885==(1 + 0)) then v886.Position=UDim2.new(0 -0 ,0 + 0 ,0 -0 ,v883);v886.Size=UDim2.new(0 + 0 ,60,0,5 + 55 );v886.AutoButtonColor=false;v886.Font=v62.FontHeading;v885=1753 -(1414 + 337) ;end end end v271("ขึ้น",1940 -(1642 + 298) ,function(v889) v260=v889;end);v271("ลง",187 -115 ,function(v890) v261=v890;end);function v243(v891) if v13 then local v1196=0 -0 ;while true do if (v1196==(0 -0)) then v262.Visible=v891;if v891 then v82(v262,12);end break;end end else v262.Visible=false;end end local v272={WarZFespRemote=true,MotionProbe=true,CharacterSyncProbeReport=true,WarZPlayerReport=true,Killcam_Report=true,WarZOwnerMovementDiagnostics=true,WarZLatencyDebug=true,WarZRemotePlayerMotionDiagnostics=true,WarZVisibilityDiagnostics=true,WarZStartupReport=true,WarZSwimDebug=true,WarZPlayerListDebug=true,WarZPOVCaptureDebug=true,WarZMobileDebug=true,WarZDevFlight=true,WarZDevSpectate=true,WarZDevAction=true,MovementCorrection=true,AntiCheat=true,ExploitReport=true,KickPlayer=true,BanPlayer=true,SecurityCheck=true,IntegrityCheck=true};local v273={"serverhop","joinserver","teleport","switchserver","transferserver","kick","ban","punish"};pcall(function() if (v40 and v42) then local v1198=0;local v1199;while true do if (v1198==0) then v1199=nil;v1199=v40(game,"__namecall",v44(function(v1957,...) local v1958=v42();if  not v43() then if (v53.AntiBan and ((v1958=="FireServer") or (v1958=="InvokeServer") or (v1958=="Fire") or (v1958=="Invoke"))) then if (typeof(v1957)=="Instance") then local v2307=v1957.Name;if v272[v2307] then return nil;end local v2308=v25(v2307);if (v26(v2308,"anticheat") or v26(v2308,"exploit") or v26(v2308,"probe") or v26(v2308,"telemetry")) then return nil;end if v53.AntiServerHop then for v2384,v2385 in ipairs(v273) do if (v26(v2308,v2385) and  not v26(v2308,"fasttravel")) then return nil;end end end end end if (v53.AntiBan and (v1958=="Kick") and (v1957==v10)) then return nil;end if (v53.AntiServerHop and (v1957==v9) and ((v1958=="Teleport") or (v1958=="TeleportToPlaceInstance") or (v1958=="TeleportAsync"))) then return nil;end end return v1199(v1957,...);end));break;end end end end);pcall(function() if v41 then local v1200=0;local v1201;while true do if (v1200==0) then v1201=v9.Teleport;v41(v1201,v44(function(v1959,...) if ( not v43() and v53.AntiServerHop) then return nil;end return v1201(v1959,...);end));break;end end end end);local v274=v10.Name;local v275=v10.DisplayName;local function v276(v892) if  not v53.HideNameAdmin then return;end if ((v892:IsA("TextLabel") or v892:IsA("TextBox")) and  not v892:IsDescendantOf(v72)) then local v1202=v892.Text;if ((v1202==v274) or (v1202==v275)) then v892.Text=v53.SpoofedName;elseif v26(v1202,v274,1 + 0 ,true) then v892.Text=v28(v1202,v274,v53.SpoofedName);end end end local function v277() if  not v53.HideNameAdmin then return;end local v893=v53.SpoofedName;local v894=v10.Character;if v894 then local v1203=v894:FindFirstChildOfClass("Humanoid");if (v1203 and (v1203.DisplayName~=v893)) then pcall(function() v1203.DisplayName=v893;end);end for v1558,v1559 in ipairs(v894:GetDescendants()) do v276(v1559);end end task.spawn(function() for v1204,v1205 in ipairs(v11:GetDescendants()) do local v1206=0;while true do if (0==v1206) then v276(v1205);if ((v1204%(17 + 233))==(0 + 0)) then task.wait();end break;end end end end);end v51(v11.DescendantAdded:Connect(function(v895) if (v53.HideNameAdmin and (v895:IsA("TextLabel") or v895:IsA("TextBox"))) then task.defer(v276,v895);end end));task.spawn(v277);v51(v10.Idled:Connect(function() if v53.AntiAFK then pcall(function() v7:CaptureController();v7:ClickButton2(Vector2.new());end);end end));local v278={"Head","HeadHB","FakeHead","HeadHitbox","HitboxHead","HeadPart","HeadBox","head"};local v279={"UpperTorso","Torso","LowerTorso","Chest","Body","HumanoidRootPart","RootPart","Collider","Hitbox"};local v280={"Cosmetics","RC55_PrivateCandidateDynamics","Characters","Players","Entities","Live","Actors","Bodies","Units","PlayerModels","Ingame","PorZHitboxes","WarZSpatialActors_farm_colorado"};local function v281(v896,v897) for v1148,v1149 in ipairs(v897) do local v1150=0;local v1151;while true do if (v1150==(492 -(18 + 474))) then v1151=v896:FindFirstChild(v1149);if (v1151 and v1151:IsA("BasePart") and (v1151.Transparency<(0.85 + 0))) then return v1151;end break;end end end for v1152,v1153 in ipairs(v897) do local v1154=0 -0 ;local v1155;while true do if (v1154==(1086 -(860 + 226))) then v1155=v896:FindFirstChild(v1153,true);if (v1155 and v1155:IsA("BasePart") and (v1155.Transparency<(303.85 -(121 + 182))) and  not v1155:FindFirstAncestorOfClass("Tool") and  not v1155:FindFirstAncestorOfClass("Accessory")) then return v1155;end break;end end end for v1156,v1157 in ipairs(v897) do local v1158=0 + 0 ;local v1159;while true do if (v1158==(1240 -(988 + 252))) then v1159=v896:FindFirstChild(v1157) or v896:FindFirstChild(v1157,true) ;if (v1159 and v1159:IsA("BasePart")) then return v1159;end break;end end end return nil;end local function v282(v898) if ( not v898 or  not v898.Parent) then return 0 + 0 ,nil,nil,nil,nil;end local v899=0 + 0 ;local v900=nil;for v1160,v1161 in ipairs(v898:GetDescendants()) do if (v1161:IsA("BasePart") and (v1161.Name~="HumanoidRootPart") and (v1161.Transparency<(1970.85 -(49 + 1921)))) then local v1560=890 -(223 + 667) ;local v1561;while true do if (v1560==(52 -(51 + 1))) then v1561=v1161.Size;if ((v1561.X>(0.1 -0)) and (v1561.Y>(0.1 -0)) and (v1561.Z>(1125.1 -(146 + 979))) and (v1561.X<15) and (v1561.Y<(5 + 10)) and (v1561.Z<(620 -(311 + 294)))) then local v2092=0 -0 ;while true do if (v2092==(0 + 0)) then v899=v899 + (1444 -(496 + 947)) ;if  not v900 then v900=v1161;end break;end end end break;end end end end local v901=v898:FindFirstChildOfClass("Humanoid");local v902=v281(v898,v278) or v900 ;local v903=v281(v898,v279) or v900 ;local v904=v898:FindFirstChild("HumanoidRootPart");local v905=(v903 and (v903.Transparency<(1358.85 -(1233 + 125))) and v903) or (v902 and (v902.Transparency<(0.85 + 0)) and v902) or v900 or v904 or (v898:IsA("Model") and v898.PrimaryPart) or v898:FindFirstChildWhichIsA("BasePart",true) ;if  not v902 then v902=v905;end if  not v903 then v903=v905;end return v899,v905,v902,v903,v901;end local v283,v284,v285=nil,nil,nil;local function v286() local v906=v10.Character;if ( not v906 or  not v906.Parent) then local v1207=0;local v1208;while true do if (0==v1207) then v1208=v5:FindFirstChild(v10.Name);if (v1208 and v1208:IsA("Model")) then v906=v1208;else v906=v283;end break;end end end if ( not v906 or  not v906.Parent) then return nil,nil,nil;end local v907=v906:FindFirstChildOfClass("Humanoid") or v285 ;local v908=v906:FindFirstChild("HumanoidRootPart") or v906.PrimaryPart or v906:FindFirstChild("UpperTorso") or v906:FindFirstChild("Torso") or v906:FindFirstChildWhichIsA("BasePart",true) or v284 ;v283=v906;v285=v907;v284=v908;return v906,v907,v908;end local function v287(v909) if (v909 and (v909.MoveDirection.Magnitude>0.02)) then local v1209=0 + 0 ;local v1210;local v1211;while true do if (1==v1209) then if (v1211.Magnitude>(0.01 + 0)) then return v1211.Unit;end return v1210.Unit;end if (v1209==0) then v1210=v909.MoveDirection;v1211=Vector3.new(v1210.X,0,v1210.Z);v1209=1646 -(963 + 682) ;end end end if ( not v13 and  not v2:GetFocusedTextBox() and v12) then local v1212,v1213=0 + 0 ,0;if (v2:IsKeyDown(Enum.KeyCode.W) or v2:IsKeyDown(Enum.KeyCode.Up)) then v1212=v1212 + (1505 -(504 + 1000)) ;end if (v2:IsKeyDown(Enum.KeyCode.S) or v2:IsKeyDown(Enum.KeyCode.Down)) then v1212=v1212-(1 + 0) ;end if (v2:IsKeyDown(Enum.KeyCode.D) or v2:IsKeyDown(Enum.KeyCode.Right)) then v1213=v1213 + 1 + 0 ;end if (v2:IsKeyDown(Enum.KeyCode.A) or v2:IsKeyDown(Enum.KeyCode.Left)) then v1213=v1213-1 ;end if ((v1212~=(0 + 0)) or (v1213~=0)) then local v1802=0 -0 ;local v1803;local v1804;local v1805;local v1806;local v1807;while true do if (v1802==(0 + 0)) then v1803=v12.CFrame.LookVector;v1804=v12.CFrame.RightVector;v1802=1;end if (v1802==2) then v1807=(((v1805.Magnitude>(0.01 + 0)) and (v1805.Unit * v1212)) or Vector3.zero) + (((v1806.Magnitude>(182.01 -(156 + 26))) and (v1806.Unit * v1213)) or Vector3.zero) ;if (v1807.Magnitude>(0.01 + 0)) then return v1807.Unit;end break;end if (v1802==1) then v1805=Vector3.new(v1803.X,0 -0 ,v1803.Z);v1806=Vector3.new(v1804.X,0,v1804.Z);v1802=2;end end end end return Vector3.zero;end function v240() local v910,v911,v910=v286();if  not v911 then return;end pcall(function() local v1162=164 -(149 + 15) ;while true do if (v1162==(960 -(890 + 70))) then v911.WalkSpeed=(v53.SpeedBoost and v53.WalkSpeed) or (133 -(39 + 78)) ;if v53.HighJump then v911:SetStateEnabled(Enum.HumanoidStateType.Jumping,true);v911.UseJumpPower=true;v911.JumpPower=v53.JumpPower;v911.JumpHeight=v15(v53.JumpPower * (482.16 -(14 + 468)) ,15.2 -8 ,223 -143 );else local v1966=0;while true do if (v1966==0) then v911.JumpPower=26 + 24 ;v911.JumpHeight=5.2 + 2 ;break;end end end break;end end end);end local v288=0 + 0 ;local v289=23 + 27 ;local v290=0;local function v291(v912) local v913=0 + 0 ;local v914;local v915;local v916;local v917;local v918;while true do if (v913==(0 -0)) then v914,v915,v916=v286();if ( not v916 or  not v916.Parent) then return;end v913=1 + 0 ;end if ((6 -4)==v913) then v290=v917;v918=(v53.HighJump and v53.JumpPower) or (2 + 54) ;v913=54 -(12 + 39) ;end if (v913==(1 + 0)) then v917=v24();if ( not v912 and ((v917-v290)<(0.18 -0))) then return;end v913=6 -4 ;end if (v913==(2 + 2)) then pcall(function() local v1809=0 + 0 ;local v1810;while true do if (v1809==(0 -0)) then if v915 then local v2129=0;while true do if (v2129==(1 + 0)) then v915.JumpPower=v918;v915:ChangeState(Enum.HumanoidStateType.Jumping);break;end if (v2129==(0 -0)) then v915:SetStateEnabled(Enum.HumanoidStateType.Jumping,true);v915.UseJumpPower=true;v2129=1;end end end v1810=v916.AssemblyLinearVelocity;v1809=1711 -(1596 + 114) ;end if (v1809==1) then v916.AssemblyLinearVelocity=Vector3.new(v1810.X,v918,v1810.Z);v916.CFrame=v916.CFrame + Vector3.new(0 -0 ,714.25 -(164 + 549) ,1438 -(1059 + 379) ) ;break;end end end);break;end if (v913==(3 -0)) then v289=v918;v288=v917 + 0.16 + 0 ;v913=1 + 3 ;end end end v51(v2.JumpRequest:Connect(function() local v919,v920,v921=v286();if  not v921 then return;end if v53.InfiniteJump then v291(true);elseif v53.HighJump then local v1811= not v920 or (v920.FloorMaterial~=Enum.Material.Air) or (v18(v921.AssemblyLinearVelocity.Y)<(398 -(145 + 247))) ;if v1811 then v291(false);end end end));local v292=false;v51(v2.InputBegan:Connect(function(v922,v923) local v924=0 + 0 ;while true do if (v924==(0 + 0)) then if ((v922.KeyCode==Enum.KeyCode.C) or (v922.KeyCode==Enum.KeyCode.LeftControl)) then v292=true;end if ( not v923 and (v922.KeyCode==Enum.KeyCode.Space)) then if v53.InfiniteJump then v291(true);elseif v53.HighJump then local v2130,v2131,v2132=v286();local v2133= not v2131 or (v2131.FloorMaterial~=Enum.Material.Air) or (v2132 and (v18(v2132.AssemblyLinearVelocity.Y)<(17 -11))) ;if v2133 then v291(false);end end end break;end end end));v51(v2.InputEnded:Connect(function(v925) if ((v925.KeyCode==Enum.KeyCode.C) or (v925.KeyCode==Enum.KeyCode.LeftControl)) then v292=false;end end));local v293={};local function v294(v926) if ((v926:IsA("ImageButton") or v926:IsA("TextButton")) and  not v293[v926] and  not v926:IsDescendantOf(v72)) then local v1214=0;local v1215;while true do if (v1214==(0 + 0)) then v1215=v25(v926.Name);if ((v1215=="jumpbutton") or v26(v1215,"jump")) then v293[v926]=true;v51(v926.InputBegan:Connect(function(v2093) if ((v2093.UserInputType==Enum.UserInputType.Touch) or (v2093.UserInputType==Enum.UserInputType.MouseButton1)) then if v53.InfiniteJump then v291(true);elseif v53.HighJump then v291(false);end end end));end break;end end end end local function v295() pcall(function() for v1216,v1217 in ipairs(v11:GetDescendants()) do v294(v1217);if ((v1216%(216 + 34))==(0 -0)) then task.wait();end end end);end v51(v11.DescendantAdded:Connect(function(v927) if (v13 and (v927:IsA("ImageButton") or v927:IsA("TextButton"))) then task.defer(v294,v927);end end));if v13 then task.spawn(v295);end local v296=RaycastParams.new();v296.FilterType=Enum.RaycastFilterType.Exclude;v296.IgnoreWater=true;v3:BindToRenderStep("ProScriptMovementOverride",Enum.RenderPriority.Character.Value + 5 ,function(v928) if  not v72.Parent then return;end local v929,v930,v931=v286();if ( not v929 or  not v931 or  not v931.Parent) then return;end local v932=v15(v928,720.001 -(254 + 466) ,0.05);if ((v24()<v288) and  not v53.FlyMode) then pcall(function() local v1562=0;local v1563;while true do if (v1562==(561 -(544 + 16))) then v931.CFrame=v931.CFrame + Vector3.new(0 -0 ,v289 * (628.28 -(294 + 334)) * v932 ,253 -(236 + 17) ) ;break;end if (v1562==(0 + 0)) then v1563=v931.AssemblyLinearVelocity;if (v1563.Y<(v289 * (0.92 + 0))) then v931.AssemblyLinearVelocity=Vector3.new(v1563.X,v289,v1563.Z);end v1562=3 -2 ;end end end);end if (v53.SpeedBoost and ( not v930 or  not v930.SeatPart) and  not v53.FlyMode) then local v1218=0 -0 ;local v1219;while true do if (v1218==0) then if v930 then pcall(function() v930.WalkSpeed=v53.WalkSpeed;end);end v1219=v287(v930);v1218=1 + 0 ;end if (v1218==(1 + 0)) then if (v1219.Magnitude>(794.02 -(413 + 381))) then local v2034=0;local v2035;local v2036;local v2037;while true do if ((0 + 0)==v2034) then v2035=(v930 and v930.WalkSpeed) or 16 ;v2036=v53.SpeedMethod=="วาร์ปสเต็ป (ทะลุล็อค)" ;v2034=1 -0 ;end if (v2034==1) then v2037=0 -0 ;if (v2036 or (v2035<(v53.WalkSpeed-(1971 -(582 + 1388))))) then v2037=v17(6 -2 ,v53.WalkSpeed-(11 + 3) );else v2037=v17(364 -(326 + 38) ,(v53.WalkSpeed-(47 -31)) * (0.55 -0) );end v2034=622 -(47 + 573) ;end if ((1 + 1)==v2034) then if (v2037>0) then local v2311=v1219 * v2037 * v932 ;local v2312=true;if  not v53.Noclip then local v2364=0 -0 ;local v2365;while true do if (v2364==(0 -0)) then v296.FilterDescendantsInstances={v929,v12};v2365=v5:Raycast(v931.Position,v1219 * (v2311.Magnitude + (1665.6 -(1269 + 395))) ,v296);v2364=493 -(76 + 416) ;end if (1==v2364) then if (v2365 and v2365.Instance and v2365.Instance.CanCollide) then v2312=false;end break;end end end if v2312 then v931.CFrame=v931.CFrame + v2311 ;end end if ( not v2036 and (v24()>=v288)) then pcall(function() local v2332=v931.AssemblyLinearVelocity;local v2333=v1219 * v53.WalkSpeed ;v931.AssemblyLinearVelocity=Vector3.new(v2332.X + ((v2333.X-v2332.X) * (443.55 -(319 + 124))) ,v2332.Y,v2332.Z + ((v2333.Z-v2332.Z) * 0.55) );end);end break;end end end break;end end end if (v53.HighJump and v930) then pcall(function() local v1564=0 -0 ;while true do if ((1007 -(564 + 443))==v1564) then v930.UseJumpPower=true;v930.JumpPower=v53.JumpPower;break;end end end);end end);v51(v3.Stepped:Connect(function() local v933=0;while true do if (v933==0) then if v53.Noclip then local v1880=0;local v1881;while true do if (v1880==0) then v1881=v10.Character or v283 ;if v1881 then for v2237,v2238 in ipairs(v1881:GetDescendants()) do if (v2238:IsA("BasePart") and v2238.CanCollide) then v2238.CanCollide=false;end end end break;end end end if (v53.FullBright or v53.NightVision) then v4.Ambient=Color3.fromRGB(567 -362 ,205,205);v4.OutdoorAmbient=Color3.fromRGB(663 -(337 + 121) ,205,205);v4.Brightness=5.4 -3 ;v4.ClockTime=14;v4.FogEnd=10275743890 -1275744402 ;elseif v53.NoFog then v4.FogEnd=9000001399 -(1261 + 650) ;end break;end end end));local function v300(v934) local v935=0 + 0 ;while true do if (v935==(0 -0)) then if v53.ESPRainbow then local v1887=1817 -(772 + 1045) ;local v1888;while true do if (v1887==0) then v1888=(v24() * (0.28 + 0))%(145 -(102 + 42)) ;return Color3.fromHSV(v1888,1844.85 -(1524 + 320) ,1271 -(1049 + 221) );end end elseif (v934 and v934.IsNPC) then return Color3.fromRGB(411 -(18 + 138) ,195 -115 ,1182 -(67 + 1035) );elseif (v53.ESPUseTeamColor and v934 and v934.TeamColor) then return v934.TeamColor;end return v54;end end end function v241() local v936,v936,v937=v286();if  not v937 then return;end local v938=v937:FindFirstChild("ProScriptAuraLight");local v939=v937:FindFirstChild("ProScriptAuraSpark");local v940=v300(nil);if v53.CharacterAura then if  not v938 then local v1812=348 -(136 + 212) ;while true do if (v1812==2) then v938.Parent=v937;break;end if (v1812==(4 -3)) then v938.Brightness=3.5;v938.Range=16;v1812=2;end if (v1812==(0 + 0)) then v938=Instance.new("PointLight");v938.Name="ProScriptAuraLight";v1812=1 + 0 ;end end end if  not v939 then v939=Instance.new("Sparkles");v939.Name="ProScriptAuraSpark";v939.Parent=v937;end v938.Color=v940;v939.SparkleColor=v940;else local v1222=1604 -(240 + 1364) ;while true do if (v1222==0) then if v938 then v938:Destroy();end if v939 then v939:Destroy();end break;end end end end function v242() if  not v53.NeonWeapon then return;end local v941=v10.Character or v283 ;local v942=v300(nil);if v941 then for v1565,v1566 in ipairs(v941:GetChildren()) do if (v1566:IsA("Tool") or v1566:IsA("Model") or v1566:IsA("Accessory")) then local v1889=0;local v1890;while true do if ((1082 -(1050 + 32))==v1889) then v1890=v25(v1566.Name);if (v1566:IsA("Tool") or v26(v1890,"knife") or v26(v1890,"melee") or v26(v1890,"sword") or v26(v1890,"gun") or v26(v1890,"weapon")) then for v2239,v2240 in ipairs(v1566:GetDescendants()) do if v2240:IsA("BasePart") then v2240.Material=Enum.Material.Neon;v2240.Color=v942;end end end break;end end end end end local v943={"TpsWeapons","WarZClientWeaponVisuals","WarZClientGear"};for v1163,v1164 in ipairs(v943) do local v1165=0 + 0 ;local v1166;while true do if ((644 -(269 + 375))==v1165) then v1166=v5:FindFirstChild(v1164);if v1166 then local v1972=v1166:FindFirstChild(v10.Name);if v1972 then for v2134,v2135 in ipairs(v1972:GetDescendants()) do if v2135:IsA("BasePart") then v2135.Material=Enum.Material.Neon;v2135.Color=v942;end end end end break;end end end end v51(v10.CharacterAdded:Connect(function() local v944=0;while true do if (v944==(726 -(267 + 458))) then v241();v277();break;end if (v944==(0 + 0)) then task.wait(0.3 -0 );v240();v944=1;end end end));local function v301(v945) if  not (v53.ESPMaster and v53.ESPWallXRay) then return;end if ( not v945 or  not v945:IsA("BasePart") or v945:IsA("Terrain")) then return;end if ((v945.Transparency>=0.65) or (v945.Size.Y<=(820.2 -(667 + 151)))) then return;end for v1167,v1168 in ipairs(v0:GetPlayers()) do if (v1168.Character and v945:IsDescendantOf(v1168.Character)) then return;end end local v946=v5.CurrentCamera;if (v946 and v945:IsDescendantOf(v946)) then return;end pcall(function() local v1169=1497 -(1410 + 87) ;while true do if (v1169==0) then v945.LocalTransparencyModifier=1897.74 -(1504 + 393) ;v47[v945]=true;break;end end end);end function v244() local v947=0;while true do if (v947==0) then if  not (v53.ESPMaster and v53.ESPWallXRay) then v48();return;end task.spawn(function() for v1891,v1892 in ipairs(v5:GetDescendants()) do if  not (v53.ESPMaster and v53.ESPWallXRay) then break;end v301(v1892);if ((v1891%400)==(0 -0)) then task.wait();end end end);break;end end end v51(v5.DescendantAdded:Connect(function(v948) if (v53.ESPMaster and v53.ESPWallXRay and v948:IsA("BasePart")) then task.defer(v301,v948);end end));local v302=false;local function v303() local v949=0;local v950;local v951;while true do if (v949==(0 -0)) then v950=v0:GetPlayers();if (( #v950<=(797 -(461 + 335))) or  not v10.Team) then local v1893=0 + 0 ;while true do if (v1893==(1761 -(1730 + 31))) then v302=true;return;end end end v949=1;end if (v949==(1669 -(728 + 939))) then v302=(v951/ #v950)>=(0.85 -0) ;break;end if (v949==(1 -0)) then v951=0 -0 ;for v1817,v1818 in ipairs(v950) do if (v1818.Team==v10.Team) then v951=v951 + (1069 -(138 + 930)) ;end end v949=2;end end end local function v304(v952,v953) local v954=0 + 0 ;local v955;local v956;while true do if (v954==(1 + 0)) then if ((v952.Team~=nil) and (v10.Team~=nil)) then return v952.Team~=v10.Team ;end if ((v952.TeamColor~=nil) and (v10.TeamColor~=nil) and  not v952.Neutral and  not v10.Neutral) then return v952.TeamColor~=v10.TeamColor ;end v954=2;end if (v954==(3 + 0)) then if ((v955~=nil) and (v956~=nil)) then return v955~=v956 ;end return true;end if (v954==0) then if ( not v952 or (v952==v10)) then return false;end if ( not v53.ESPTeamCheck or v302) then return true;end v954=4 -3 ;end if (v954==(1768 -(459 + 1307))) then v955=v10:GetAttribute("Team") or (v10.Character and v10.Character:GetAttribute("Team")) ;v956=v952:GetAttribute("Team") or (v953 and v953:GetAttribute("Team")) ;v954=3;end end end local function v305(v957,v958) if ( not v957 or  not v957.Parent) then return false;end if v958 then return (v958.Health>(1870 -(474 + 1396))) and (v958:GetState()~=Enum.HumanoidStateType.Dead) ;end local v959=v957:GetAttribute("Health") or v957:GetAttribute("HP") ;if (type(v959)=="number") then return v959>0 ;end local v960=v957:FindFirstChild("Health") or v957:FindFirstChild("HP") ;if (v960 and (v960:IsA("NumberValue") or v960:IsA("IntValue"))) then return v960.Value>(0 -0) ;end return true;end local function v306(v961,v962) if  not v962 then return nil;end local v963=v962:FindFirstChildOfClass("Tool");if v963 then return v963.Name;end local v964=v962:GetAttribute("EquippedWeapon") or v962:GetAttribute("Weapon") or v962:GetAttribute("CurrentWeapon") or (v961 and v961:GetAttribute("EquippedWeapon")) ;if ((type(v964)=="string") and ( #v964>(0 + 0))) then return v964;end local v965=v5:FindFirstChild("TpsWeapons") or v5:FindFirstChild("WarZClientWeaponVisuals") ;if (v965 and v961) then local v1223=0;local v1224;while true do if (v1223==0) then v1224=v965:FindFirstChild(v961.Name);if v1224 then local v2043=v1224:FindFirstChildOfClass("Model");return (v2043 and v2043.Name) or v1224.Name ;end break;end end end return nil;end local function v307(v966,v967) local v968=0 + 0 ;local v969;while true do if (v968==(2 -1)) then if v966:IsA("BasePart") then return v966.Position;elseif v966:IsA("Model") then local v2044=0 + 0 ;local v2045;local v2046;while true do if ((0 -0)==v2044) then v2045,v2046=pcall(function() return v966:GetPivot();end);if (v2045 and v2046) then return v2046.Position;end break;end end end v969=v966:FindFirstChildWhichIsA("BasePart",true);v968=2;end if (v968==(8 -6)) then return (v969 and v969.Position) or nil ;end if (v968==(591 -(562 + 29))) then if (v967 and v967.Parent) then return v967.Position;end if ( not v966 or  not v966.Parent) then return nil;end v968=1 + 0 ;end end end local function v308(v970,v971) local v972=v970.Name;local v973=v971.Name;local v974=v971.DisplayName;local v975=tostring(v971.UserId);if ((v972==v973) or (v972==v974) or (v972==v975)) then return true;end if (v26(v972,v973,1420 -(374 + 1045) ,true) or v26(v972,v975,1 + 0 ,true)) then return true;end local v976=v970:GetAttribute("UserId") or v970:GetAttribute("OwnerId") or v970:GetAttribute("PlayerId") ;if ((v976~=nil) and (tostring(v976)==v975)) then return true;end local v977=v970:GetAttribute("PlayerName") or v970:GetAttribute("Owner") or v970:GetAttribute("Username") ;if ((type(v977)=="string") and ((v977==v973) or (v977==v974))) then return true;end return false;end local v309={};local v310={};local v311={};local v312={};task.spawn(function() while v72.Parent do if (v53.CharacterAura and v53.ESPRainbow) then v241();end if v53.NeonWeapon then pcall(v242);end if  not v53.ESPMaster then local v1567=0 -0 ;while true do if (v1567==(638 -(448 + 190))) then if (next(v309)~=nil) then v309={};end if (next(v310)~=nil) then v310={};end v1567=1;end if (v1567==1) then if (next(v311)~=nil) then v311={};end task.wait(0.35 + 0 );break;end end else v303();local v1568,v1569,v1570=v286();local v1571=v5.CurrentCamera;local v1572=v24();local v1573={};local v1574={};local v1575={};local v1576={};if v1568 then v1576[v1568]=true;end if v10.Character then v1576[v10.Character]=true;end local v1577={};if v1571 then for v1973,v1974 in ipairs(v1571:GetChildren()) do if (v1974:IsA("Model") and  not v1576[v1974]) then v30(v1577,{Model=v1974,Bonus=28 + 32 });end end end for v1819,v1820 in ipairs(v280) do local v1821=0 + 0 ;local v1822;while true do if (v1821==(0 -0)) then v1822=v5:FindFirstChild(v1820);if v1822 then for v2210,v2211 in ipairs(v1822:GetChildren()) do if (v2211:IsA("Model") and  not v1576[v2211]) then v30(v1577,{Model=v2211,Bonus=40});end end end break;end end end for v1823,v1824 in ipairs(v0:GetPlayers()) do if (v1824~=v10) then local v1975=0;local v1976;local v1977;local v1978;local v1979;local v1980;local v1981;while true do if ((0 -0)==v1975) then v1976=v312[v1824];v1977,v1978,v1979,v1980,v1981=nil,nil,nil,nil,nil;v1975=1495 -(1307 + 187) ;end if (v1975==(3 -2)) then if (v1976 and ((v1572-v1976.Time)<(2.5 -1)) and v1976.Model and v1976.Model.Parent and v1976.Torso and v1976.Torso.Parent and v305(v1976.Model,v1976.Humanoid)) then v1977=v1976.Model;v1978=v1976.Root;v1979=v1976.Head;v1980=v1976.Torso;v1981=v1976.Humanoid;v1576[v1977]=true;if v1824.Character then v1576[v1824.Character]=true;end else local v2250=0;local v2251;local v2252;local v2253;while true do if (v2250==(8 -5)) then for v2386,v2387 in ipairs(v2251) do local v2388=683 -(232 + 451) ;local v2389;local v2390;local v2391;local v2392;local v2393;while true do if (v2388==(0 + 0)) then v2389,v2390,v2391,v2392,v2393=v282(v2387.Model);if v305(v2387.Model,v2393) then local v2450=((v2389>(0 + 0)) and ((v2389 * (574 -(510 + 54))) + v2387.Bonus)) or (1 -0) ;if (v2450>v2253) then v2253=v2450;v1977=v2387.Model;v1978,v1979,v1980,v1981=v2390,v2391,v2392,v2393;end end break;end end end for v2394,v2395 in ipairs(v2251) do v1576[v2395.Model]=true;end v2250=4;end if ((37 -(13 + 23))==v2250) then v2252=v5:FindFirstChild(v1824.Name) or v5:FindFirstChild(v1824.DisplayName) ;if (v2252 and v2252:IsA("Model") and  not v1576[v2252]) then v30(v2251,{Model=v2252,Bonus=10});end v2250=2;end if (v2250==(0 -0)) then v2251={};for v2397,v2398 in ipairs(v1577) do if ( not v1576[v2398.Model] and v308(v2398.Model,v1824)) then v30(v2251,{Model=v2398.Model,Bonus=v2398.Bonus});end end v2250=1 -0 ;end if (v2250==(7 -3)) then if v1977 then local v2407=0;local v2408;while true do if (v2407==(1088 -(830 + 258))) then v2408=v1981 or (v1824.Character and v1824.Character:FindFirstChildOfClass("Humanoid")) ;v1981=v2408;v2407=3 -2 ;end if (v2407==1) then v312[v1824]={Time=v1572,Model=v1977,Root=v1978,Head=v1979,Torso=v1980,Humanoid=v2408};break;end end end break;end if (v2250==2) then if (v1824.Character and v1824.Character.Parent and  not v1576[v1824.Character]) then local v2409=0;while true do if (v2409==(0 + 0)) then v30(v2251,{Model=v1824.Character,Bonus=0 + 0 });for v2451,v2452 in ipairs(v1824.Character:GetChildren()) do if (v2452:IsA("Model") and  not v1576[v2452]) then v30(v2251,{Model=v2452,Bonus=25});end end break;end end end v2253= -1;v2250=3;end end end if v1977 then local v2254=(v53.ESPWeapon and (v306(v1824,v1977) or (v1824.Character and v306(v1824,v1824.Character)))) or nil ;v1573[v1977]={Model=v1977,Player=v1824,Name=v1824.DisplayName or v1824.Name ,IsNPC=false,IsEnemy=v304(v1824,v1977),Root=v1978,Head=v1979,Torso=v1980,Humanoid=v1981,Weapon=v2254,TeamColor=(v1824.TeamColor and v1824.TeamColor.Color) or nil };end break;end end end end if v1571 then local v1896=1441 -(860 + 581) ;local v1897;while true do if (v1896==(0 -0)) then v1897=(v1570 and v1570.Parent and v1570.Position) or v1571.CFrame.Position ;for v2137,v2138 in ipairs(v1571:GetChildren()) do if (v2138:IsA("Model") and  not v1576[v2138] and  not v308(v2138,v10)) then local v2256=0 + 0 ;local v2257;local v2258;local v2259;local v2260;local v2261;while true do if ((241 -(237 + 4))==v2256) then v2257,v2258,v2259,v2260,v2261=v282(v2138);if ((v2257>=3) and v2258 and ((v2258.Position-v1897).Magnitude>(11.5 -6)) and v305(v2138,v2261)) then local v2410=0 -0 ;while true do if (v2410==(0 -0)) then v1576[v2138]=true;v1573[v2138]={Model=v2138,Player=nil,Name=v2138:GetAttribute("DisplayName") or v2138:GetAttribute("Name") or "ผู้เล่น" ,IsNPC=false,IsEnemy=true,Root=v2258,Head=v2259,Torso=v2260,Humanoid=v2261,Weapon=(v53.ESPWeapon and v306(nil,v2138)) or nil ,TeamColor=nil};break;end end end break;end end end end break;end end end if v53.ESPZombies then local v1898=0 + 0 ;local v1899;while true do if (v1898==(0 + 0)) then v1899={"BloxZZombies","WZ_NPCs","Zombies","Enemies","Mobs","NPCs","Monsters","Bots"};for v2139,v2140 in ipairs(v1899) do local v2141=0 -0 ;local v2142;while true do if ((372 -(45 + 327))==v2141) then v2142=v5:FindFirstChild(v2140);if v2142 then for v2399,v2400 in ipairs(v2142:GetChildren()) do if ((v2400:IsA("Model") or v2400:IsA("BasePart")) and  not v1576[v2400]) then local v2420,v2421,v2422,v2423,v2424=v282(v2400);if v305(v2400,v2424) then v1576[v2400]=true;local v2444=v28(v2400.Name,"_rc%d+:[%w%-]+:%d+","");v1573[v2400]={Model=v2400,Player=nil,Name="ซอมบี้: "   .. v2444 ,IsNPC=true,IsEnemy=true,Root=v2421,Head=v2422,Torso=v2423,Humanoid=v2424,Weapon=nil,TeamColor=nil};end end end end break;end end end v1898=1 -0 ;end if ((503 -(444 + 58))==v1898) then for v2143,v2144 in ipairs(v5:GetChildren()) do if (v2144:IsA("Model") and  not v1576[v2144] and  not v0:GetPlayerFromCharacter(v2144)) then local v2262=v25(v2144.Name);local v2263=v26(v2262,"shopnpc") or v26(v2262,"vaultnpc") or v26(v2262,"merchant") or v26(v2262,"vendor") or v26(v2262,"safezone") or v26(v2262,"preview") or v26(v2262,"frontend") ;if  not v2263 then local v2340=0 + 0 ;local v2341;local v2342;while true do if (v2340==1) then if (v2341 or (v2342 and (v2342.Health>(0 + 0)))) then local v2430,v2431,v2432,v2433,v2434=v282(v2144);if v305(v2144,v2434) then v1576[v2144]=true;local v2454=v28(v2144.Name,"_rc%d+:[%w%-]+:%d+","");v1573[v2144]={Model=v2144,Player=nil,Name="บอท: "   .. v2454 ,IsNPC=true,IsEnemy=true,Root=v2431,Head=v2432,Torso=v2433,Humanoid=v2434,Weapon=nil,TeamColor=nil};end end break;end if (v2340==(0 + 0)) then v2341=v26(v2262,"zombie") or v26(v2262,"boss") or v26(v2262,"npc") ;v2342=v2144:FindFirstChildOfClass("Humanoid");v2340=2 -1 ;end end end end end break;end end end if v53.ESPItems then local v1900=1732 -(64 + 1668) ;local v1901;while true do if (v1900==(1974 -(1227 + 746))) then for v2145,v2146 in ipairs(v5:GetChildren()) do if (v2146:IsA("Tool") and  not v1574[v2146]) then local v2264=v2146:FindFirstChild("Handle") or v2146:FindFirstChildWhichIsA("BasePart",true) ;v1574[v2146]={Model=v2146,Part=v2264,Name=v2146.Name};end end break;end if (v1900==(0 -0)) then v1901={"WarZWorldDrops","WarZSummonCrates","WarZPendingDrops_"   .. tostring(v10.UserId) ,"WarzLoot","DroppedItems","BloxZWorldLoot","WarZLockboxes","Drops","Items","Loot"};for v2147,v2148 in ipairs(v1901) do local v2149=0 + 0 ;local v2150;while true do if (v2149==(0 -0)) then v2150=v5:FindFirstChild(v2148);if v2150 then for v2401,v2402 in ipairs(v2150:GetChildren()) do if (v2402:IsA("Model") or v2402:IsA("BasePart") or v2402:IsA("Tool")) then local v2425=1864 -(1710 + 154) ;local v2426;local v2427;while true do if (v2425==(319 -(200 + 118))) then v1574[v2402]={Model=v2402,Part=v2426,Name=tostring(v2427)};break;end if (v2425==(0 + 0)) then v2426=(v2402:IsA("BasePart") and v2402) or v2402:FindFirstChild("Handle") or v2402:FindFirstChildWhichIsA("BasePart",true) ;v2427=v2402:GetAttribute("ItemName") or v2402:GetAttribute("Name") or v2402:GetAttribute("ItemId") or v2402.Name ;v2425=1 -0 ;end end end end end break;end end end v1900=1;end end end if v53.ESPExtras then local v1902=v5:FindFirstChild("WarZVehicles") or v5:FindFirstChild("Vehicles") ;if v1902 then for v2097,v2098 in ipairs(v1902:GetChildren()) do if (v2098:IsA("Model") or v2098:IsA("BasePart")) then local v2212=0;local v2213;while true do if (v2212==0) then v2213=(v2098:IsA("BasePart") and v2098) or v2098:FindFirstChildWhichIsA("BasePart",true) ;v1575[v2098]={Model=v2098,Part=v2213,Name="รถ: "   .. v2098.Name ,Color=Color3.fromRGB(96 -31 ,205,255)};break;end end end end end local v1903=v5:FindFirstChild("LogoutBodies");if v1903 then for v2099,v2100 in ipairs(v1903:GetChildren()) do if (v2100:IsA("Model") or v2100:IsA("BasePart")) then local v2214=0 + 0 ;local v2215;while true do if (v2214==(0 + 0)) then v2215=(v2100:IsA("BasePart") and v2100) or v2100:FindFirstChildWhichIsA("BasePart",true) ;v1575[v2100]={Model=v2100,Part=v2215,Name="ร่างสลบ: "   .. v2100.Name ,Color=Color3.fromRGB(255,78 + 67 ,9 + 46 )};break;end end end end end for v1982,v1983 in ipairs(v5:GetChildren()) do if ((v1983.Name=="PlacedShield") and (v1983:IsA("Model") or v1983:IsA("BasePart"))) then local v2101=(v1983:IsA("BasePart") and v1983) or v1983:FindFirstChildWhichIsA("BasePart",true) ;v1575[v1983]={Model=v1983,Part=v2101,Name="โล่ตั้งพื้น",Color=Color3.fromRGB(185,281 -151 ,255)};end end end v309=v1573;v310=v1574;v311=v1575;task.wait(1250.28 -(363 + 887) );end end end);local v313=Instance.new("ViewportFrame");v313.Name="ProScriptViewportESP";v313.Parent=v72;v313.BackgroundTransparency=1;v313.Size=UDim2.new(1 -0 ,0 -0 ,1 + 0 ,0 -0 );v313.ImageTransparency=0.35;v313.Ambient=Color3.fromRGB(175 + 80 ,1919 -(674 + 990) ,74 + 181 );v313.LightColor=Color3.fromRGB(105 + 150 ,403 -148 ,255);v313.LightDirection=Vector3.new(1055 -(507 + 548) , -1,0);v313.ZIndex=847 -(289 + 548) ;v313.Visible=false;local v324=Instance.new("Frame");v324.Name="ProScriptESPOverlay";v324.Parent=v72;v324.BackgroundTransparency=1;v324.Size=UDim2.new(1,1818 -(821 + 997) ,256 -(195 + 60) ,0 + 0 );v324.ZIndex=12;local v330=Instance.new("Frame");v330.Name="ProScriptRadar";v330.Parent=v72;v330.BackgroundColor3=v56.Background;v330.BackgroundTransparency=1501.22 -(251 + 1250) ;v330.Position=UDim2.new(2 -1 , -(106 + 48),1032 -(809 + 223) ,34 -10 );v330.Size=UDim2.new(0 -0 ,436 -304 ,0 + 0 ,70 + 62 );v330.Visible=false;v330.ZIndex=90;v30(v84.MainBg,v330);do local v978=Instance.new("UICorner");v978.CornerRadius=UDim.new(618 -(14 + 603) ,129 -(118 + 11) );v978.Parent=v330;local v981=Instance.new("UIStroke");v981.Color=v56.AccentLight;v981.Thickness=1.6 + 0 ;v981.Transparency=0.25 + 0 ;v981.Parent=v330;local v987=Instance.new("Frame");v987.Parent=v330;v987.AnchorPoint=Vector2.new(0.5 -0 ,949.5 -(551 + 398) );v987.Position=UDim2.new(0.5 + 0 ,0 + 0 ,0.5 + 0 ,0 -0 );v987.Size=UDim2.new(0.86,0 -0 ,0,1);v987.BackgroundColor3=v56.Stroke;v987.BackgroundTransparency=0.45 + 0 ;v987.BorderSizePixel=0 -0 ;v987.ZIndex=26 + 65 ;local v997=Instance.new("Frame");v997.Parent=v330;v997.AnchorPoint=Vector2.new(0.5,89.5 -(40 + 49) );v997.Position=UDim2.new(0.5 -0 ,0,490.5 -(99 + 391) ,0 + 0 );v997.Size=UDim2.new(0,4 -3 ,0.86 -0 ,0 + 0 );v997.BackgroundColor3=v56.Stroke;v997.BackgroundTransparency=0.45 -0 ;v997.BorderSizePixel=1604 -(1032 + 572) ;v997.ZIndex=508 -(203 + 214) ;local v1006=Instance.new("Frame");v1006.Parent=v330;v1006.AnchorPoint=Vector2.new(1817.5 -(568 + 1249) ,0.5 + 0 );v1006.Position=UDim2.new(0.5 -0 ,0 -0 ,1306.5 -(913 + 393) ,0 -0 );v1006.Size=UDim2.new(0 -0 ,416 -(269 + 141) ,0 -0 ,1987 -(362 + 1619) );v1006.BackgroundColor3=Color3.fromRGB(1880 -(950 + 675) ,99 + 156 ,1434 -(216 + 963) );v1006.BorderSizePixel=0;v1006.ZIndex=1380 -(485 + 802) ;local v1014=Instance.new("UICorner");v1014.CornerRadius=UDim.new(1,559 -(432 + 127) );v1014.Parent=v1006;end v83(v330,v330,nil,true);v51(v12:GetPropertyChangedSignal("ViewportSize"):Connect(function() local v1017=1073 -(1065 + 8) ;while true do if (v1017==(1 + 0)) then v82(v94,1609 -(635 + 966) );v82(v330,8);break;end if (v1017==(0 + 0)) then v131=v130();if v114.Visible then v128.Scale=v131;end v1017=1;end end end));local function v339(v1018,v1019,v1020,v1021,v1022,v1023,v1024) local v1025=v1021-v1019 ;local v1026=v1022-v1020 ;local v1027=v19((v1025 * v1025) + (v1026 * v1026) );if (v1027<(43 -(5 + 37))) then local v1225=0 -0 ;while true do if (0==v1225) then if v1018.Visible then v1018.Visible=false;end return;end end end v1018.Position=UDim2.new(0 + 0 ,(v1019 + v1021) * 0.5 ,0 -0 ,(v1020 + v1022) * (0.5 + 0) );v1018.Size=UDim2.new(0 -0 ,v1027,0 -0 ,v1023);v1018.Rotation=v21(v20(v1026,v1025));if (v1018.BackgroundColor3~=v1024) then v1018.BackgroundColor3=v1024;end if  not v1018.Visible then v1018.Visible=true;end end local v340={};local v341={};local function v342(v1031) local v1032=0 -0 ;local v1033;local v1034;local v1035;local v1036;local v1037;local v1038;local v1039;local v1040;local v1041;local v1042;local v1043;local v1044;local v1045;local v1046;local v1047;local v1048;local v1049;while true do if (v1032==(21 -12)) then v1044.BackgroundColor3=v54;v1044.BorderSizePixel=0 + 0 ;v1044.Visible=false;v1044.ZIndex=15;v1045=Instance.new("UICorner");v1045.CornerRadius=UDim.new(530 -(318 + 211) ,0 -0 );v1045.Parent=v1044;v1046=Instance.new("UIStroke");v1046.Color=Color3.fromRGB(1842 -(963 + 624) ,109 + 146 ,255);v1032=10;end if (v1032==(846 -(518 + 328))) then v1033=Instance.new("BillboardGui");v1033.Name="ProScriptOverhead";v1033.Parent=v72;v1033.AlwaysOnTop=true;v1033.ResetOnSpawn=false;v1033.LightInfluence=0 -0 ;v1033.Size=UDim2.new(0 -0 ,537 -(301 + 16) ,0 -0 ,123 -79 );v1033.StudsOffsetWorldSpace=Vector3.new(0 -0 ,3.15 + 0 ,0 + 0 );v1033.MaxDistance=v53.ESPMaxDist/(0.28 -0) ;v1032=1;end if ((7 + 3)==v1032) then v1046.Thickness=1 + 0 ;v1046.Parent=v1044;v1047=Instance.new("Frame");v1047.Parent=v330;v1047.AnchorPoint=Vector2.new(0.5 -0 ,0.5 + 0 );v1047.Size=UDim2.new(0,6,0,6);v1047.BackgroundColor3=v54;v1047.BorderSizePixel=1019 -(829 + 190) ;v1047.Visible=false;v1032=39 -28 ;end if (v1032==11) then v1047.ZIndex=92;v1048=Instance.new("UICorner");v1048.CornerRadius=UDim.new(1,0);v1048.Parent=v1047;v1049=Instance.new("Part");v1049.Name="ProxyRig";v1049.Anchored=true;v1049.CanCollide=false;v1049.Material=Enum.Material.Neon;v1032=12;end if (v1032==(8 -1)) then v1042.AnchorPoint=Vector2.new(0.5 -0 ,0.5 -0 );v1042.BorderSizePixel=0;v1042.BackgroundColor3=v54;v1042.BackgroundTransparency=0.15;v1042.Visible=false;v1042.ZIndex=3 + 9 ;v1043=Instance.new("Frame");v1043.Parent=v324;v1043.AnchorPoint=Vector2.new(0.5 + 0 ,0.5 -0 );v1032=8 + 0 ;end if (v1032==(617 -(520 + 93))) then v1038=Instance.new("UICorner");v1038.CornerRadius=UDim.new(277 -(259 + 17) ,0 + 0 );v1038.Parent=v1037;v1039=Instance.new("TextLabel");v1039.Parent=v1033;v1039.BackgroundTransparency=1 + 0 ;v1039.Position=UDim2.new(0 -0 ,0,0,615 -(396 + 195) );v1039.Size=UDim2.new(2 -1 ,0,1761 -(440 + 1321) ,14);v1039.Font=v62.FontMedium;v1032=1834 -(1059 + 770) ;end if (v1032==(4 -3)) then v1033.Enabled=false;v1034=Instance.new("TextLabel");v1034.Parent=v1033;v1034.BackgroundTransparency=546 -(424 + 121) ;v1034.Position=UDim2.new(0 + 0 ,1347 -(641 + 706) ,0 + 0 ,440 -(249 + 191) );v1034.Size=UDim2.new(4 -3 ,0,0 + 0 ,61 -45 );v1034.Font=v62.FontBold;v1034.TextColor3=v54;v1034.TextStrokeTransparency=427.15 -(183 + 244) ;v1032=1 + 1 ;end if ((735 -(434 + 296))==v1032) then v1039.TextColor3=Color3.fromRGB(733 -503 ,752 -(169 + 343) ,207 + 28 );v1039.TextStrokeTransparency=0.2;v1039.TextSize=19 -8 ;v1039.Visible=false;v1040=Instance.new("Frame");v1040.Parent=v324;v1040.BackgroundColor3=v54;v1040.BackgroundTransparency=0.9;v1040.BorderSizePixel=0 -0 ;v1032=5 + 1 ;end if (v1032==(33 -21)) then v1049.Size=Vector3.new(1125.2 -(651 + 472) ,5.2,1.2);v1049.Color=v54;v1049.Transparency=1 + 0 ;v1049.Parent=v313;v340[v1031]={BBG=v1033,NameLbl=v1034,HealthBG=v1035,HealthFill=v1037,WeaponLbl=v1039,BoxFrame=v1040,BoxStroke=v1041,TracerLine=v1042,LookLine=v1043,HeadDot=v1044,RadarDot=v1047,SilPart=v1049,SmoothedPos=nil,LastMeters= -(1 + 0),LastColor=nil,LastThickness= -(1 -0)};break;end if (v1032==(491 -(397 + 86))) then v1043.BorderSizePixel=876 -(423 + 453) ;v1043.BackgroundColor3=Color3.fromRGB(26 + 229 ,235,90);v1043.BackgroundTransparency=0.1 + 0 ;v1043.Visible=false;v1043.ZIndex=13 + 1 ;v1044=Instance.new("Frame");v1044.Parent=v324;v1044.AnchorPoint=Vector2.new(0.5 + 0 ,0.5 + 0 );v1044.Size=UDim2.new(1190 -(50 + 1140) ,7 + 0 ,0 + 0 ,7);v1032=1 + 8 ;end if (v1032==(8 -2)) then v1040.Visible=false;v1040.ZIndex=10 + 3 ;v1041=Instance.new("UIStroke");v1041.Color=v54;v1041.Thickness=v53.ESPThickness;v1041.Transparency=596.05 -(157 + 439) ;v1041.Parent=v1040;v1042=Instance.new("Frame");v1042.Parent=v324;v1032=12 -5 ;end if (v1032==2) then v1034.TextSize=39 -27 ;v1034.Visible=false;v1035=Instance.new("Frame");v1035.Parent=v1033;v1035.AnchorPoint=Vector2.new(0.5 -0 ,918 -(782 + 136) );v1035.BackgroundColor3=Color3.fromRGB(870 -(112 + 743) ,1186 -(1026 + 145) ,3 + 12 );v1035.BorderSizePixel=0;v1035.Position=UDim2.new(0.5,0,0,736 -(493 + 225) );v1035.Size=UDim2.new(0,227 -165 ,0 + 0 ,10 -6 );v1032=1 + 2 ;end if (v1032==3) then v1035.Visible=false;v1036=Instance.new("UICorner");v1036.CornerRadius=UDim.new(1,0 -0 );v1036.Parent=v1035;v1037=Instance.new("Frame");v1037.Parent=v1035;v1037.BackgroundColor3=v56.AccentLight;v1037.BorderSizePixel=0 + 0 ;v1037.Size=UDim2.new(1 -0 ,1595 -(210 + 1385) ,1,1689 -(1201 + 488) );v1032=3 + 1 ;end end end local function v343(v1050) local v1051=v340[v1050];if  not v1051 then return;end pcall(function() if v1051.BBG then v1051.BBG:Destroy();end end);pcall(function() if v1051.BoxFrame then v1051.BoxFrame:Destroy();end end);pcall(function() if v1051.TracerLine then v1051.TracerLine:Destroy();end end);pcall(function() if v1051.LookLine then v1051.LookLine:Destroy();end end);pcall(function() if v1051.HeadDot then v1051.HeadDot:Destroy();end end);pcall(function() if v1051.RadarDot then v1051.RadarDot:Destroy();end end);pcall(function() if v1051.SilPart then v1051.SilPart:Destroy();end end);v340[v1050]=nil;end local function v344(v1053) local v1054=Instance.new("BillboardGui");v1054.Name="ProScriptTag";v1054.Parent=v72;v1054.AlwaysOnTop=true;v1054.ResetOnSpawn=false;v1054.LightInfluence=0;v1054.Size=UDim2.new(0 -0 ,220,0 -0 ,18);v1054.StudsOffsetWorldSpace=Vector3.new(585 -(352 + 233) ,2.35 -1 ,0 + 0 );v1054.MaxDistance=v53.ESPMaxDist/(0.28 -0) ;v1054.Enabled=false;local v1064=Instance.new("TextLabel");v1064.Parent=v1054;v1064.BackgroundTransparency=575 -(489 + 85) ;v1064.Size=UDim2.new(1502 -(277 + 1224) ,1493 -(663 + 830) ,1 + 0 ,0);v1064.Font=v62.FontBold;v1064.TextColor3=Color3.fromRGB(624 -369 ,1090 -(461 + 414) ,55);v1064.TextStrokeTransparency=0.15 + 0 ;v1064.TextSize=5 + 7 ;v341[v1053]={BBG=v1054,Label=v1064,LastMeters= -(1 + 0)};end local v345,v346=nil,nil;v51(v3.RenderStepped:Connect(function() if  not v72.Parent then return;end if  not (v53.FastSlide or v53.FastCar or v53.FlyMode or v345 or v346) then return;end v12=v5.CurrentCamera;if  not v12 then return;end local v1075,v1076,v1077=v286();if (v1075 and v1077) then if (v53.FastSlide and ( not v1076 or  not v1076.SeatPart)) then local v1825=v287(v1076);if (v1825.Magnitude>0.02) then local v1984=0 + 0 ;local v1985;while true do if (v1984==(250 -(172 + 78))) then v1985=v292 or (v1076 and (v1076.HipHeight<(1.2 -0)) and (v1076.RigType==Enum.HumanoidRigType.R15)) or v1077:FindFirstChildOfClass("BodyVelocity") or v1077:FindFirstChildOfClass("LinearVelocity") ;if v1985 then local v2266=v1825 * v53.SlideSpeed ;v1077.AssemblyLinearVelocity=Vector3.new(v2266.X,v1077.AssemblyLinearVelocity.Y,v2266.Z);end break;end end end end local v1228=v1076 and v1076.SeatPart ;if (v53.FastCar and v1228 and v1228:IsA("BasePart")) then if v1228:IsA("VehicleSeat") then local v1986=0 + 0 ;while true do if (v1986==0) then v1228.MaxSpeed=v53.CarSpeed;v1228.Torque=v17(v1228.Torque,55000);v1986=1 -0 ;end if (v1986==(1 + 0)) then if (v18(v1228.ThrottleFloat)>0.05) then local v2268=0 + 0 ;local v2269;local v2270;local v2271;while true do if (v2268==(0 -0)) then v2269=v1228.CFrame.LookVector * v1228.ThrottleFloat ;v2270=v1228.AssemblyLinearVelocity;v2268=1;end if (v2268==(1 -0)) then v2271=v2269 * v53.CarSpeed ;v1228.AssemblyLinearVelocity=v2270:Lerp(Vector3.new(v2271.X,v2270.Y,v2271.Z),0.18 + 0 );break;end end end break;end end else local v1987=v287(v1076);if (v1987.Magnitude>(0.02 + 0)) then local v2103=v1987 * v53.CarSpeed ;v1228.AssemblyLinearVelocity=v1228.AssemblyLinearVelocity:Lerp(Vector3.new(v2103.X,v1228.AssemblyLinearVelocity.Y,v2103.Z),0.18);end end end if v53.FlyMode then local v1826=0 + 0 ;local v1827;local v1828;while true do if (3==v1826) then if (v2:IsKeyDown(Enum.KeyCode.Space) or v260) then v1828=3 -2 ;elseif (v2:IsKeyDown(Enum.KeyCode.LeftControl) or v2:IsKeyDown(Enum.KeyCode.C) or v261) then v1828= -(2 -1);end if ((v1827.Magnitude>0.02) or (v1828~=(0 + 0))) then local v2154=v12.CFrame.LookVector;local v2155=v12.CFrame.RightVector;local v2156=Vector3.new(v2154.X,0 + 0 ,v2154.Z);local v2157=((v2156.Magnitude>(447.01 -(133 + 314))) and v1827:Dot(v2156.Unit)) or (0 + 0) ;local v2158=v1827:Dot(Vector3.new(v2155.X,213 -(199 + 14) ,v2155.Z).Unit);local v2159=(v2154 * v2157) + (v2155 * v2158) + Vector3.new(0 -0 ,v1828,0) ;if (v2159.Magnitude>0.01) then v345.Velocity=v2159.Unit * v53.FlySpeed ;else v345.Velocity=v1827.Unit * v53.FlySpeed ;end else v345.Velocity=Vector3.zero;end break;end if (v1826==1) then if v1076 then v1076.PlatformStand=true;end v346.CFrame=v12.CFrame;v1826=1551 -(647 + 902) ;end if (v1826==(0 -0)) then if ( not v345 or (v345.Parent~=v1077)) then local v2163=0;while true do if (v2163==1) then v345.Velocity=Vector3.zero;v345.Parent=v1077;break;end if ((233 -(85 + 148))==v2163) then v345=Instance.new("BodyVelocity");v345.MaxForce=Vector3.new(9000000777 -(426 + 863) ,8999999488,10966719611 -1966720123 );v2163=1655 -(873 + 781) ;end end end if ( not v346 or (v346.Parent~=v1077)) then v346=Instance.new("BodyGyro");v346.MaxTorque=Vector3.new(9106639574 -106640086 ,8999999488,9775890509 -775891021 );v346.P=90000;v346.Parent=v1077;end v1826=1;end if (v1826==2) then v1827=v287(v1076);v1828=0;v1826=3;end end else local v1829=0 + 0 ;while true do if (v1829==(0 -0)) then if v345 then v345:Destroy();v345=nil;end if v346 then local v2167=0;while true do if (v2167==(0 -0)) then v346:Destroy();v346=nil;break;end end end v1829=2 -1 ;end if (v1829==(1948 -(414 + 1533))) then if (v1076 and v1076.PlatformStand) then v1076.PlatformStand=false;end break;end end end end end));local v347=Vector3.new(0 + 0 ,2.65,0);local v348=Vector3.new(555 -(443 + 112) ,2.95,1479 -(888 + 591) );local v349=Vector3.new(0,5.1 -3 ,0);local v350=Color3.fromRGB(15 + 240 ,885 -650 ,36 + 54 );local v351=Color3.fromRGB(255,105 + 110 ,6 + 49 );local v352=false;local v353=0 -0 ;v51(v3.Heartbeat:Connect(function() if  not v72.Parent then return;end if  not v53.ESPMaster then local v1229=0 -0 ;while true do if (v1229==0) then if v352 then v352=false;v313.Visible=false;v330.Visible=false;for v2105,v2106 in pairs(v340) do v343(v2105);end for v2107,v2108 in pairs(v341) do pcall(function() v2108.BBG:Destroy();end);v341[v2107]=nil;end end return;end end end v352=true;v12=v5.CurrentCamera;if  not v12 then return;end local v1079,v1079,v1080=v286();local v1081=(v1080 and v1080.Parent and v1080.Position) or v12.CFrame.Position ;local v1082=v53.ESPMaxDist/0.28 ;local v1083=v12.ViewportSize;local v1084=v1083.X * (1678.5 -(136 + 1542)) ;local v1085=((v53.ESPTracerOrigin=="กลางจอ") and (v1083.Y * (0.5 -0))) or (v1083.Y-10) ;local v1086=v53.ESPSilhouette;if (v313.Visible~=v1086) then v313.Visible=v1086;end if v1086 then v313.CurrentCamera=v12;end local v1087=v53.ESPRadar;if (v330.Visible~=v1087) then v330.Visible=v1087;end local v1088,v1089=0 + 0 ,0 -0 ;if v1087 then local v1233=v12.CFrame.LookVector;local v1234=v20( -v1233.X, -v1233.Z);v1088=v22(v1234);v1089=v23(v1234);end local v1090={};for v1170,v1171 in pairs(v309) do if (v1170 and v1170.Parent) then v1090[v1170]=true;local v1680=v340[v1170];if  not v1680 then local v1905=0 + 0 ;while true do if ((486 -(68 + 418))==v1905) then v342(v1170);v1680=v340[v1170];break;end end end local v1681=v1171.Humanoid;local v1682=v1171.IsEnemy and ( not v1171.IsNPC or v53.ESPZombies) ;local v1683=(v1171.Torso and v1171.Torso.Parent and v1171.Torso) or (v1171.Root and v1171.Root.Parent and v1171.Root) or (v1171.Head and v1171.Head.Parent and v1171.Head) ;if (v1682 and v1683 and v305(v1170,v1681)) then local v1906=v1683.Position;if ( not v1680.SmoothedPos or ((v1906-v1680.SmoothedPos).Magnitude>(37 -23))) then v1680.SmoothedPos=v1906;elseif ((v1906-v1680.SmoothedPos).Magnitude>(0.28 -0)) then v1680.SmoothedPos=v1680.SmoothedPos:Lerp(v1906,0.45 + 0 );end local v1907=v1680.SmoothedPos;local v1908=(v1907-v1081).Magnitude;local v1909=v14(v1908 * (1092.28 -(770 + 322)) );if (v1909<=v53.ESPMaxDist) then local v2053=v300(v1171);local v2054=v53.ESPThickness;local v2055=v1680.LastColor~=v2053 ;local v2056=v1680.LastThickness~=v2054 ;local v2057=v1680.LastMeters~=v1909 ;v1680.LastColor=v2053;v1680.LastThickness=v2054;v1680.LastMeters=v1909;local v2061=v53.ESPNameDist or v53.ESPHealth or v53.ESPWeapon ;if (v1680.BBG.Adornee~=v1683) then v1680.BBG.Adornee=v1683;end if (v1680.BBG.MaxDistance~=v1082) then v1680.BBG.MaxDistance=v1082;end if (v1680.BBG.Enabled~=v2061) then v1680.BBG.Enabled=v2061;end if v53.ESPNameDist then local v2173=0 + 0 ;while true do if (v2173==(0 + 0)) then if  not v1680.NameLbl.Visible then v1680.NameLbl.Visible=true;end if v2055 then v1680.NameLbl.TextColor3=v2053;end v2173=1;end if (v2173==1) then if v2057 then v1680.NameLbl.Text=v29("%s (%d ม.)",v1171.Name,v1909);end break;end end elseif v1680.NameLbl.Visible then v1680.NameLbl.Visible=false;end if v53.ESPHealth then local v2174=0 + 0 ;local v2175;local v2176;local v2177;while true do if (v2174==0) then if  not v1680.HealthBG.Visible then v1680.HealthBG.Visible=true;end v2175=(v1681 and v1681.Health) or (v1170:GetAttribute("Health")) or (v1170:GetAttribute("HP")) or (143 -43) ;v2174=1;end if (v2174==(3 -1)) then v1680.HealthFill.Size=UDim2.new(v2177,0 -0 ,3 -2 ,0 + 0 );v1680.HealthFill.BackgroundColor3=Color3.fromRGB(255 * ((1 -0) -v2177) ,(123 + 132) * v2177 ,40 + 25 );break;end if (v2174==(1 + 0)) then v2176=(v1681 and v1681.MaxHealth) or (v1170:GetAttribute("MaxHealth")) or 100 ;v2177=v15(v2175/v17(v2176,3 -2 ) ,0 -0 ,1);v2174=1 + 1 ;end end elseif v1680.HealthBG.Visible then v1680.HealthBG.Visible=false;end if (v53.ESPWeapon and v1171.Weapon) then if  not v1680.WeaponLbl.Visible then v1680.WeaponLbl.Visible=true;end local v2178=tostring(v1171.Weapon);if (v1680.WeaponLbl.Text~=v2178) then v1680.WeaponLbl.Text=v2178;end elseif v1680.WeaponLbl.Visible then v1680.WeaponLbl.Visible=false;end if (v1086 and v1680.SilPart) then local v2179=0 -0 ;while true do if (v2179==1) then v1680.SilPart.CFrame=CFrame.new(v1907) * v1683.CFrame.Rotation ;break;end if (v2179==(0 -0)) then if v2055 then v1680.SilPart.Color=v2053;end if (v1680.SilPart.Transparency~=(0.2 + 0)) then v1680.SilPart.Transparency=0.2 -0 ;end v2179=1;end end elseif (v1680.SilPart and (v1680.SilPart.Transparency~=1)) then v1680.SilPart.Transparency=832 -(762 + 69) ;end if v1087 then local v2180=0;local v2181;local v2182;local v2183;local v2184;local v2185;local v2186;local v2187;local v2188;while true do if (v2180==(3 -2)) then v2185=56/v17(v53.ESPMaxDist,100) ;v2186=v2183 * (0.28 + 0) * v2185 ;v2187=v2184 * (0.28 + 0) * v2185 ;v2188=v19((v2186 * v2186) + (v2187 * v2187) );v2180=4 -2 ;end if (v2180==2) then if (v2188>(18 + 38)) then v2186=(v2186/v2188) * 56 ;v2187=(v2187/v2188) * 56 ;end v1680.RadarDot.Position=UDim2.new(0.5,v2186,0.5 + 0 ,v2187);if v2055 then v1680.RadarDot.BackgroundColor3=v2053;end if  not v1680.RadarDot.Visible then v1680.RadarDot.Visible=true;end break;end if ((0 -0)==v2180) then v2181=v1907.X-v1081.X ;v2182=v1907.Z-v1081.Z ;v2183=(v2181 * v1088) -(v2182 * v1089) ;v2184=(v2181 * v1089) + (v2182 * v1088) ;v2180=158 -(8 + 149) ;end end elseif v1680.RadarDot.Visible then v1680.RadarDot.Visible=false;end local v2062=v53.ESPBox2D or v53.ESPTracer or v53.ESPHeadDot or v53.ESPLookLine ;if v2062 then local v2189,v2190=v12:WorldToViewportPoint(v1907 + v347 );local v2191,v2192=v12:WorldToViewportPoint(v1907-v348 );local v2193,v2194=v12:WorldToViewportPoint(v1907);if (v2194 and (v2193.Z>(1320 -(1199 + 121))) and (v2190 or v2192)) then local v2281=v17(v18(v2191.Y-v2189.Y ),16 -6 );local v2282=v2281 * (0.58 -0) ;if v53.ESPBox2D then local v2345=0 + 0 ;while true do if (v2345==1) then if v2055 then local v2435=0 -0 ;while true do if (v2435==0) then v1680.BoxFrame.BackgroundColor3=v2053;v1680.BoxStroke.Color=v2053;break;end end end if v2056 then v1680.BoxStroke.Thickness=v2054;end v2345=2;end if (v2345==0) then v1680.BoxFrame.Position=UDim2.new(0 -0 ,v2193.X-(v2282 * 0.5) ,0 + 0 ,v2189.Y);v1680.BoxFrame.Size=UDim2.new(0,v2282,0,v2281);v2345=1808 -(518 + 1289) ;end if ((2 -0)==v2345) then if  not v1680.BoxFrame.Visible then v1680.BoxFrame.Visible=true;end break;end end elseif v1680.BoxFrame.Visible then v1680.BoxFrame.Visible=false;end if v53.ESPTracer then v339(v1680.TracerLine,v1084,v1085,v2193.X,v2191.Y,v2054,v2053);elseif v1680.TracerLine.Visible then v1680.TracerLine.Visible=false;end if v53.ESPHeadDot then local v2346=0;local v2347;while true do if (v2346==(0 + 0)) then v2347=v2189.Y + (v2281 * (0.14 -0)) ;v1680.HeadDot.Position=UDim2.new(0 + 0 ,v2193.X,469 -(304 + 165) ,v2347);v2346=1 + 0 ;end if (v2346==(161 -(54 + 106))) then if v2055 then v1680.HeadDot.BackgroundColor3=v2053;end if  not v1680.HeadDot.Visible then v1680.HeadDot.Visible=true;end break;end end elseif v1680.HeadDot.Visible then v1680.HeadDot.Visible=false;end if v53.ESPLookLine then local v2348=v1907 + v349 ;local v2349=v2348 + (v1683.CFrame.LookVector * (1975 -(1618 + 351))) ;local v2350=v12:WorldToViewportPoint(v2348);local v2351,v2352=v12:WorldToViewportPoint(v2349);if (v2352 and (v2351.Z>(0 + 0))) then v339(v1680.LookLine,v2350.X,v2350.Y,v2351.X,v2351.Y,v17(1,v2054 * (1016.8 -(10 + 1006)) ),v350);elseif v1680.LookLine.Visible then v1680.LookLine.Visible=false;end elseif v1680.LookLine.Visible then v1680.LookLine.Visible=false;end else local v2283=0 + 0 ;while true do if (v2283==0) then if v1680.BoxFrame.Visible then v1680.BoxFrame.Visible=false;end if v1680.TracerLine.Visible then v1680.TracerLine.Visible=false;end v2283=1 + 0 ;end if (v2283==(3 -2)) then if v1680.HeadDot.Visible then v1680.HeadDot.Visible=false;end if v1680.LookLine.Visible then v1680.LookLine.Visible=false;end break;end end end else local v2195=0;while true do if (v2195==0) then if v1680.BoxFrame.Visible then v1680.BoxFrame.Visible=false;end if v1680.TracerLine.Visible then v1680.TracerLine.Visible=false;end v2195=1;end if (v2195==(1034 -(912 + 121))) then if v1680.HeadDot.Visible then v1680.HeadDot.Visible=false;end if v1680.LookLine.Visible then v1680.LookLine.Visible=false;end break;end end end else local v2063=0 + 0 ;while true do if (0==v2063) then if v1680.BBG.Enabled then v1680.BBG.Enabled=false;end if v1680.BoxFrame.Visible then v1680.BoxFrame.Visible=false;end v2063=1290 -(1140 + 149) ;end if (v2063==3) then if (v1680.SilPart and (v1680.SilPart.Transparency~=(1 + 0))) then v1680.SilPart.Transparency=1 -0 ;end break;end if (v2063==(1 + 1)) then if v1680.LookLine.Visible then v1680.LookLine.Visible=false;end if v1680.RadarDot.Visible then v1680.RadarDot.Visible=false;end v2063=10 -7 ;end if (v2063==(1 -0)) then if v1680.TracerLine.Visible then v1680.TracerLine.Visible=false;end if v1680.HeadDot.Visible then v1680.HeadDot.Visible=false;end v2063=1 + 1 ;end end end else local v1910=0 -0 ;while true do if (v1910==(188 -(165 + 21))) then if v1680.LookLine.Visible then v1680.LookLine.Visible=false;end if v1680.RadarDot.Visible then v1680.RadarDot.Visible=false;end v1910=114 -(61 + 50) ;end if ((2 + 1)==v1910) then if (v1680.SilPart and (v1680.SilPart.Transparency~=(4 -3))) then v1680.SilPart.Transparency=1;end break;end if (v1910==(1 -0)) then if v1680.TracerLine.Visible then v1680.TracerLine.Visible=false;end if v1680.HeadDot.Visible then v1680.HeadDot.Visible=false;end v1910=2;end if (v1910==(0 + 0)) then if v1680.BBG.Enabled then v1680.BBG.Enabled=false;end if v1680.BoxFrame.Visible then v1680.BoxFrame.Visible=false;end v1910=1;end end end end end for v1172,v1173 in pairs(v340) do if ( not v1090[v1172] or  not v1172.Parent) then v343(v1172);end end v353=v353 + 1 ;if (v353>=3) then v353=1460 -(1295 + 165) ;local v1235={};if v53.ESPItems then for v1911,v1912 in pairs(v310) do if (v1911 and v1911.Parent) then local v2064=(v1912.Part and v1912.Part.Parent and v1912.Part) or v1911 ;local v2065=v307(v1911,v1912.Part);if v2065 then local v2196=0;local v2197;local v2198;while true do if (v2196==(1 + 1)) then if (v2198<=v53.ESPMaxDist) then local v2381=0;while true do if (v2381==1) then if  not v2197.BBG.Enabled then v2197.BBG.Enabled=true;end if (v2197.LastMeters~=v2198) then local v2447=0 + 0 ;while true do if (v2447==(1397 -(819 + 578))) then v2197.LastMeters=v2198;v2197.Label.TextColor3=v351;v2447=1403 -(331 + 1071) ;end if (v2447==(744 -(588 + 155))) then v2197.Label.Text=v29("ของดรอป: %s (%d ม.)",v1912.Name,v2198);break;end end end break;end if (v2381==(1282 -(546 + 736))) then if (v2197.BBG.Adornee~=v2064) then v2197.BBG.Adornee=v2064;end if (v2197.BBG.MaxDistance~=v1082) then v2197.BBG.MaxDistance=v1082;end v2381=1;end end elseif v2197.BBG.Enabled then v2197.BBG.Enabled=false;end break;end if (v2196==(1937 -(1834 + 103))) then v1235[v1911]=true;v2197=v341[v1911];v2196=1 + 0 ;end if (v2196==1) then if  not v2197 then local v2382=0 -0 ;while true do if (v2382==0) then v344(v1911);v2197=v341[v1911];break;end end end v2198=v14((v2065-v1081).Magnitude * (1766.28 -(1536 + 230)) );v2196=2;end end end end end end if v53.ESPExtras then for v1913,v1914 in pairs(v311) do if (v1913 and v1913.Parent) then local v2066=(v1914.Part and v1914.Part.Parent and v1914.Part) or v1913 ;local v2067=v307(v1913,v1914.Part);if v2067 then v1235[v1913]=true;local v2200=v341[v1913];if  not v2200 then local v2284=491 -(128 + 363) ;while true do if (v2284==0) then v344(v1913);v2200=v341[v1913];break;end end end local v2201=v14((v2067-v1081).Magnitude * (0.28 + 0) );if (v2201<=v53.ESPMaxDist) then if (v2200.BBG.Adornee~=v2066) then v2200.BBG.Adornee=v2066;end if (v2200.BBG.MaxDistance~=v1082) then v2200.BBG.MaxDistance=v1082;end if  not v2200.BBG.Enabled then v2200.BBG.Enabled=true;end if (v2200.LastMeters~=v2201) then v2200.LastMeters=v2201;v2200.Label.TextColor3=v1914.Color;v2200.Label.Text=v29("%s (%d ม.)",v1914.Name,v2201);end elseif v2200.BBG.Enabled then v2200.BBG.Enabled=false;end end end end end for v1684,v1685 in pairs(v341) do if ( not v1235[v1684] or  not v1684.Parent) then local v1915=0 -0 ;while true do if (v1915==(0 + 0)) then pcall(function() v1685.BBG:Destroy();end);v341[v1684]=nil;break;end end end end end end));local v354=Instance.new("Folder");v354.Name="ProScriptStealthChams";v354.Parent=v72;local v357={};local function v358(v1091,v1092,v1093) if ( not v1091 or  not v1091.Parent) then return;end local v1094=v357[v1091];if v1093 then local v1236=0 -0 ;while true do if (v1236==(0 -0)) then if ( not v1094 or  not v1094.Parent) then v1094=Instance.new("Highlight");v1094.Name="StealthHL";v1094.FillTransparency=0.52;v1094.OutlineTransparency=0;v1094.DepthMode=Enum.HighlightDepthMode.AlwaysOnTop;v1094.Adornee=v1091;v1094.Parent=v354;v357[v1091]=v1094;end if (v1094.Adornee~=v1091) then v1094.Adornee=v1091;end v1236=2 -1 ;end if (v1236==(1 + 0)) then if (v1094.FillColor~=v1092) then local v2077=1009 -(615 + 394) ;while true do if (v2077==(0 + 0)) then v1094.FillColor=v1092;v1094.OutlineColor=v1092;break;end end end if  not v1094.Enabled then v1094.Enabled=true;end break;end end else if v1094 then pcall(function() v1094:Destroy();end);end v357[v1091]=nil;end end task.spawn(function() while v72.Parent do if  not v53.ESPMaster then local v1686=0 + 0 ;while true do if (v1686==(0 -0)) then if (next(v357)~=nil) then for v2202,v2203 in pairs(v357) do v358(v2202,Color3.new(4 -3 ,1,652 -(59 + 592) ),false);end end task.wait(0.35 -0 );break;end end else local v1687={};local v1688,v1688,v1689=v286();local v1690=(v1689 and v1689.Parent and v1689.Position) or (v12 and v12.CFrame.Position) or Vector3.zero ;for v1830,v1831 in pairs(v309) do if (v1830 and v1830.Parent and v1831.IsEnemy) then local v1988=0;local v1989;while true do if (v1988==(0 -0)) then v1989=( not v1831.IsNPC and v53.ESPChams) or (v1831.IsNPC and v53.ESPZombies) ;if v1989 then local v2285=0 + 0 ;local v2286;while true do if (v2285==(171 -(70 + 101))) then v2286=v307(v1830,v1831.Root);if v2286 then v30(v1687,{Model=v1830,Color=v300(v1831),Dist=(v2286-v1690).Magnitude});end break;end end end break;end end end end if v53.ESPItems then for v1990,v1991 in pairs(v310) do if (v1990 and v1990.Parent) then local v2112=v307(v1990,v1991.Part);if v2112 then v30(v1687,{Model=v1990,Color=Color3.fromRGB(630 -375 ,153 + 62 ,0),Dist=(v2112-v1690).Magnitude});end end end end if v53.ESPExtras then for v1992,v1993 in pairs(v311) do if (v1992 and v1992.Parent) then local v2113=0;local v2114;while true do if (v2113==0) then v2114=v307(v1992,v1993.Part);if v2114 then v30(v1687,{Model=v1992,Color=v1993.Color,Dist=(v2114-v1690).Magnitude});end break;end end end end end v32(v1687,function(v1832,v1833) return v1832.Dist<v1833.Dist ;end);local v1691={};local v1692=v16( #v1687,30);for v1834=2 -1 ,v1692 do local v1835=241 -(123 + 118) ;local v1836;while true do if (v1835==0) then v1836=v1687[v1834];v1691[v1836.Model]=true;v1835=1 + 0 ;end if (v1835==(1 + 0)) then v358(v1836.Model,v1836.Color,true);break;end end end for v1837,v1838 in pairs(v357) do if ( not v1691[v1837] or  not v1837.Parent) then v358(v1837,Color3.new(1400 -(653 + 746) ,1,1 -0 ),false);end end task.wait(0.28 -0 );end end end);
+local LocalPlayer = Players.LocalPlayer or Players.PlayerAdded:Wait()
+local PlayerGui = LocalPlayer:WaitForChild("PlayerGui")
+local Camera = Workspace.CurrentCamera
+local IsTouchDevice = UserInputService.TouchEnabled
+
+-- Localized Fast Math & Globals
+local _mathFloor = math.floor
+local _mathClamp = math.clamp
+local _mathMin = math.min
+local _mathMax = math.max
+local _mathAbs = math.abs
+local _mathSqrt = math.sqrt
+local _mathAtan2 = math.atan2
+local _mathDeg = math.deg
+local _mathCos = math.cos
+local _mathSin = math.sin
+local _tick = tick
+local _strLower = string.lower
+local _strFind = string.find
+local _strSub = string.sub
+local _strGsub = string.gsub
+local _strFormat = string.format
+local _tblInsert = table.insert
+local _tblClear = table.clear
+local _tblSort = table.sort
+
+-- Universal Executor Function Fallbacks
+local _gethui = (type(gethui) == "function" and gethui) or nil
+local _writefile = (type(writefile) == "function" and writefile) or nil
+local _readfile = (type(readfile) == "function" and readfile) or nil
+local _isfile = (type(isfile) == "function" and isfile) or nil
+local _isfolder = (type(isfolder) == "function" and isfolder) or nil
+local _makefolder = (type(makefolder) == "function" and makefolder) or nil
+local _setclipboard = (type(setclipboard) == "function" and setclipboard) or (type(toclipboard) == "function" and toclipboard) or nil
+local _hookmetamethod = (type(hookmetamethod) == "function" and hookmetamethod) or nil
+local _hookfunction = (type(hookfunction) == "function" and hookfunction) or nil
+local _getnamecallmethod = (type(getnamecallmethod) == "function" and getnamecallmethod) or nil
+local _checkcaller = (type(checkcaller) == "function" and checkcaller) or function() return false end
+local _newcclosure = (type(newcclosure) == "function" and newcclosure) or function(f) return f end
+local _getcustomasset = (type(getcustomasset) == "function" and getcustomasset) or (type(getsynasset) == "function" and getsynasset) or nil
+
+-- Resolve External/Topmost GUI Container (Stealth outside Workspace & PlayerGui)
+local function GetExternalGuiParent()
+    if _gethui then
+        local ok, hui = pcall(_gethui)
+        if ok and hui then return hui end
+    end
+    local okCore, coreRef = pcall(function()
+        local test = Instance.new("Folder")
+        test.Parent = CoreGui
+        test:Destroy()
+        return CoreGui
+    end)
+    if okCore and coreRef then return coreRef end
+    return PlayerGui
+end
+
+-- Forward Wall X-Ray restore helper
+local XRayModifiedParts = {}
+local function RestoreWallXRay()
+    for part, _ in pairs(XRayModifiedParts) do
+        if part and part.Parent then
+            pcall(function() part.LocalTransparencyModifier = 0 end)
+        end
+    end
+    _tblClear(XRayModifiedParts)
+end
+
+-- Cleanup previous UI instances, RenderStep bindings, and connections
+local function CleanupExistingUI()
+    pcall(function() RunService:UnbindFromRenderStep("ProScriptMovementOverride") end)
+    pcall(function() RunService:UnbindFromRenderStep("ProScriptESPRender") end)
+    if _G.ProScriptConnections then
+        for _, conn in ipairs(_G.ProScriptConnections) do
+            pcall(function() conn:Disconnect() end)
+        end
+    end
+    _G.ProScriptConnections = {}
+
+    if _G.ProScriptDrawings then
+        for _, drawObj in ipairs(_G.ProScriptDrawings) do
+            pcall(function()
+                drawObj.Visible = false
+                drawObj:Remove()
+            end)
+        end
+    end
+    _G.ProScriptDrawings = {}
+
+    RestoreWallXRay()
+
+    local containers = {PlayerGui}
+    if _gethui then pcall(function() _tblInsert(containers, _gethui()) end) end
+    _tblInsert(containers, CoreGui)
+
+    for _, parentObj in ipairs(containers) do
+        pcall(function()
+            if parentObj and parentObj:FindFirstChild("ProScriptHub") then
+                parentObj.ProScriptHub:Destroy()
+            end
+        end)
+    end
+
+    pcall(function()
+        if Workspace:FindFirstChild("ProScriptHLContainer") then
+            Workspace.ProScriptHLContainer:Destroy()
+        end
+    end)
+
+    if Lighting:FindFirstChild("ProScriptBlur") then
+        Lighting.ProScriptBlur:Destroy()
+    end
+    if Lighting:FindFirstChild("ProScriptNightVision") then
+        Lighting.ProScriptNightVision:Destroy()
+    end
+end
+
+CleanupExistingUI()
+
+local Connections = _G.ProScriptConnections
+local function TrackConnection(conn)
+    _tblInsert(Connections, conn)
+    return conn
+end
+
+local TargetGuiParent = GetExternalGuiParent()
+
+-- Runtime Configuration State
+local Config = {
+    -- Stealth Indirect ESP & Customization (Zero Workspace Footprint)
+    ESPMaster = false,
+    ESPChams = true,
+    ESPWallXRay = false,
+    ESPBox2D = true,
+    ESPSilhouette = false,
+    ESPRadar = false,
+    ESPTeamCheck = false,
+    ESPUseTeamColor = false,
+    ESPRainbow = false,
+    ESPColorHex = "3EEB82",
+    ESPThickness = 2,
+    ESPTracer = false,
+    ESPTracerOrigin = "ล่างจอ", -- "ล่างจอ" or "กลางจอ"
+    ESPNameDist = true,
+    ESPWeapon = true,
+    ESPHealth = true,
+    ESPHeadDot = false,
+    ESPLookLine = false,
+    ESPItems = false,
+    ESPZombies = false,
+    ESPExtras = false,
+    ESPMaxDist = 2000,
+
+    -- Universal Movement
+    SpeedBoost = false,
+    WalkSpeed = 38,
+    SpeedMethod = "ผสม (แนะนำ)", -- "ผสม (แนะนำ)" or "วาร์ปสเต็ป (ทะลุล็อค)"
+    FastSlide = false,
+    SlideSpeed = 68,
+    FastCar = false,
+    CarSpeed = 125,
+    HighJump = false,
+    JumpPower = 85,
+    InfiniteJump = false,
+    FlyMode = false,
+    FlySpeed = 56,
+    Noclip = false,
+
+    -- Visuals, Cosmetics & Performance
+    FullBright = false,
+    NightVision = false,
+    NoFog = false,
+    UnlockSkins = false,
+    NeonWeapon = false,
+    CharacterAura = false,
+    ReduceEffects = false,
+    LowGraphics = false,
+    FPSBoost = false,
+
+    -- Security, Protection & UI
+    AntiBan = true,
+    AntiServerHop = true,
+    HideNameAdmin = true,
+    SpoofedName = "Player_Anon",
+    AntiAFK = true,
+    UIBlur = false,
+    UITransparency = 0.04,
+    ThemePreset = "เขียวมรกต",
+    UIFontScale = 100
+}
+
+local ActiveESPColor = Color3.fromHex(Config.ESPColorHex)
+
+-- Multi-Theme Palettes
+local ThemePresets = {
+    ["เขียวมรกต"] = {
+        Background = Color3.fromRGB(13, 18, 15),
+        Sidebar = Color3.fromRGB(17, 24, 20),
+        ColumnBg = Color3.fromRGB(20, 29, 24),
+        CardBg = Color3.fromRGB(26, 38, 31),
+        CardStroke = Color3.fromRGB(40, 64, 49),
+        AccentLight = Color3.fromRGB(72, 232, 134),
+        AccentDark = Color3.fromRGB(38, 194, 98),
+        Stroke = Color3.fromRGB(48, 86, 62),
+        TextPrimary = Color3.fromRGB(242, 252, 245),
+        TextSecondary = Color3.fromRGB(168, 202, 178)
+    },
+    ["เขียวซอฟต์"] = {
+        Background = Color3.fromRGB(22, 32, 26),
+        Sidebar = Color3.fromRGB(27, 40, 33),
+        ColumnBg = Color3.fromRGB(31, 46, 37),
+        CardBg = Color3.fromRGB(38, 56, 46),
+        CardStroke = Color3.fromRGB(54, 82, 66),
+        AccentLight = Color3.fromRGB(92, 242, 150),
+        AccentDark = Color3.fromRGB(48, 204, 108),
+        Stroke = Color3.fromRGB(64, 102, 79),
+        TextPrimary = Color3.fromRGB(246, 255, 249),
+        TextSecondary = Color3.fromRGB(185, 218, 195)
+    },
+    ["น้ำเงินไซเบอร์"] = {
+        Background = Color3.fromRGB(12, 16, 24),
+        Sidebar = Color3.fromRGB(16, 22, 33),
+        ColumnBg = Color3.fromRGB(19, 26, 39),
+        CardBg = Color3.fromRGB(25, 34, 50),
+        CardStroke = Color3.fromRGB(38, 54, 80),
+        AccentLight = Color3.fromRGB(68, 185, 255),
+        AccentDark = Color3.fromRGB(36, 142, 225),
+        Stroke = Color3.fromRGB(46, 70, 108),
+        TextPrimary = Color3.fromRGB(240, 248, 255),
+        TextSecondary = Color3.fromRGB(165, 190, 220)
+    },
+    ["ม่วงนีออน"] = {
+        Background = Color3.fromRGB(17, 13, 24),
+        Sidebar = Color3.fromRGB(23, 18, 33),
+        ColumnBg = Color3.fromRGB(28, 22, 40),
+        CardBg = Color3.fromRGB(36, 28, 52),
+        CardStroke = Color3.fromRGB(58, 44, 84),
+        AccentLight = Color3.fromRGB(190, 110, 255),
+        AccentDark = Color3.fromRGB(145, 68, 225),
+        Stroke = Color3.fromRGB(74, 54, 110),
+        TextPrimary = Color3.fromRGB(248, 242, 255),
+        TextSecondary = Color3.fromRGB(195, 175, 222)
+    },
+    ["แดงดาร์ก"] = {
+        Background = Color3.fromRGB(22, 13, 15),
+        Sidebar = Color3.fromRGB(30, 17, 20),
+        ColumnBg = Color3.fromRGB(36, 20, 24),
+        CardBg = Color3.fromRGB(46, 26, 31),
+        CardStroke = Color3.fromRGB(76, 40, 48),
+        AccentLight = Color3.fromRGB(255, 88, 102),
+        AccentDark = Color3.fromRGB(215, 48, 64),
+        Stroke = Color3.fromRGB(96, 48, 58),
+        TextPrimary = Color3.fromRGB(255, 242, 244),
+        TextSecondary = Color3.fromRGB(220, 172, 180)
+    }
+}
+
+local Theme = {
+    Background = ThemePresets["เขียวมรกต"].Background,
+    Sidebar = ThemePresets["เขียวมรกต"].Sidebar,
+    ColumnBg = ThemePresets["เขียวมรกต"].ColumnBg,
+    CardBg = ThemePresets["เขียวมรกต"].CardBg,
+    CardStroke = ThemePresets["เขียวมรกต"].CardStroke,
+    AccentLight = ThemePresets["เขียวมรกต"].AccentLight,
+    AccentDark = ThemePresets["เขียวมรกต"].AccentDark,
+    Stroke = ThemePresets["เขียวมรกต"].Stroke,
+    TextPrimary = ThemePresets["เขียวมรกต"].TextPrimary,
+    TextSecondary = ThemePresets["เขียวมรกต"].TextSecondary,
+    DangerBg = Color3.fromRGB(64, 22, 28),
+    DangerHover = Color3.fromRGB(220, 48, 60),
+    DangerStroke = Color3.fromRGB(235, 75, 85),
+    DangerIcon = Color3.fromRGB(255, 105, 115)
+}
+
+-- Save & Load Configuration System
+local ConfigFolder = "ProScriptHub_Configs"
+local ConfigFilePath = ConfigFolder .. "/Universal_V8_Config.json"
+
+local function SaveConfig()
+    if not _writefile then return false end
+    local ok = pcall(function()
+        if _isfolder and _makefolder and not _isfolder(ConfigFolder) then
+            _makefolder(ConfigFolder)
+        end
+        local encoded = HttpService:JSONEncode(Config)
+        _writefile(ConfigFilePath, encoded)
+    end)
+    return ok
+end
+
+local function LoadConfig()
+    if not (_readfile and _isfile) then return false end
+    local ok, data = pcall(function()
+        if _isfile(ConfigFilePath) then
+            return HttpService:JSONDecode(_readfile(ConfigFilePath))
+        end
+        return nil
+    end)
+    if ok and type(data) == "table" then
+        for k, v in pairs(data) do
+            if Config[k] ~= nil and type(Config[k]) == type(v) then
+                Config[k] = v
+            end
+        end
+        if Config.ESPTracerOrigin == "ล่างตัว" then Config.ESPTracerOrigin = "ล่างจอ" end
+        if Config.ESPTracerOrigin == "กลางตัว" then Config.ESPTracerOrigin = "กลางจอ" end
+        pcall(function() ActiveESPColor = Color3.fromHex(Config.ESPColorHex) end)
+        return true
+    end
+    return false
+end
+
+LoadConfig()
+
+-- Preset Color Swatches for Universal ESP
+local ESPColorPresets = {
+    {Name = "เขียว", Hex = "3EEB82", Color = Color3.fromRGB(62, 235, 130)},
+    {Name = "เหลือง", Hex = "FFD741", Color = Color3.fromRGB(255, 215, 65)},
+    {Name = "แดง", Hex = "FF4650", Color = Color3.fromRGB(255, 70, 80)},
+    {Name = "ฟ้า", Hex = "37C3FF", Color = Color3.fromRGB(55, 195, 255)},
+    {Name = "ม่วง", Hex = "B969FF", Color = Color3.fromRGB(185, 105, 255)},
+    {Name = "ชมพู", Hex = "FF69C3", Color = Color3.fromRGB(255, 105, 195)},
+    {Name = "ส้ม", Hex = "FF9132", Color = Color3.fromRGB(255, 145, 50)},
+    {Name = "ขาว", Hex = "FFFFFF", Color = Color3.fromRGB(255, 255, 255)}
+}
+
+-- Typography Configuration
+local Typography = {
+    FontHeading = Enum.Font.GothamBlack,
+    FontBold = Enum.Font.GothamBold,
+    FontMedium = Enum.Font.GothamMedium,
+    TitleSize = 17,
+    SubTitleSize = 12,
+    SectionHeader = 15,
+    TabText = 14,
+    ItemTitle = 14,
+    ItemDesc = 12,
+    ControlText = 12,
+    ProfileTitle = 13,
+    ProfileSub = 11
+}
+
+-- Lightweight Tween Helpers (Fast & GPU-friendly on Mobile)
+local SmoothInfo = TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local FastInfo = TweenInfo.new(0.09, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+
+local function Tween(instance, info, properties)
+    if not instance or not instance.Parent then return nil end
+    local tween = TweenService:Create(instance, info, properties)
+    tween:Play()
+    return tween
+end
+
+-- Optional Background Blur Effect
+local BlurEffect = Instance.new("BlurEffect")
+BlurEffect.Name = "ProScriptBlur"
+BlurEffect.Size = 12
+BlurEffect.Enabled = Config.UIBlur
+BlurEffect.Parent = Lighting
+
+-- External Topmost ScreenGui (Lives in gethui/CoreGui, completely isolated from Workspace)
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "ProScriptHub"
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+ScreenGui.DisplayOrder = 999999999
+ScreenGui.ResetOnSpawn = false
+ScreenGui.IgnoreGuiInset = true
+
+pcall(function()
+    if syn and syn.protect_gui then
+        syn.protect_gui(ScreenGui)
+    end
+end)
+
+ScreenGui.Parent = TargetGuiParent
+
+-- Logo Configuration
+local DefaultLogo = "rbxassetid://10723414902"
+local LogoUrl = "https://i.postimg.cc/BQHJQMyH/loko-kemm-ng-P-re-xng-por-Hub-(1).png"
+
+-- Viewport Boundary Clamp (Prevents Floating Button or Radar from ever going off-screen on Mobile/PC)
+local function ClampWidgetToViewport(widget, margin)
+    if not widget or not widget.Parent then return end
+    Camera = Workspace.CurrentCamera
+    local vp = Camera and Camera.ViewportSize or Vector2.new(1280, 720)
+    local absPos = widget.AbsolutePosition
+    local absSize = widget.AbsoluteSize
+    local pad = margin or 8
+    local minX = pad
+    local maxX = _mathMax(pad, vp.X - absSize.X - pad)
+    local minY = pad
+    local maxY = _mathMax(pad, vp.Y - absSize.Y - pad)
+    local clampedX = _mathClamp(absPos.X, minX, maxX)
+    local clampedY = _mathClamp(absPos.Y, minY, maxY)
+    if _mathAbs(clampedX - absPos.X) > 1 or _mathAbs(clampedY - absPos.Y) > 1 then
+        local anchor = widget.AnchorPoint
+        widget.Position = UDim2.new(0, clampedX + absSize.X * anchor.X, 0, clampedY + absSize.Y * anchor.Y)
+    end
+end
+
+-- Zero-Latency Dragging Utility for PC and Mobile (With Screen Clamp)
+local function MakeDraggable(handle, targetFrame, onTapCallback, clampOnEnd)
+    local dragging = false
+    local dragInput = nil
+    local dragStart = nil
+    local startPos = nil
+    local movedDistance = 0
+
+    TrackConnection(handle.InputBegan:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+            dragging = true
+            dragStart = input.Position
+            startPos = targetFrame.Position
+            movedDistance = 0
+
+            input.Changed:Connect(function()
+                if input.UserInputState == Enum.UserInputState.End then
+                    if dragging then
+                        dragging = false
+                        if clampOnEnd then
+                            ClampWidgetToViewport(targetFrame, 8)
+                        end
+                        if onTapCallback and movedDistance < 10 then
+                            onTapCallback()
+                        end
+                    end
+                end
+            end)
+        end
+    end))
+
+    TrackConnection(handle.InputChanged:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+            dragInput = input
+        end
+    end))
+
+    TrackConnection(UserInputService.InputChanged:Connect(function(input)
+        if input == dragInput and dragging then
+            local delta = input.Position - dragStart
+            movedDistance = delta.Magnitude
+            targetFrame.Position = UDim2.new(
+                startPos.X.Scale,
+                startPos.X.Offset + delta.X,
+                startPos.Y.Scale,
+                startPos.Y.Offset + delta.Y
+            )
+        end
+    end))
+end
+
+-- Dynamic Theme, Transparency & Font Scaling Registries
+local ThemeElements = {
+    MainBg = {},
+    SubBg = {},
+    CardBg = {},
+    AccentBg = {},
+    AccentText = {},
+    Stroke = {},
+    CardStroke = {},
+    TextPrimary = {},
+    TextSecondary = {},
+    Toggles = {},
+    Sliders = {},
+    Selectors = {}
+}
+
+local RegisteredTexts = {}
+local function RegisterText(label, baseSize)
+    label.TextSize = baseSize
+    _tblInsert(RegisteredTexts, {Instance = label, BaseSize = baseSize})
+end
+
+local function ApplyFontScale(scalePercent)
+    Config.UIFontScale = scalePercent
+    local multiplier = scalePercent / 100
+    for _, item in ipairs(RegisteredTexts) do
+        if item.Instance and item.Instance.Parent then
+            item.Instance.TextSize = _mathClamp(_mathFloor(item.BaseSize * multiplier + 0.5), 10, 26)
+        end
+    end
+end
+
+local function ApplyTransparency(val)
+    Config.UITransparency = val
+    local subTrans = _mathClamp(val * 0.85, 0, 0.88)
+    local cardTrans = _mathClamp(val * 0.65, 0, 0.82)
+    for _, frame in ipairs(ThemeElements.MainBg) do
+        if frame and frame.Parent then frame.BackgroundTransparency = val end
+    end
+    for _, frame in ipairs(ThemeElements.SubBg) do
+        if frame and frame.Parent then frame.BackgroundTransparency = subTrans end
+    end
+    for _, frame in ipairs(ThemeElements.CardBg) do
+        if frame and frame.Parent then frame.BackgroundTransparency = cardTrans end
+    end
+end
+
+local ActiveTabIndex = 1
+local AllTabs = {}
+
+local function ApplyThemePreset(presetName)
+    local p = ThemePresets[presetName]
+    if not p then return end
+    Config.ThemePreset = presetName
+    for k, v in pairs(p) do
+        Theme[k] = v
+    end
+
+    for _, f in ipairs(ThemeElements.MainBg) do
+        if f and f.Parent then f.BackgroundColor3 = Theme.Background end
+    end
+    for _, f in ipairs(ThemeElements.SubBg) do
+        if f and f.Parent then f.BackgroundColor3 = Theme.Sidebar end
+    end
+    for _, f in ipairs(ThemeElements.CardBg) do
+        if f and f.Parent then f.BackgroundColor3 = Theme.CardBg end
+    end
+    for _, f in ipairs(ThemeElements.AccentBg) do
+        if f and f.Parent then f.BackgroundColor3 = Theme.AccentDark end
+    end
+    for _, lbl in ipairs(ThemeElements.AccentText) do
+        if lbl and lbl.Parent then lbl.TextColor3 = Theme.AccentLight end
+    end
+    for _, st in ipairs(ThemeElements.Stroke) do
+        if st and st.Parent then st.Color = Theme.Stroke end
+    end
+    for _, st in ipairs(ThemeElements.CardStroke) do
+        if st and st.Parent then st.Color = Theme.CardStroke end
+    end
+    for _, lbl in ipairs(ThemeElements.TextPrimary) do
+        if lbl and lbl.Parent then lbl.TextColor3 = Theme.TextPrimary end
+    end
+    for _, lbl in ipairs(ThemeElements.TextSecondary) do
+        if lbl and lbl.Parent then lbl.TextColor3 = Theme.TextSecondary end
+    end
+
+    for idx, tab in ipairs(AllTabs) do
+        if idx == ActiveTabIndex then
+            tab.Button.BackgroundColor3 = Theme.AccentDark
+            tab.Label.TextColor3 = Theme.Background
+            tab.Pill.BackgroundColor3 = Theme.Background
+        else
+            tab.Button.BackgroundColor3 = Theme.CardBg
+            tab.Label.TextColor3 = Theme.TextSecondary
+            tab.Pill.BackgroundColor3 = Theme.TextSecondary
+        end
+    end
+
+    for _, tog in ipairs(ThemeElements.Toggles) do
+        tog.Refresh()
+    end
+    for _, sld in ipairs(ThemeElements.Sliders) do
+        sld.Refresh()
+    end
+    for _, sel in ipairs(ThemeElements.Selectors) do
+        sel.Refresh()
+    end
+end
+
+-- Floating Toggle Button (Upper-Left-Center, Mobile & PC Touch Friendly)
+local DefaultOpenBtnPos = UDim2.new(0.28, 0, 0.08, 0)
+local OpenBtnSize = IsTouchDevice and 52 or 54
+
+local OpenButton = Instance.new("TextButton")
+OpenButton.Name = "OpenButton"
+OpenButton.Parent = ScreenGui
+OpenButton.AnchorPoint = Vector2.new(0.5, 0.5)
+OpenButton.BackgroundColor3 = Theme.Background
+OpenButton.BackgroundTransparency = 0.04
+OpenButton.Position = DefaultOpenBtnPos
+OpenButton.Size = UDim2.new(0, OpenBtnSize, 0, OpenBtnSize)
+OpenButton.AutoButtonColor = false
+OpenButton.Text = ""
+OpenButton.ZIndex = 200
+_tblInsert(ThemeElements.MainBg, OpenButton)
+
+local OpenLogo = Instance.new("ImageLabel")
+local OpenStatusDot = Instance.new("Frame")
+do
+    local OpenCorner = Instance.new("UICorner")
+    OpenCorner.CornerRadius = UDim.new(1, 0)
+    OpenCorner.Parent = OpenButton
+
+    local OpenStroke = Instance.new("UIStroke")
+    OpenStroke.Color = Theme.AccentLight
+    OpenStroke.Thickness = 2.2
+    OpenStroke.Transparency = 0.08
+    OpenStroke.Parent = OpenButton
+
+    OpenLogo.Parent = OpenButton
+    OpenLogo.BackgroundTransparency = 1
+    OpenLogo.Position = UDim2.new(0, 3, 0, 3)
+    OpenLogo.Size = UDim2.new(1, -6, 1, -6)
+    OpenLogo.Image = DefaultLogo
+    OpenLogo.ScaleType = Enum.ScaleType.Fit
+    OpenLogo.ZIndex = 201
+
+    local OpenLogoCorner = Instance.new("UICorner")
+    OpenLogoCorner.CornerRadius = UDim.new(1, 0)
+    OpenLogoCorner.Parent = OpenLogo
+
+    OpenStatusDot.Parent = OpenButton
+    OpenStatusDot.BackgroundColor3 = Theme.AccentLight
+    OpenStatusDot.Position = UDim2.new(1, -13, 1, -13)
+    OpenStatusDot.Size = UDim2.new(0, 11, 0, 11)
+    OpenStatusDot.ZIndex = 202
+
+    local OpenDotCorner = Instance.new("UICorner")
+    OpenDotCorner.CornerRadius = UDim.new(1, 0)
+    OpenDotCorner.Parent = OpenStatusDot
+
+    local OpenDotStroke = Instance.new("UIStroke")
+    OpenDotStroke.Color = Theme.Background
+    OpenDotStroke.Thickness = 2
+    OpenDotStroke.Parent = OpenStatusDot
+end
+
+-- Main Window Frame
+local DefaultW, DefaultH = 740, 455
+local MinW, MinH = 540, 330
+local MaxW, MaxH = 980, 620
+
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Parent = ScreenGui
+MainFrame.BackgroundColor3 = Theme.Background
+MainFrame.BackgroundTransparency = Config.UITransparency
+MainFrame.BorderSizePixel = 0
+MainFrame.AnchorPoint = Vector2.new(0.5, 0.5)
+MainFrame.Position = UDim2.new(0.5, 0, 0.5, 0)
+MainFrame.Size = UDim2.new(0, DefaultW, 0, DefaultH)
+MainFrame.ClipsDescendants = true
+MainFrame.Visible = true
+MainFrame.Active = true
+MainFrame.ZIndex = 100
+_tblInsert(ThemeElements.MainBg, MainFrame)
+
+-- Responsive Cross-Platform UIScale (Auto-fits Phone Portrait/Landscape, Tablet & Desktop)
+local MainScale = Instance.new("UIScale")
+MainScale.Parent = MainFrame
+
+local function GetResponsiveBaseScale()
+    local vp = Camera and Camera.ViewportSize or Vector2.new(1280, 720)
+    local margin = IsTouchDevice and 16 or 24
+    local scaleX = (vp.X - margin) / DefaultW
+    local scaleY = (vp.Y - margin) / DefaultH
+    local minFit = _mathMin(scaleX, scaleY)
+    if minFit < 1 then
+        return _mathClamp(minFit, 0.44, 0.98)
+    end
+    return 1
+end
+
+local BaseScale = GetResponsiveBaseScale()
+MainScale.Scale = BaseScale
+
+do
+    local MainCorner = Instance.new("UICorner")
+    MainCorner.CornerRadius = UDim.new(0, 14)
+    MainCorner.Parent = MainFrame
+
+    local MainStroke = Instance.new("UIStroke")
+    MainStroke.Color = Theme.Stroke
+    MainStroke.Thickness = 1.8
+    MainStroke.Transparency = 0.15
+    MainStroke.Parent = MainFrame
+    _tblInsert(ThemeElements.Stroke, MainStroke)
+end
+
+-- Window Visibility Controller
+local isWindowOpen = true
+local isMinimized = false
+
+local function SetWindowVisible(state)
+    isWindowOpen = state
+    BaseScale = GetResponsiveBaseScale()
+    if state then
+        MainFrame.Visible = true
+        MainScale.Scale = BaseScale * 0.94
+        Tween(MainScale, SmoothInfo, {Scale = BaseScale})
+        Tween(OpenButton, FastInfo, {Size = UDim2.new(0, OpenBtnSize, 0, OpenBtnSize)})
+        OpenStatusDot.BackgroundColor3 = Theme.AccentLight
+        if Config.UIBlur and not isMinimized then
+            BlurEffect.Enabled = true
+            BlurEffect.Size = 12
+        end
+    else
+        Tween(MainScale, FastInfo, {Scale = BaseScale * 0.94})
+        Tween(OpenButton, FastInfo, {Size = UDim2.new(0, OpenBtnSize - 6, 0, OpenBtnSize - 6)})
+        OpenStatusDot.BackgroundColor3 = Theme.DangerHover
+        if Config.UIBlur then
+            BlurEffect.Enabled = false
+        end
+        task.delay(0.1, function()
+            if not isWindowOpen then
+                MainFrame.Visible = false
+            end
+        end)
+    end
+end
+
+MakeDraggable(OpenButton, OpenButton, function()
+    SetWindowVisible(not isWindowOpen)
+end, true)
+
+-- Top Header Bar
+local TopBar = Instance.new("Frame")
+TopBar.Name = "TopBar"
+TopBar.Parent = MainFrame
+TopBar.BackgroundColor3 = Theme.Sidebar
+TopBar.BackgroundTransparency = Config.UITransparency * 0.85
+TopBar.BorderSizePixel = 0
+TopBar.Size = UDim2.new(1, 0, 0, 56)
+TopBar.Active = true
+_tblInsert(ThemeElements.SubBg, TopBar)
+
+local TopFix = Instance.new("Frame")
+local TopDivider = Instance.new("Frame")
+local HeaderLogo = Instance.new("ImageLabel")
+do
+    local TopCorner = Instance.new("UICorner")
+    TopCorner.CornerRadius = UDim.new(0, 14)
+    TopCorner.Parent = TopBar
+
+    TopFix.Parent = TopBar
+    TopFix.BackgroundColor3 = Theme.Sidebar
+    TopFix.BackgroundTransparency = Config.UITransparency * 0.85
+    TopFix.BorderSizePixel = 0
+    TopFix.Position = UDim2.new(0, 0, 1, -14)
+    TopFix.Size = UDim2.new(1, 0, 0, 14)
+    _tblInsert(ThemeElements.SubBg, TopFix)
+
+    TopDivider.Parent = TopBar
+    TopDivider.BackgroundColor3 = Theme.Stroke
+    TopDivider.BackgroundTransparency = 0.55
+    TopDivider.BorderSizePixel = 0
+    TopDivider.Position = UDim2.new(0, 0, 1, -1)
+    TopDivider.Size = UDim2.new(1, 0, 0, 1)
+
+    MakeDraggable(TopBar, MainFrame, nil, false)
+
+    HeaderLogo.Parent = TopBar
+    HeaderLogo.BackgroundColor3 = Theme.CardBg
+    HeaderLogo.Position = UDim2.new(0, 14, 0.5, -19)
+    HeaderLogo.Size = UDim2.new(0, 38, 0, 38)
+    HeaderLogo.Image = DefaultLogo
+    _tblInsert(ThemeElements.CardBg, HeaderLogo)
+
+    local HeaderLogoCorner = Instance.new("UICorner")
+    HeaderLogoCorner.CornerRadius = UDim.new(1, 0)
+    HeaderLogoCorner.Parent = HeaderLogo
+
+    local HeaderLogoStroke = Instance.new("UIStroke")
+    HeaderLogoStroke.Color = Theme.AccentLight
+    HeaderLogoStroke.Thickness = 1.5
+    HeaderLogoStroke.Parent = HeaderLogo
+end
+
+-- Asynchronous Custom Logo Loader
+task.spawn(function()
+    pcall(function()
+        if _getcustomasset and _writefile and _isfile then
+            local fileName = "ProScript_Logo_V4.png"
+            if not _isfile(fileName) then
+                _writefile(fileName, game:HttpGet(LogoUrl))
+            end
+            local customId = _getcustomasset(fileName)
+            if customId then
+                OpenLogo.Image = customId
+                HeaderLogo.Image = customId
+            end
+        end
+    end)
+end)
+
+-- Header Title & Clickable Credit Subtitle
+local TitleLabel = Instance.new("TextLabel")
+TitleLabel.Parent = TopBar
+TitleLabel.BackgroundTransparency = 1
+TitleLabel.Position = UDim2.new(0, 62, 0, 8)
+TitleLabel.Size = UDim2.new(1, -165, 0, 22)
+TitleLabel.Font = Typography.FontHeading
+TitleLabel.Text = "เรื่องโปร Hub | ProScript V8"
+TitleLabel.TextColor3 = Theme.TextPrimary
+TitleLabel.TextXAlignment = Enum.TextXAlignment.Left
+RegisterText(TitleLabel, Typography.TitleSize)
+_tblInsert(ThemeElements.TextPrimary, TitleLabel)
+
+local CreditButton = Instance.new("TextButton")
+CreditButton.Parent = TopBar
+CreditButton.BackgroundTransparency = 1
+CreditButton.Position = UDim2.new(0, 62, 0, 30)
+CreditButton.Size = UDim2.new(1, -165, 0, 18)
+CreditButton.Font = Typography.FontMedium
+CreditButton.Text = "ช่องนี้เรื่องโปร | ดิสคอร์ด: https://discord.gg/gZpkSgmR8"
+CreditButton.TextColor3 = Theme.AccentLight
+CreditButton.TextXAlignment = Enum.TextXAlignment.Left
+RegisterText(CreditButton, Typography.SubTitleSize)
+_tblInsert(ThemeElements.AccentText, CreditButton)
+
+CreditButton.MouseButton1Click:Connect(function()
+    pcall(function()
+        if _setclipboard then
+            _setclipboard("https://discord.gg/gZpkSgmR8")
+            CreditButton.Text = "คัดลอกลิงก์ดิสคอร์ดเรียบร้อยแล้ว!"
+            task.wait(1.5)
+            CreditButton.Text = "ช่องนี้เรื่องโปร | ดิสคอร์ด: https://discord.gg/gZpkSgmR8"
+        end
+    end)
+end)
+
+-- Vector Collapse/Minimize Tab Button (Larger hit area for Mobile)
+local MinimizeButton = Instance.new("TextButton")
+MinimizeButton.Name = "MinimizeButton"
+MinimizeButton.Parent = TopBar
+MinimizeButton.BackgroundColor3 = Theme.CardBg
+MinimizeButton.BackgroundTransparency = 0.1
+MinimizeButton.Position = UDim2.new(1, -96, 0.5, -18)
+MinimizeButton.Size = UDim2.new(0, 36, 0, 36)
+MinimizeButton.AutoButtonColor = false
+MinimizeButton.Text = ""
+_tblInsert(ThemeElements.CardBg, MinimizeButton)
+
+local MinBarV = Instance.new("Frame")
+local CloseButton = Instance.new("TextButton")
+do
+    local MinCorner = Instance.new("UICorner")
+    MinCorner.CornerRadius = UDim.new(0, 9)
+    MinCorner.Parent = MinimizeButton
+
+    local MinStroke = Instance.new("UIStroke")
+    MinStroke.Color = Theme.Stroke
+    MinStroke.Thickness = 1.2
+    MinStroke.Transparency = 0.25
+    MinStroke.Parent = MinimizeButton
+    _tblInsert(ThemeElements.Stroke, MinStroke)
+
+    local MinBarH = Instance.new("Frame")
+    MinBarH.Parent = MinimizeButton
+    MinBarH.AnchorPoint = Vector2.new(0.5, 0.5)
+    MinBarH.BackgroundColor3 = Theme.TextPrimary
+    MinBarH.BorderSizePixel = 0
+    MinBarH.Position = UDim2.new(0.5, 0, 0.5, 0)
+    MinBarH.Size = UDim2.new(0, 14, 0, 2.5)
+
+    MinBarV.Parent = MinimizeButton
+    MinBarV.AnchorPoint = Vector2.new(0.5, 0.5)
+    MinBarV.BackgroundColor3 = Theme.TextPrimary
+    MinBarV.BorderSizePixel = 0
+    MinBarV.Position = UDim2.new(0.5, 0, 0.5, 0)
+    MinBarV.Size = UDim2.new(0, 2.5, 0, 0)
+    MinBarV.Visible = false
+
+    CloseButton.Name = "CloseButton"
+    CloseButton.Parent = TopBar
+    CloseButton.BackgroundColor3 = Theme.DangerBg
+    CloseButton.BackgroundTransparency = 0.08
+    CloseButton.Position = UDim2.new(1, -50, 0.5, -18)
+    CloseButton.Size = UDim2.new(0, 36, 0, 36)
+    CloseButton.AutoButtonColor = false
+    CloseButton.Text = ""
+
+    local CloseCorner = Instance.new("UICorner")
+    CloseCorner.CornerRadius = UDim.new(0, 9)
+    CloseCorner.Parent = CloseButton
+
+    local CloseStroke = Instance.new("UIStroke")
+    CloseStroke.Color = Theme.DangerStroke
+    CloseStroke.Thickness = 1.3
+    CloseStroke.Transparency = 0.15
+    CloseStroke.Parent = CloseButton
+
+    local XLine1 = Instance.new("Frame")
+    XLine1.Parent = CloseButton
+    XLine1.AnchorPoint = Vector2.new(0.5, 0.5)
+    XLine1.BackgroundColor3 = Theme.DangerIcon
+    XLine1.BorderSizePixel = 0
+    XLine1.Position = UDim2.new(0.5, 0, 0.5, 0)
+    XLine1.Size = UDim2.new(0, 16, 0, 2.5)
+    XLine1.Rotation = 45
+
+    local XLine2 = Instance.new("Frame")
+    XLine2.Parent = CloseButton
+    XLine2.AnchorPoint = Vector2.new(0.5, 0.5)
+    XLine2.BackgroundColor3 = Theme.DangerIcon
+    XLine2.BorderSizePixel = 0
+    XLine2.Position = UDim2.new(0.5, 0, 0.5, 0)
+    XLine2.Size = UDim2.new(0, 16, 0, 2.5)
+    XLine2.Rotation = -45
+end
+
+-- Body Container
+local BodyFrame = Instance.new("Frame")
+BodyFrame.Name = "BodyFrame"
+BodyFrame.Parent = MainFrame
+BodyFrame.BackgroundTransparency = 1
+BodyFrame.Position = UDim2.new(0, 0, 0, 56)
+BodyFrame.Size = UDim2.new(1, 0, 1, -56)
+
+-- Bottom-Right Corner Vector Resize Handle (Larger touch hit area on mobile)
+local ResizeHandle = Instance.new("TextButton")
+ResizeHandle.Name = "ResizeHandle"
+ResizeHandle.Parent = MainFrame
+ResizeHandle.BackgroundTransparency = 1
+ResizeHandle.Position = UDim2.new(1, -28, 1, -28)
+ResizeHandle.Size = UDim2.new(0, 28, 0, 28)
+ResizeHandle.AutoButtonColor = false
+ResizeHandle.Text = ""
+ResizeHandle.ZIndex = 115
+
+do
+    local ResizeGrip1 = Instance.new("Frame")
+    ResizeGrip1.Parent = ResizeHandle
+    ResizeGrip1.AnchorPoint = Vector2.new(0.5, 0.5)
+    ResizeGrip1.BackgroundColor3 = Theme.AccentLight
+    ResizeGrip1.BorderSizePixel = 0
+    ResizeGrip1.Position = UDim2.new(0.6, 0, 0.6, 0)
+    ResizeGrip1.Rotation = -45
+    ResizeGrip1.Size = UDim2.new(0, 13, 0, 2)
+
+    local ResizeGrip2 = Instance.new("Frame")
+    ResizeGrip2.Parent = ResizeHandle
+    ResizeGrip2.AnchorPoint = Vector2.new(0.5, 0.5)
+    ResizeGrip2.BackgroundColor3 = Theme.AccentLight
+    ResizeGrip2.BorderSizePixel = 0
+    ResizeGrip2.Position = UDim2.new(0.75, 0, 0.75, 0)
+    ResizeGrip2.Rotation = -45
+    ResizeGrip2.Size = UDim2.new(0, 7, 0, 2)
+end
+
+-- Minimize & Close Logic
+local savedSize = UDim2.new(0, DefaultW, 0, DefaultH)
+
+MinimizeButton.MouseButton1Click:Connect(function()
+    isMinimized = not isMinimized
+    if isMinimized then
+        savedSize = MainFrame.Size
+        BodyFrame.Visible = false
+        ResizeHandle.Visible = false
+        TopDivider.Visible = false
+        TopFix.Visible = false
+        MinBarV.Visible = true
+        Tween(MinBarV, FastInfo, {Size = UDim2.new(0, 2.5, 0, 14)})
+        Tween(MainFrame, SmoothInfo, {Size = UDim2.new(0, savedSize.X.Offset, 0, 56)})
+        if Config.UIBlur then
+            BlurEffect.Enabled = false
+        end
+    else
+        Tween(MinBarV, FastInfo, {Size = UDim2.new(0, 2.5, 0, 0)})
+        task.delay(0.1, function()
+            if not isMinimized then MinBarV.Visible = false end
+        end)
+        TopDivider.Visible = true
+        TopFix.Visible = true
+        Tween(MainFrame, SmoothInfo, {Size = savedSize})
+        if Config.UIBlur then
+            BlurEffect.Enabled = true
+            BlurEffect.Size = 12
+        end
+        task.delay(0.1, function()
+            if not isMinimized then
+                BodyFrame.Visible = true
+                ResizeHandle.Visible = true
+            end
+        end)
+    end
+end)
+
+CloseButton.MouseButton1Click:Connect(function()
+    SetWindowVisible(false)
+end)
+
+-- Sidebar Navigation
+local Sidebar = Instance.new("Frame")
+Sidebar.Name = "Sidebar"
+Sidebar.Parent = BodyFrame
+Sidebar.BackgroundColor3 = Theme.Sidebar
+Sidebar.BackgroundTransparency = Config.UITransparency * 0.85
+Sidebar.BorderSizePixel = 0
+Sidebar.Position = UDim2.new(0, 10, 0, 10)
+Sidebar.Size = UDim2.new(0, 176, 1, -20)
+_tblInsert(ThemeElements.SubBg, Sidebar)
+
+local SidebarScroll = Instance.new("ScrollingFrame")
+do
+    local SidebarCorner = Instance.new("UICorner")
+    SidebarCorner.CornerRadius = UDim.new(0, 11)
+    SidebarCorner.Parent = Sidebar
+
+    local SidebarStroke = Instance.new("UIStroke")
+    SidebarStroke.Color = Theme.Stroke
+    SidebarStroke.Thickness = 1.1
+    SidebarStroke.Transparency = 0.3
+    SidebarStroke.Parent = Sidebar
+    _tblInsert(ThemeElements.Stroke, SidebarStroke)
+
+    SidebarScroll.Parent = Sidebar
+    SidebarScroll.Active = true
+    SidebarScroll.BackgroundTransparency = 1
+    SidebarScroll.BorderSizePixel = 0
+    SidebarScroll.Position = UDim2.new(0, 8, 0, 8)
+    SidebarScroll.Size = UDim2.new(1, -16, 1, -68)
+    SidebarScroll.CanvasSize = UDim2.new(0, 0, 0, 240)
+    SidebarScroll.ScrollBarThickness = IsTouchDevice and 3 or 2
+    SidebarScroll.ScrollBarImageColor3 = Theme.AccentLight
+    SidebarScroll.ScrollingDirection = Enum.ScrollingDirection.Y
+    SidebarScroll.ElasticBehavior = Enum.ElasticBehavior.WhenScrollable
+
+    local SidebarLayout = Instance.new("UIListLayout")
+    SidebarLayout.Parent = SidebarScroll
+    SidebarLayout.SortOrder = Enum.SortOrder.LayoutOrder
+    SidebarLayout.Padding = UDim.new(0, 6)
+
+    TrackConnection(SidebarLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+        SidebarScroll.CanvasSize = UDim2.new(0, 0, 0, SidebarLayout.AbsoluteContentSize.Y + 12)
+    end))
+end
+
+-- Bottom Player Profile Card
+local ProfileFrame = Instance.new("Frame")
+do
+    ProfileFrame.Parent = Sidebar
+    ProfileFrame.BackgroundColor3 = Theme.CardBg
+    ProfileFrame.BackgroundTransparency = Config.UITransparency * 0.65
+    ProfileFrame.Position = UDim2.new(0, 8, 1, -54)
+    ProfileFrame.Size = UDim2.new(1, -16, 0, 46)
+    _tblInsert(ThemeElements.CardBg, ProfileFrame)
+
+    local ProfileCorner = Instance.new("UICorner")
+    ProfileCorner.CornerRadius = UDim.new(0, 9)
+    ProfileCorner.Parent = ProfileFrame
+
+    local ProfileStroke = Instance.new("UIStroke")
+    ProfileStroke.Color = Theme.CardStroke
+    ProfileStroke.Thickness = 1
+    ProfileStroke.Transparency = 0.35
+    ProfileStroke.Parent = ProfileFrame
+    _tblInsert(ThemeElements.CardStroke, ProfileStroke)
+
+    local AvatarIcon = Instance.new("ImageLabel")
+    AvatarIcon.Parent = ProfileFrame
+    AvatarIcon.BackgroundColor3 = Theme.Background
+    AvatarIcon.Position = UDim2.new(0, 7, 0.5, -16)
+    AvatarIcon.Size = UDim2.new(0, 32, 0, 32)
+    AvatarIcon.Image = "rbxthumb://type=AvatarHeadShot&id=" .. tostring(LocalPlayer.UserId) .. "&w=150&h=150"
+
+    local AvatarCorner = Instance.new("UICorner")
+    AvatarCorner.CornerRadius = UDim.new(1, 0)
+    AvatarCorner.Parent = AvatarIcon
+end
+
+local ProfileName = Instance.new("TextLabel")
+ProfileName.Parent = ProfileFrame
+ProfileName.BackgroundTransparency = 1
+ProfileName.Position = UDim2.new(0, 46, 0, 6)
+ProfileName.Size = UDim2.new(1, -52, 0, 17)
+ProfileName.Font = Typography.FontBold
+ProfileName.Text = Config.HideNameAdmin and (Config.SpoofedName .. "***") or (_strSub(LocalPlayer.Name, 1, 5) .. "***")
+ProfileName.TextColor3 = Theme.TextPrimary
+ProfileName.TextXAlignment = Enum.TextXAlignment.Left
+RegisterText(ProfileName, Typography.ProfileTitle)
+_tblInsert(ThemeElements.TextPrimary, ProfileName)
+
+local ProfileStatus = Instance.new("TextLabel")
+ProfileStatus.Parent = ProfileFrame
+ProfileStatus.BackgroundTransparency = 1
+ProfileStatus.Position = UDim2.new(0, 46, 0, 23)
+ProfileStatus.Size = UDim2.new(1, -52, 0, 16)
+ProfileStatus.Font = Typography.FontMedium
+ProfileStatus.Text = IsTouchDevice and "Mobile + PC ลื่นๆ" or "PC + Mobile ลื่นๆ"
+ProfileStatus.TextColor3 = Theme.AccentLight
+ProfileStatus.TextXAlignment = Enum.TextXAlignment.Left
+RegisterText(ProfileStatus, Typography.ProfileSub)
+_tblInsert(ThemeElements.AccentText, ProfileStatus)
+
+-- Pages Holder
+local PagesHolder = Instance.new("Frame")
+PagesHolder.Name = "PagesHolder"
+PagesHolder.Parent = BodyFrame
+PagesHolder.BackgroundTransparency = 1
+PagesHolder.Position = UDim2.new(0, 196, 0, 10)
+PagesHolder.Size = UDim2.new(1, -206, 1, -20)
+
+local function CreateCategoryTab(tabName, orderIndex, leftHeaderTitle, rightHeaderTitle)
+    local TabButton = Instance.new("TextButton")
+    TabButton.Name = tabName .. "Tab"
+    TabButton.Parent = SidebarScroll
+    TabButton.BackgroundColor3 = Theme.CardBg
+    TabButton.BackgroundTransparency = Config.UITransparency * 0.65
+    TabButton.BorderSizePixel = 0
+    TabButton.Size = UDim2.new(1, 0, 0, 44)
+    TabButton.AutoButtonColor = false
+    TabButton.Text = ""
+    TabButton.LayoutOrder = orderIndex
+
+    local TabCorner = Instance.new("UICorner")
+    TabCorner.CornerRadius = UDim.new(0, 8)
+    TabCorner.Parent = TabButton
+
+    local IndicatorPill = Instance.new("Frame")
+    IndicatorPill.Parent = TabButton
+    IndicatorPill.AnchorPoint = Vector2.new(0, 0.5)
+    IndicatorPill.BackgroundColor3 = Theme.TextSecondary
+    IndicatorPill.Position = UDim2.new(0, 10, 0.5, 0)
+    IndicatorPill.Size = UDim2.new(0, 4, 0, 14)
+
+    local PillCorner = Instance.new("UICorner")
+    PillCorner.CornerRadius = UDim.new(1, 0)
+    PillCorner.Parent = IndicatorPill
+
+    local TabLabel = Instance.new("TextLabel")
+    TabLabel.Parent = TabButton
+    TabLabel.BackgroundTransparency = 1
+    TabLabel.Position = UDim2.new(0, 22, 0, 0)
+    TabLabel.Size = UDim2.new(1, -28, 1, 0)
+    TabLabel.Font = Typography.FontBold
+    TabLabel.Text = tabName
+    TabLabel.TextColor3 = Theme.TextSecondary
+    TabLabel.TextXAlignment = Enum.TextXAlignment.Left
+    RegisterText(TabLabel, Typography.TabText)
+
+    local PageFrame = Instance.new("Frame")
+    PageFrame.Name = tabName .. "Page"
+    PageFrame.Parent = PagesHolder
+    PageFrame.BackgroundTransparency = 1
+    PageFrame.Size = UDim2.new(1, 0, 1, 0)
+    PageFrame.Visible = false
+
+    local function BuildColumn(headerText, posScale, sizeScale)
+        local ColBox = Instance.new("Frame")
+        ColBox.Parent = PageFrame
+        ColBox.BackgroundColor3 = Theme.ColumnBg
+        ColBox.BackgroundTransparency = Config.UITransparency * 0.85
+        ColBox.Position = posScale
+        ColBox.Size = sizeScale
+        _tblInsert(ThemeElements.SubBg, ColBox)
+
+        local ColCorner = Instance.new("UICorner")
+        ColCorner.CornerRadius = UDim.new(0, 11)
+        ColCorner.Parent = ColBox
+
+        local ColStroke = Instance.new("UIStroke")
+        ColStroke.Color = Theme.Stroke
+        ColStroke.Thickness = 1.1
+        ColStroke.Transparency = 0.3
+        ColStroke.Parent = ColBox
+        _tblInsert(ThemeElements.Stroke, ColStroke)
+
+        local HeaderLbl = Instance.new("TextLabel")
+        HeaderLbl.Parent = ColBox
+        HeaderLbl.BackgroundTransparency = 1
+        HeaderLbl.Position = UDim2.new(0, 14, 0, 9)
+        HeaderLbl.Size = UDim2.new(1, -28, 0, 22)
+        HeaderLbl.Font = Typography.FontHeading
+        HeaderLbl.Text = headerText
+        HeaderLbl.TextColor3 = Theme.AccentLight
+        HeaderLbl.TextXAlignment = Enum.TextXAlignment.Left
+        RegisterText(HeaderLbl, Typography.SectionHeader)
+        _tblInsert(ThemeElements.AccentText, HeaderLbl)
+
+        local HeaderLine = Instance.new("Frame")
+        HeaderLine.Parent = ColBox
+        HeaderLine.BackgroundColor3 = Theme.Stroke
+        HeaderLine.BackgroundTransparency = 0.55
+        HeaderLine.BorderSizePixel = 0
+        HeaderLine.Position = UDim2.new(0, 12, 0, 34)
+        HeaderLine.Size = UDim2.new(1, -24, 0, 1)
+
+        local Scroll = Instance.new("ScrollingFrame")
+        Scroll.Parent = ColBox
+        Scroll.Active = true
+        Scroll.BackgroundTransparency = 1
+        Scroll.BorderSizePixel = 0
+        Scroll.Position = UDim2.new(0, 8, 0, 40)
+        Scroll.Size = UDim2.new(1, -16, 1, -48)
+        Scroll.CanvasSize = UDim2.new(0, 0, 0, 340)
+        Scroll.ScrollBarThickness = IsTouchDevice and 4 or 2
+        Scroll.ScrollBarImageColor3 = Theme.AccentLight
+        Scroll.ScrollingDirection = Enum.ScrollingDirection.Y
+        Scroll.ElasticBehavior = Enum.ElasticBehavior.WhenScrollable
+
+        local List = Instance.new("UIListLayout")
+        List.Parent = Scroll
+        List.SortOrder = Enum.SortOrder.LayoutOrder
+        List.Padding = UDim.new(0, 7)
+
+        TrackConnection(List:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+            Scroll.CanvasSize = UDim2.new(0, 0, 0, List.AbsoluteContentSize.Y + 14)
+        end))
+
+        return Scroll
+    end
+
+    local LeftColumn = BuildColumn(leftHeaderTitle, UDim2.new(0, 0, 0, 0), UDim2.new(0.5, -5, 1, 0))
+    local RightColumn = BuildColumn(rightHeaderTitle, UDim2.new(0.5, 5, 0, 0), UDim2.new(0.5, -5, 1, 0))
+
+    local tabEntry = {
+        Index = orderIndex,
+        Button = TabButton,
+        Label = TabLabel,
+        Pill = IndicatorPill,
+        Page = PageFrame,
+        Left = LeftColumn,
+        Right = RightColumn
+    }
+    _tblInsert(AllTabs, tabEntry)
+
+    TabButton.MouseButton1Click:Connect(function()
+        ActiveTabIndex = orderIndex
+        for _, item in ipairs(AllTabs) do
+            item.Page.Visible = false
+            item.Button.BackgroundColor3 = Theme.CardBg
+            item.Label.TextColor3 = Theme.TextSecondary
+            item.Pill.BackgroundColor3 = Theme.TextSecondary
+            item.Pill.Size = UDim2.new(0, 4, 0, 14)
+        end
+        PageFrame.Visible = true
+        TabButton.BackgroundColor3 = Theme.AccentDark
+        TabLabel.TextColor3 = Theme.Background
+        IndicatorPill.BackgroundColor3 = Theme.Background
+        IndicatorPill.Size = UDim2.new(0, 4, 0, 22)
+    end)
+
+    return tabEntry
+end
+
+-- UI Component: Clean Toggle Card (Full-card tap friendly on Mobile + Switch button)
+local function CreateToggle(parentScroll, titleText, descText, defaultState, callback)
+    local Card = Instance.new("Frame")
+    Card.Parent = parentScroll
+    Card.BackgroundColor3 = Theme.CardBg
+    Card.BackgroundTransparency = Config.UITransparency * 0.65
+    Card.Size = UDim2.new(1, 0, 0, 64)
+    _tblInsert(ThemeElements.CardBg, Card)
+
+    local CardCorner = Instance.new("UICorner")
+    CardCorner.CornerRadius = UDim.new(0, 8)
+    CardCorner.Parent = Card
+
+    local CardStroke = Instance.new("UIStroke")
+    CardStroke.Color = Theme.CardStroke
+    CardStroke.Thickness = 1
+    CardStroke.Transparency = 0.4
+    CardStroke.Parent = Card
+    _tblInsert(ThemeElements.CardStroke, CardStroke)
+
+    local Title = Instance.new("TextLabel")
+    Title.Parent = Card
+    Title.BackgroundTransparency = 1
+    Title.Position = UDim2.new(0, 12, 0, 6)
+    Title.Size = UDim2.new(1, -68, 0, 20)
+    Title.Font = Typography.FontBold
+    Title.Text = titleText
+    Title.TextColor3 = Theme.TextPrimary
+    Title.TextXAlignment = Enum.TextXAlignment.Left
+    RegisterText(Title, Typography.ItemTitle)
+    _tblInsert(ThemeElements.TextPrimary, Title)
+
+    local Desc = Instance.new("TextLabel")
+    Desc.Parent = Card
+    Desc.BackgroundTransparency = 1
+    Desc.Position = UDim2.new(0, 12, 0, 27)
+    Desc.Size = UDim2.new(1, -68, 0, 32)
+    Desc.Font = Typography.FontMedium
+    Desc.Text = descText
+    Desc.TextColor3 = Theme.TextSecondary
+    Desc.TextWrapped = true
+    Desc.TextXAlignment = Enum.TextXAlignment.Left
+    Desc.TextYAlignment = Enum.TextYAlignment.Top
+    RegisterText(Desc, Typography.ItemDesc)
+    _tblInsert(ThemeElements.TextSecondary, Desc)
+
+    local SwitchBtn = Instance.new("TextButton")
+    SwitchBtn.Parent = Card
+    SwitchBtn.BackgroundColor3 = defaultState and Theme.AccentDark or Theme.Sidebar
+    SwitchBtn.Position = UDim2.new(1, -54, 0.5, -13)
+    SwitchBtn.Size = UDim2.new(0, 44, 0, 26)
+    SwitchBtn.AutoButtonColor = false
+    SwitchBtn.Text = ""
+
+    local SwitchCorner = Instance.new("UICorner")
+    SwitchCorner.CornerRadius = UDim.new(1, 0)
+    SwitchCorner.Parent = SwitchBtn
+
+    local SwitchStroke = Instance.new("UIStroke")
+    SwitchStroke.Color = defaultState and Theme.AccentLight or Theme.Stroke
+    SwitchStroke.Thickness = 1
+    SwitchStroke.Transparency = 0.35
+    SwitchStroke.Parent = SwitchBtn
+
+    local Circle = Instance.new("Frame")
+    Circle.Parent = SwitchBtn
+    Circle.BackgroundColor3 = defaultState and Theme.Background or Theme.TextSecondary
+    Circle.Position = defaultState and UDim2.new(1, -22, 0.5, -10) or UDim2.new(0, 2, 0.5, -10)
+    Circle.Size = UDim2.new(0, 20, 0, 20)
+
+    local CircleCorner = Instance.new("UICorner")
+    CircleCorner.CornerRadius = UDim.new(1, 0)
+    CircleCorner.Parent = Circle
+
+    local toggled = defaultState or false
+    local function RefreshVisual()
+        local targetPos = toggled and UDim2.new(1, -22, 0.5, -10) or UDim2.new(0, 2, 0.5, -10)
+        local targetBg = toggled and Theme.AccentDark or Theme.Sidebar
+        local targetCircle = toggled and Theme.Background or Theme.TextSecondary
+        local targetStroke = toggled and Theme.AccentLight or Theme.Stroke
+        SwitchBtn.BackgroundColor3 = targetBg
+        SwitchStroke.Color = targetStroke
+        Tween(Circle, FastInfo, {Position = targetPos})
+        Circle.BackgroundColor3 = targetCircle
+    end
+
+    _tblInsert(ThemeElements.Toggles, {
+        Refresh = RefreshVisual,
+        SetState = function(val)
+            toggled = val
+            RefreshVisual()
+        end
+    })
+
+    SwitchBtn.MouseButton1Click:Connect(function()
+        toggled = not toggled
+        RefreshVisual()
+        if callback then
+            callback(toggled)
+        end
+    end)
+end
+
+-- UI Component: Direct Smooth Slider Card (Larger touch target on Mobile)
+local function CreateSlider(parentScroll, titleText, minVal, maxVal, defaultVal, callback)
+    local Card = Instance.new("Frame")
+    Card.Parent = parentScroll
+    Card.BackgroundColor3 = Theme.CardBg
+    Card.BackgroundTransparency = Config.UITransparency * 0.65
+    Card.Size = UDim2.new(1, 0, 0, 60)
+    _tblInsert(ThemeElements.CardBg, Card)
+
+    local CardCorner = Instance.new("UICorner")
+    CardCorner.CornerRadius = UDim.new(0, 8)
+    CardCorner.Parent = Card
+
+    local CardStroke = Instance.new("UIStroke")
+    CardStroke.Color = Theme.CardStroke
+    CardStroke.Thickness = 1
+    CardStroke.Transparency = 0.4
+    CardStroke.Parent = Card
+    _tblInsert(ThemeElements.CardStroke, CardStroke)
+
+    local Title = Instance.new("TextLabel")
+    Title.Parent = Card
+    Title.BackgroundTransparency = 1
+    Title.Position = UDim2.new(0, 12, 0, 7)
+    Title.Size = UDim2.new(0.68, 0, 0, 20)
+    Title.Font = Typography.FontBold
+    Title.Text = titleText
+    Title.TextColor3 = Theme.TextPrimary
+    Title.TextXAlignment = Enum.TextXAlignment.Left
+    RegisterText(Title, Typography.ItemTitle)
+    _tblInsert(ThemeElements.TextPrimary, Title)
+
+    local ValueLbl = Instance.new("TextLabel")
+    ValueLbl.Parent = Card
+    ValueLbl.BackgroundTransparency = 1
+    ValueLbl.Position = UDim2.new(0.68, 0, 0, 7)
+    ValueLbl.Size = UDim2.new(0.32, -12, 0, 20)
+    ValueLbl.Font = Typography.FontHeading
+    ValueLbl.Text = tostring(defaultVal)
+    ValueLbl.TextColor3 = Theme.AccentLight
+    ValueLbl.TextXAlignment = Enum.TextXAlignment.Right
+    RegisterText(ValueLbl, Typography.ItemTitle)
+    _tblInsert(ThemeElements.AccentText, ValueLbl)
+
+    -- Invisible expanded touch hit-box for effortless finger sliding on mobile
+    local HitArea = Instance.new("TextButton")
+    HitArea.Parent = Card
+    HitArea.BackgroundTransparency = 1
+    HitArea.Position = UDim2.new(0, 10, 0, 28)
+    HitArea.Size = UDim2.new(1, -20, 0, 26)
+    HitArea.AutoButtonColor = false
+    HitArea.Text = ""
+
+    local SliderTrack = Instance.new("Frame")
+    SliderTrack.Parent = HitArea
+    SliderTrack.AnchorPoint = Vector2.new(0, 0.5)
+    SliderTrack.BackgroundColor3 = Theme.Sidebar
+    SliderTrack.Position = UDim2.new(0, 2, 0.5, 0)
+    SliderTrack.Size = UDim2.new(1, -4, 0, 8)
+
+    local BarCorner = Instance.new("UICorner")
+    BarCorner.CornerRadius = UDim.new(1, 0)
+    BarCorner.Parent = SliderTrack
+
+    local startPercent = _mathClamp((defaultVal - minVal) / (maxVal - minVal), 0, 1)
+
+    local Fill = Instance.new("Frame")
+    Fill.Parent = SliderTrack
+    Fill.BackgroundColor3 = Theme.AccentDark
+    Fill.Size = UDim2.new(startPercent, 0, 1, 0)
+
+    local FillCorner = Instance.new("UICorner")
+    FillCorner.CornerRadius = UDim.new(1, 0)
+    FillCorner.Parent = Fill
+
+    local Knob = Instance.new("Frame")
+    Knob.Parent = SliderTrack
+    Knob.BackgroundColor3 = Theme.AccentLight
+    Knob.Position = UDim2.new(startPercent, -8, 0.5, -8)
+    Knob.Size = UDim2.new(0, 16, 0, 16)
+
+    local KnobCorner = Instance.new("UICorner")
+    KnobCorner.CornerRadius = UDim.new(1, 0)
+    KnobCorner.Parent = Knob
+
+    _tblInsert(ThemeElements.Sliders, {
+        Refresh = function()
+            SliderTrack.BackgroundColor3 = Theme.Sidebar
+            Fill.BackgroundColor3 = Theme.AccentDark
+            Knob.BackgroundColor3 = Theme.AccentLight
+        end
+    })
+
+    local isSliding = false
+    local function UpdateFromInput(input)
+        local barPos = SliderTrack.AbsolutePosition.X
+        local barSize = SliderTrack.AbsoluteSize.X
+        if barSize <= 0 then return end
+        local ratio = _mathClamp((input.Position.X - barPos) / barSize, 0, 1)
+        local currentVal = _mathFloor(minVal + (maxVal - minVal) * ratio + 0.5)
+        ValueLbl.Text = tostring(currentVal)
+        Fill.Size = UDim2.new(ratio, 0, 1, 0)
+        Knob.Position = UDim2.new(ratio, -8, 0.5, -8)
+        if callback then
+            callback(currentVal)
+        end
+    end
+
+    TrackConnection(HitArea.InputBegan:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+            isSliding = true
+            parentScroll.ScrollingEnabled = false
+            UpdateFromInput(input)
+        end
+    end))
+
+    TrackConnection(UserInputService.InputEnded:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+            if isSliding then
+                isSliding = false
+                parentScroll.ScrollingEnabled = true
+            end
+        end
+    end))
+
+    TrackConnection(UserInputService.InputChanged:Connect(function(input)
+        if isSliding and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+            UpdateFromInput(input)
+        end
+    end))
+end
+
+-- UI Component: Dual Option Selector
+local function CreateSelector(parentScroll, titleText, optionA, optionB, defaultOption, callback)
+    local Card = Instance.new("Frame")
+    Card.Parent = parentScroll
+    Card.BackgroundColor3 = Theme.CardBg
+    Card.BackgroundTransparency = Config.UITransparency * 0.65
+    Card.Size = UDim2.new(1, 0, 0, 66)
+    _tblInsert(ThemeElements.CardBg, Card)
+
+    local CardCorner = Instance.new("UICorner")
+    CardCorner.CornerRadius = UDim.new(0, 8)
+    CardCorner.Parent = Card
+
+    local CardStroke = Instance.new("UIStroke")
+    CardStroke.Color = Theme.CardStroke
+    CardStroke.Thickness = 1
+    CardStroke.Transparency = 0.4
+    CardStroke.Parent = Card
+    _tblInsert(ThemeElements.CardStroke, CardStroke)
+
+    local Title = Instance.new("TextLabel")
+    Title.Parent = Card
+    Title.BackgroundTransparency = 1
+    Title.Position = UDim2.new(0, 12, 0, 6)
+    Title.Size = UDim2.new(1, -24, 0, 20)
+    Title.Font = Typography.FontBold
+    Title.Text = titleText
+    Title.TextColor3 = Theme.TextPrimary
+    Title.TextXAlignment = Enum.TextXAlignment.Left
+    RegisterText(Title, Typography.ItemTitle)
+    _tblInsert(ThemeElements.TextPrimary, Title)
+
+    local Holder = Instance.new("Frame")
+    Holder.Parent = Card
+    Holder.BackgroundColor3 = Theme.Sidebar
+    Holder.Position = UDim2.new(0, 12, 0, 30)
+    Holder.Size = UDim2.new(1, -24, 0, 28)
+
+    local HolderCorner = Instance.new("UICorner")
+    HolderCorner.CornerRadius = UDim.new(0, 6)
+    HolderCorner.Parent = Holder
+
+    local selectedOpt = (defaultOption == optionB) and optionB or optionA
+
+    local BtnA = Instance.new("TextButton")
+    BtnA.Parent = Holder
+    BtnA.BackgroundColor3 = (selectedOpt == optionA) and Theme.AccentDark or Theme.Sidebar
+    BtnA.Size = UDim2.new(0.5, 0, 1, 0)
+    BtnA.AutoButtonColor = false
+    BtnA.Font = Typography.FontBold
+    BtnA.Text = optionA
+    BtnA.TextColor3 = (selectedOpt == optionA) and Theme.Background or Theme.TextSecondary
+    RegisterText(BtnA, Typography.ControlText)
+
+    local CornerA = Instance.new("UICorner")
+    CornerA.CornerRadius = UDim.new(0, 6)
+    CornerA.Parent = BtnA
+
+    local BtnB = Instance.new("TextButton")
+    BtnB.Parent = Holder
+    BtnB.BackgroundColor3 = (selectedOpt == optionB) and Theme.AccentDark or Theme.Sidebar
+    BtnB.Position = UDim2.new(0.5, 0, 0, 0)
+    BtnB.Size = UDim2.new(0.5, 0, 1, 0)
+    BtnB.AutoButtonColor = false
+    BtnB.Font = Typography.FontBold
+    BtnB.Text = optionB
+    BtnB.TextColor3 = (selectedOpt == optionB) and Theme.Background or Theme.TextSecondary
+    RegisterText(BtnB, Typography.ControlText)
+
+    local CornerB = Instance.new("UICorner")
+    CornerB.CornerRadius = UDim.new(0, 6)
+    CornerB.Parent = BtnB
+
+    local function RefreshSelector()
+        Holder.BackgroundColor3 = Theme.Sidebar
+        if selectedOpt == optionA then
+            BtnA.BackgroundColor3 = Theme.AccentDark
+            BtnA.TextColor3 = Theme.Background
+            BtnB.BackgroundColor3 = Theme.Sidebar
+            BtnB.TextColor3 = Theme.TextSecondary
+        else
+            BtnB.BackgroundColor3 = Theme.AccentDark
+            BtnB.TextColor3 = Theme.Background
+            BtnA.BackgroundColor3 = Theme.Sidebar
+            BtnA.TextColor3 = Theme.TextSecondary
+        end
+    end
+
+    _tblInsert(ThemeElements.Selectors, {Refresh = RefreshSelector})
+
+    BtnA.MouseButton1Click:Connect(function()
+        selectedOpt = optionA
+        RefreshSelector()
+        if callback then callback(optionA) end
+    end)
+
+    BtnB.MouseButton1Click:Connect(function()
+        selectedOpt = optionB
+        RefreshSelector()
+        if callback then callback(optionB) end
+    end)
+end
+
+-- UI Component: Color Swatch Palette Selector
+local function CreateColorPalette(parentScroll, titleText, presets, callback)
+    local Card = Instance.new("Frame")
+    Card.Parent = parentScroll
+    Card.BackgroundColor3 = Theme.CardBg
+    Card.BackgroundTransparency = Config.UITransparency * 0.65
+    Card.Size = UDim2.new(1, 0, 0, 70)
+    _tblInsert(ThemeElements.CardBg, Card)
+
+    local CardCorner = Instance.new("UICorner")
+    CardCorner.CornerRadius = UDim.new(0, 8)
+    CardCorner.Parent = Card
+
+    local CardStroke = Instance.new("UIStroke")
+    CardStroke.Color = Theme.CardStroke
+    CardStroke.Thickness = 1
+    CardStroke.Transparency = 0.4
+    CardStroke.Parent = Card
+    _tblInsert(ThemeElements.CardStroke, CardStroke)
+
+    local Title = Instance.new("TextLabel")
+    Title.Parent = Card
+    Title.BackgroundTransparency = 1
+    Title.Position = UDim2.new(0, 12, 0, 6)
+    Title.Size = UDim2.new(0.65, 0, 0, 20)
+    Title.Font = Typography.FontBold
+    Title.Text = titleText
+    Title.TextColor3 = Theme.TextPrimary
+    Title.TextXAlignment = Enum.TextXAlignment.Left
+    RegisterText(Title, Typography.ItemTitle)
+    _tblInsert(ThemeElements.TextPrimary, Title)
+
+    local initialPreset = presets[1]
+    for _, pr in ipairs(presets) do
+        if pr.Hex == Config.ESPColorHex then
+            initialPreset = pr
+            break
+        end
+    end
+
+    local SelectedLbl = Instance.new("TextLabel")
+    SelectedLbl.Parent = Card
+    SelectedLbl.BackgroundTransparency = 1
+    SelectedLbl.Position = UDim2.new(0.65, 0, 0, 6)
+    SelectedLbl.Size = UDim2.new(0.35, -12, 0, 20)
+    SelectedLbl.Font = Typography.FontBold
+    SelectedLbl.Text = initialPreset.Name
+    SelectedLbl.TextColor3 = initialPreset.Color
+    SelectedLbl.TextXAlignment = Enum.TextXAlignment.Right
+    RegisterText(SelectedLbl, Typography.ControlText)
+
+    local SwatchRow = Instance.new("Frame")
+    SwatchRow.Parent = Card
+    SwatchRow.BackgroundTransparency = 1
+    SwatchRow.Position = UDim2.new(0, 12, 0, 32)
+    SwatchRow.Size = UDim2.new(1, -24, 0, 28)
+
+    local SwatchLayout = Instance.new("UIListLayout")
+    SwatchLayout.Parent = SwatchRow
+    SwatchLayout.FillDirection = Enum.FillDirection.Horizontal
+    SwatchLayout.HorizontalAlignment = Enum.HorizontalAlignment.Left
+    SwatchLayout.VerticalAlignment = Enum.VerticalAlignment.Center
+    SwatchLayout.Padding = UDim.new(0, 6)
+
+    local SwatchStrokes = {}
+
+    for _, preset in ipairs(presets) do
+        local SwatchBtn = Instance.new("TextButton")
+        SwatchBtn.Parent = SwatchRow
+        SwatchBtn.BackgroundColor3 = preset.Color
+        SwatchBtn.Size = UDim2.new(0, 24, 0, 24)
+        SwatchBtn.AutoButtonColor = false
+        SwatchBtn.Text = ""
+
+        local SwatchCorner = Instance.new("UICorner")
+        SwatchCorner.CornerRadius = UDim.new(1, 0)
+        SwatchCorner.Parent = SwatchBtn
+
+        local SwatchStroke = Instance.new("UIStroke")
+        SwatchStroke.Color = Color3.fromRGB(255, 255, 255)
+        SwatchStroke.Thickness = (preset.Hex == initialPreset.Hex) and 2.2 or 0
+        SwatchStroke.Parent = SwatchBtn
+        _tblInsert(SwatchStrokes, SwatchStroke)
+
+        SwatchBtn.MouseButton1Click:Connect(function()
+            for _, st in ipairs(SwatchStrokes) do
+                st.Thickness = 0
+            end
+            SwatchStroke.Thickness = 2.2
+            SelectedLbl.Text = preset.Name
+            SelectedLbl.TextColor3 = preset.Color
+            if callback then
+                callback(preset)
+            end
+        end)
+    end
+end
+
+-- UI Component: Action Button Card
+local function CreateButton(parentScroll, titleText, btnLabel, callback)
+    local Card = Instance.new("Frame")
+    Card.Parent = parentScroll
+    Card.BackgroundColor3 = Theme.CardBg
+    Card.BackgroundTransparency = Config.UITransparency * 0.65
+    Card.Size = UDim2.new(1, 0, 0, 50)
+    _tblInsert(ThemeElements.CardBg, Card)
+
+    local CardCorner = Instance.new("UICorner")
+    CardCorner.CornerRadius = UDim.new(0, 8)
+    CardCorner.Parent = Card
+
+    local CardStroke = Instance.new("UIStroke")
+    CardStroke.Color = Theme.CardStroke
+    CardStroke.Thickness = 1
+    CardStroke.Transparency = 0.4
+    CardStroke.Parent = Card
+    _tblInsert(ThemeElements.CardStroke, CardStroke)
+
+    local Title = Instance.new("TextLabel")
+    Title.Parent = Card
+    Title.BackgroundTransparency = 1
+    Title.Position = UDim2.new(0, 12, 0, 0)
+    Title.Size = UDim2.new(0.56, 0, 1, 0)
+    Title.Font = Typography.FontBold
+    Title.Text = titleText
+    Title.TextColor3 = Theme.TextPrimary
+    Title.TextXAlignment = Enum.TextXAlignment.Left
+    RegisterText(Title, Typography.ItemTitle)
+    _tblInsert(ThemeElements.TextPrimary, Title)
+
+    local ActBtn = Instance.new("TextButton")
+    ActBtn.Parent = Card
+    ActBtn.BackgroundColor3 = Theme.AccentDark
+    ActBtn.Position = UDim2.new(0.58, 0, 0.5, -15)
+    ActBtn.Size = UDim2.new(0.42, -12, 0, 30)
+    ActBtn.AutoButtonColor = false
+    ActBtn.Font = Typography.FontBold
+    ActBtn.Text = btnLabel
+    ActBtn.TextColor3 = Theme.Background
+    RegisterText(ActBtn, Typography.ControlText)
+    _tblInsert(ThemeElements.AccentBg, ActBtn)
+
+    local BtnCorner = Instance.new("UICorner")
+    BtnCorner.CornerRadius = UDim.new(0, 6)
+    BtnCorner.Parent = ActBtn
+
+    ActBtn.MouseButton1Click:Connect(function()
+        ActBtn.BackgroundColor3 = Theme.AccentLight
+        task.delay(0.12, function()
+            if ActBtn and ActBtn.Parent then
+                ActBtn.BackgroundColor3 = Theme.AccentDark
+            end
+        end)
+        if callback then callback(ActBtn) end
+    end)
+end
+
+-- Forward Declarations & Saved Lighting State
+local SyncCharacterMovement = function() end
+local UpdateCharacterAura = function() end
+local ApplyNeonWeapon = function() end
+local ToggleMobileFlyPad = function(_) end
+local UpdateWallXRay = function() end
+
+local SavedLighting = {
+    Ambient = Lighting.Ambient,
+    OutdoorAmbient = Lighting.OutdoorAmbient,
+    Brightness = Lighting.Brightness,
+    ClockTime = Lighting.ClockTime,
+    FogEnd = Lighting.FogEnd,
+    GlobalShadows = Lighting.GlobalShadows
+}
+
+-- Build All 4 Core Category Tabs
+local TabEsp = CreateCategoryTab("มองทะลุ (ESP)", 1, "มองทะลุทางอ้อม (ไม่แตะ Workspace)", "ปรับแต่งสีและข้อมูลเสริม")
+local TabMove = CreateCategoryTab("การเคลื่อนไหว", 2, "ระบบวิ่งไว สไลด์ และขับรถ", "กระโดดไม่จำกัด ทะลุกำแพง และบิน")
+local TabSkin = CreateCategoryTab("แสง & บูสต์ FPS", 3, "ปรับแสงแมพ สว่าง และเอฟเฟกต์", "ลดหน่วง ลดกราฟิก บูสต์ FPS")
+local TabSetting = CreateCategoryTab("ตั้งค่า & กันแบน", 4, "กันแบน กันย้ายเซิฟ ปกปิดชื่อ", "เซฟตั้งค่า ธีม และเครดิต")
+
+-- ==========================================
+-- TAB 1: มองทะลุ (STEALTH INDIRECT ESP + WALL X-RAY)
+-- ==========================================
+CreateToggle(TabEsp.Left, "เปิด/ปิด มองทะลุทั้งหมด (ทุกแมพ)", "ทำงานนอก Workspace ทั้งหมด กันแมพตรวจจับ + กรองกันส่าย", Config.ESPMaster, function(state)
+    Config.ESPMaster = state
+    UpdateWallXRay()
+end)
+CreateToggle(TabEsp.Left, "ไฮไลท์เรืองแสง Stealth Chams", "เก็บ Highlight ใน gethui() ไม่ยุ่งกับ Workspace ตรวจจับไม่เจอ", Config.ESPChams, function(state)
+    Config.ESPChams = state
+end)
+CreateToggle(TabEsp.Left, "X-Ray กำแพงโปร่งใส (อัปเดตอัตโนมัติ)", "ปรับกำแพงในแมพให้โปร่งใส (หากแมพเข้มงวดตรวจเจอ ให้ปิดตัวนี้)", Config.ESPWallXRay, function(state)
+    Config.ESPWallXRay = state
+    UpdateWallXRay()
+end)
+CreateToggle(TabEsp.Left, "กรอบตำแหน่ง 2D HUD นิ่งสนิท", "กรอบมองทะลุบนชั้น UI ลับ พร้อมระบบล็อกกันส่าย (Deadzone)", Config.ESPBox2D, function(state)
+    Config.ESPBox2D = state
+end)
+CreateToggle(TabEsp.Left, "จำลองหุ่นเงา 3D Viewport (ทางอ้อม)", "แสดงหุ่นเงา 3D ใน ViewportFrame ใช้ได้แม้แมพบล็อก Highlight", Config.ESPSilhouette, function(state)
+    Config.ESPSilhouette = state
+end)
+CreateToggle(TabEsp.Left, "เรดาร์วงกลม 2D Tactical Radar", "แสดงจุดตำแหน่งและทิศทางศัตรูรอบตัวมุมขวาบน (ลากย้ายได้)", Config.ESPRadar, function(state)
+    Config.ESPRadar = state
+end)
+CreateToggle(TabEsp.Left, "เส้นชี้ตำแหน่ง HUD Laser Tracer", "ลากเส้นบนหน้าจอลับไปยังเป้าหมาย ไม่สร้างวัตถุในตัวละคร", Config.ESPTracer, function(state)
+    Config.ESPTracer = state
+end)
+CreateSelector(TabEsp.Left, "จุดเริ่มต้นเส้น Tracer", "ล่างจอ", "กลางจอ", Config.ESPTracerOrigin, function(opt)
+    Config.ESPTracerOrigin = opt
+end)
+CreateToggle(TabEsp.Left, "เส้นทิศทางการมอง Look Line", "แสดงเส้นชี้ทิศทางที่ศัตรูกำลังหันหน้ามองอยู่", Config.ESPLookLine, function(state)
+    Config.ESPLookLine = state
+end)
+CreateToggle(TabEsp.Left, "จุดเล็งศีรษะ Head Dot (กันส่าย)", "แสดงจุดเล็งบริเวณศีรษะที่ผ่านการกรองการสั่นแล้ว", Config.ESPHeadDot, function(state)
+    Config.ESPHeadDot = state
+end)
+
+CreateColorPalette(TabEsp.Right, "เลือกสี ESP (ไฮไลท์/กรอบ/เส้น/ป้าย)", ESPColorPresets, function(preset)
+    Config.ESPColorHex = preset.Hex
+    ActiveESPColor = preset.Color
+    UpdateCharacterAura()
+    ApplyNeonWeapon()
+end)
+CreateToggle(TabEsp.Right, "โหมดสีรุ้ง Rainbow ESP (ทุกแมพ)", "ไล่เฉดสี RGB อัตโนมัติทั้งไฮไลท์ กรอบ เส้น และป้ายชื่อ", Config.ESPRainbow, function(state)
+    Config.ESPRainbow = state
+end)
+CreateToggle(TabEsp.Right, "ใช้สีตามทีมอัตโนมัติ (เฉพาะแมพมีทีม)", "แสดงสีไฮไลท์และชื่อตามสีทีมของผู้เล่นแต่ละคน", Config.ESPUseTeamColor, function(state)
+    Config.ESPUseTeamColor = state
+end)
+CreateSlider(TabEsp.Right, "ความหนากรอบและเส้น", 1, 5, Config.ESPThickness, function(val)
+    Config.ESPThickness = val
+end)
+CreateToggle(TabEsp.Right, "แสดงชื่อและระยะห่างเหนือหัว", "ล็อกป้ายชื่อกับลำตัวแบบไม่ส่ายตามการหันหัว", Config.ESPNameDist, function(state)
+    Config.ESPNameDist = state
+end)
+CreateToggle(TabEsp.Right, "แสดงหลอดเลือดและตัวเลข", "แสดงแถบพลังชีวิตใต้ชื่อเป้าหมาย", Config.ESPHealth, function(state)
+    Config.ESPHealth = state
+end)
+CreateToggle(TabEsp.Right, "แสดงอาวุธที่ถืออยู่ (เฉพาะบางแมพ)", "แสดงชื่อปืนหรือไอเทมในมือของเป้าหมายใต้ป้ายชื่อ", Config.ESPWeapon, function(state)
+    Config.ESPWeapon = state
+end)
+CreateToggle(TabEsp.Right, "ซ่อนเพื่อนร่วมทีม (เฉพาะแมพมีทีม)", "ไม่แสดง ESP กับผู้เล่นที่อยู่ทีมเดียวกัน", Config.ESPTeamCheck, function(state)
+    Config.ESPTeamCheck = state
+end)
+CreateToggle(TabEsp.Right, "มองซอมบี้ / บอท / มอนสเตอร์", "แสดงไฮไลท์และป้ายชื่อซอมบี้ บอท หรือมอนสเตอร์ในแมพ", Config.ESPZombies, function(state)
+    Config.ESPZombies = state
+end)
+CreateToggle(TabEsp.Right, "มองของดรอป / กล่องไอเทม", "แสดงตำแหน่งสิ่งของ อาวุธ และกล่องที่ตกอยู่ตามพื้น", Config.ESPItems, function(state)
+    Config.ESPItems = state
+end)
+CreateToggle(TabEsp.Right, "มองพาหนะ / ร่างสลบ / โล่ตั้งพื้น", "แสดงตำแหน่งรถยนต์ ร่างผู้เล่น และโล่กำบังในแมพ", Config.ESPExtras, function(state)
+    Config.ESPExtras = state
+end)
+CreateSlider(TabEsp.Right, "ระยะมองทะลุสูงสุด (เมตร)", 100, 3000, Config.ESPMaxDist, function(val)
+    Config.ESPMaxDist = val
+end)
+
+-- ==========================================
+-- TAB 2: การเคลื่อนไหว (UNIVERSAL MOVEMENT)
+-- ==========================================
+CreateToggle(TabMove.Left, "วิ่งไวพิเศษ Speed Boost (ทุกแมพ)", "เพิ่มความเร็วเดินและวิ่ง ทะลุสคริปต์ล็อคความเร็วทุกแมพ", Config.SpeedBoost, function(state)
+    Config.SpeedBoost = state
+    SyncCharacterMovement()
+end)
+CreateSlider(TabMove.Left, "ระดับความเร็ววิ่ง", 16, 150, Config.WalkSpeed, function(val)
+    Config.WalkSpeed = val
+    SyncCharacterMovement()
+end)
+CreateSelector(TabMove.Left, "โหมดเร่งความเร็ววิ่ง", "ผสม (แนะนำ)", "วาร์ปสเต็ป (ทะลุล็อค)", Config.SpeedMethod, function(opt)
+    Config.SpeedMethod = opt
+end)
+CreateToggle(TabMove.Left, "สไลด์ไวพิเศษ (เฉพาะบางแมพ)", "เพิ่มความเร็วพุ่งตัวเวลากดย่อหรือสไลด์ (C / Ctrl)", Config.FastSlide, function(state)
+    Config.FastSlide = state
+end)
+CreateSlider(TabMove.Left, "ความเร็วการสไลด์", 30, 180, Config.SlideSpeed, function(val)
+    Config.SlideSpeed = val
+end)
+CreateToggle(TabMove.Left, "ขับรถไวพิเศษ (เฉพาะแมพที่มีรถ)", "เร่งความเร็วและแรงบิดเมื่อนั่งขับรถยนต์หรือพาหนะ", Config.FastCar, function(state)
+    Config.FastCar = state
+end)
+CreateSlider(TabMove.Left, "ความเร็วรถสูงสุด", 50, 300, Config.CarSpeed, function(val)
+    Config.CarSpeed = val
+end)
+
+CreateToggle(TabMove.Right, "กระโดดสูงพิเศษ High Jump (ทุกแมพ)", "ส่งแรงยกตัวละครต่อเนื่องเมื่อกดกระโดด ทะลุล็อคกระโดด", Config.HighJump, function(state)
+    Config.HighJump = state
+    SyncCharacterMovement()
+end)
+CreateSlider(TabMove.Right, "ระดับความสูงกระโดด", 50, 220, Config.JumpPower, function(val)
+    Config.JumpPower = val
+    SyncCharacterMovement()
+end)
+CreateToggle(TabMove.Right, "กระโดดไม่จำกัด Inf Jump (ทุกแมพ)", "กดกระโดดซ้ำกลางอากาศได้ต่อเนื่องทั้งมือถือและคอม", Config.InfiniteJump, function(state)
+    Config.InfiniteJump = state
+end)
+CreateToggle(TabMove.Right, "เดินทะลุกำแพง Noclip (ทุกแมพ)", "เดินทะลุสิ่งกีดขวาง กำแพง และประตูได้ทั้งหมด", Config.Noclip, function(state)
+    Config.Noclip = state
+    if not state and LocalPlayer.Character then
+        for _, part in ipairs(LocalPlayer.Character:GetDescendants()) do
+            if part:IsA("BasePart") and (part.Name == "HumanoidRootPart" or part.Name == "Torso" or part.Name == "UpperTorso" or part.Name == "LowerTorso") then
+                part.CanCollide = true
+            end
+        end
+    end
+end)
+CreateToggle(TabMove.Right, "โหมดบินอิสระ Fly (มือถือ & คอม)", "บินกลางอากาศตามทิศทางกล้อง พร้อมปุ่มขึ้น/ลงบนมือถือ", Config.FlyMode, function(state)
+    Config.FlyMode = state
+    ToggleMobileFlyPad(state)
+end)
+CreateSlider(TabMove.Right, "ความเร็วการบิน", 15, 160, Config.FlySpeed, function(val)
+    Config.FlySpeed = val
+end)
+
+-- ==========================================
+-- TAB 3: แสง & บูสต์ FPS
+-- ==========================================
+CreateToggle(TabSkin.Left, "ปรับแสงแมพสว่าง FullBright (ทุกแมพ)", "ปรับแสงแมพให้สว่างชัดเจนแม้เป็นเวลากลางคืนหรือในตึกมืด", Config.FullBright, function(state)
+    Config.FullBright = state
+    if not state and not Config.NightVision then
+        pcall(function()
+            Lighting.Ambient = SavedLighting.Ambient
+            Lighting.OutdoorAmbient = SavedLighting.OutdoorAmbient
+            Lighting.Brightness = SavedLighting.Brightness
+            Lighting.ClockTime = SavedLighting.ClockTime
+            Lighting.FogEnd = SavedLighting.FogEnd
+        end)
+    end
+end)
+CreateToggle(TabSkin.Left, "โหมดมองกลางคืน Night Vision (ทุกแมพ)", "เพิ่มความสว่างคมชัดพิเศษในที่มืดสนิทและลบหมอกทึบ", Config.NightVision, function(state)
+    Config.NightVision = state
+    local nvEffect = Lighting:FindFirstChild("ProScriptNightVision")
+    if state then
+        if not nvEffect then
+            nvEffect = Instance.new("ColorCorrectionEffect")
+            nvEffect.Name = "ProScriptNightVision"
+            nvEffect.Brightness = 0.22
+            nvEffect.Contrast = 0.15
+            nvEffect.TintColor = Color3.fromRGB(220, 255, 232)
+            nvEffect.Parent = Lighting
+        end
+        nvEffect.Enabled = true
+    else
+        if nvEffect then nvEffect:Destroy() end
+    end
+end)
+CreateToggle(TabSkin.Left, "ลบหมอกในแมพ No Fog (ทุกแมพ)", "มองเห็นระยะไกลได้ชัดเจนโดยไม่มีหมอกหรือควันบดบัง", Config.NoFog, function(state)
+    Config.NoFog = state
+    if state then
+        Lighting.FogEnd = 9e9
+        for _, obj in ipairs(Lighting:GetChildren()) do
+            if obj:IsA("Atmosphere") then
+                obj.Density = 0
+            end
+        end
+    else
+        Lighting.FogEnd = SavedLighting.FogEnd
+    end
+end)
+CreateToggle(TabSkin.Left, "ออร่าเรืองแสงรอบตัว (ทุกแมพ)", "สร้างวงแสงนีออนและประกายรอบตัวละครตามสี ESP", Config.CharacterAura, function(state)
+    Config.CharacterAura = state
+    UpdateCharacterAura()
+end)
+CreateToggle(TabSkin.Left, "อาวุธและมีดเรืองแสงนีออน (ทุกแมพ)", "เปลี่ยนวัสดุมีด ปืน และไอเทมในมือเป็นนีออนตามสี ESP", Config.NeonWeapon, function(state)
+    Config.NeonWeapon = state
+    ApplyNeonWeapon()
+end)
+CreateToggle(TabSkin.Left, "ปลดล็อกสกินทั้งหมด (เฉพาะบางแมพ)", "เปิดค่าสกินอาวุธและไอเทมในข้อมูลผู้เล่น", Config.UnlockSkins, function(state)
+    Config.UnlockSkins = state
+    if state then
+        task.spawn(function()
+            pcall(function()
+                for idx, v in ipairs(LocalPlayer:GetDescendants()) do
+                    local n = _strLower(v.Name)
+                    if v:IsA("BoolValue") and (_strFind(n, "skin") or _strFind(n, "unlock") or _strFind(n, "owned")) then
+                        v.Value = true
+                    end
+                    if idx % 200 == 0 then task.wait() end
+                end
+            end)
+        end)
+    end
+end)
+
+CreateToggle(TabSkin.Right, "ลดเอฟเฟกต์ ลดหน่วง (ทุกแมพ)", "ปิดอนุภาค ควัน ไฟ แสงแฟลช และเอฟเฟกต์ระเบิดในแมพ", Config.ReduceEffects, function(state)
+    Config.ReduceEffects = state
+    if state then
+        task.spawn(function()
+            for idx, obj in ipairs(Workspace:GetDescendants()) do
+                if (obj:IsA("ParticleEmitter") or obj:IsA("Smoke") or obj:IsA("Fire") or obj:IsA("Sparkles") or obj:IsA("Trail") or obj:IsA("Beam"))
+                    and obj.Name ~= "ProScriptAuraSpark" then
+                    obj.Enabled = false
+                elseif obj:IsA("Explosion") then
+                    obj.Visible = false
+                end
+                if idx % 350 == 0 then task.wait() end
+            end
+        end)
+    end
+end)
+CreateToggle(TabSkin.Right, "ลดกราฟิกพื้นผิว Low Graphics (ทุกแมพ)", "ปรับวัสดุแมพให้เรียบเนียน ปิดเงาและลวดลายลดภาระเครื่อง", Config.LowGraphics, function(state)
+    Config.LowGraphics = state
+    if state then
+        Lighting.GlobalShadows = false
+        pcall(function() settings().Rendering.QualityLevel = Enum.QualityLevel.Level01 end)
+        task.spawn(function()
+            for idx, obj in ipairs(Workspace:GetDescendants()) do
+                if obj:IsA("BasePart") and not (LocalPlayer.Character and obj:IsDescendantOf(LocalPlayer.Character)) then
+                    obj.Material = Enum.Material.SmoothPlastic
+                    obj.Reflectance = 0
+                    obj.CastShadow = false
+                elseif obj:IsA("Decal") or obj:IsA("Texture") then
+                    obj.Transparency = 1
+                elseif obj:IsA("MeshPart") and not (LocalPlayer.Character and obj:IsDescendantOf(LocalPlayer.Character)) then
+                    obj.TextureID = ""
+                end
+                if idx % 350 == 0 then task.wait() end
+            end
+        end)
+    else
+        Lighting.GlobalShadows = SavedLighting.GlobalShadows
+    end
+end)
+CreateToggle(TabSkin.Right, "บูสต์ FPS สูงสุด Max FPS (ทุกแมพ)", "ปิด PostEffect หมอก น้ำสะท้อน และปรับแต่งเอนจินให้ลื่นสุด", Config.FPSBoost, function(state)
+    Config.FPSBoost = state
+    if state then
+        Lighting.FogEnd = 9e9
+        Lighting.GlobalShadows = false
+        pcall(function()
+            local Terrain = Workspace:FindFirstChildOfClass("Terrain")
+            if Terrain then
+                Terrain.WaterWaveSize = 0
+                Terrain.WaterWaveSpeed = 0
+                Terrain.WaterReflectance = 0
+                Terrain.WaterTransparency = 0
+            end
+        end)
+        for _, effect in ipairs(Lighting:GetChildren()) do
+            if effect:IsA("PostEffect") and effect.Name ~= "ProScriptBlur" and effect.Name ~= "ProScriptNightVision" then
+                effect.Enabled = false
+            end
+        end
+        pcall(function()
+            if type(setfpscap) == "function" then
+                setfpscap(999)
+            end
+        end)
+    end
+end)
+CreateButton(TabSkin.Right, "ล้างหน่วยความจำลดค้าง", "เคลียร์แคชทันที", function(btn)
+    pcall(function()
+        collectgarbage("collect")
+        btn.Text = "ล้างแคชแล้ว!"
+        task.wait(1.2)
+        btn.Text = "เคลียร์แคชทันที"
+    end)
+end)
+
+-- ==========================================
+-- TAB 4: ตั้งค่า & กันแบน (PROTECTION & CONFIG)
+-- ==========================================
+CreateToggle(TabSetting.Left, "กันโดนแบน Anti-Ban (ทุกแมพ)", "บล็อกรีโมทตรวจจับความเร็ว การบิน และรายงานแอดมินอัตโนมัติ", Config.AntiBan, function(state)
+    Config.AntiBan = state
+end)
+CreateToggle(TabSetting.Left, "กันโดนย้ายเซิฟ Anti-ServerHop", "ป้องกันสคริปต์เซิร์ฟเวอร์เตะหรือย้ายห้องอัตโนมัติ (Teleport Block)", Config.AntiServerHop, function(state)
+    Config.AntiServerHop = state
+end)
+CreateToggle(TabSetting.Left, "ปกปิดชื่อจากแอดมิน Name Spoof", "ปลอมแปลงชื่อบนหัวตัวละคร รายชื่อ และแชทให้แอดมินตรวจไม่เจอ", Config.HideNameAdmin, function(state)
+    Config.HideNameAdmin = state
+    ProfileName.Text = state and (Config.SpoofedName .. "***") or (_strSub(LocalPlayer.Name, 1, 5) .. "***")
+    ProfileStatus.Text = state and "Stealth ESP + ปิดชื่อ" or "ปกปิดชื่อ: ปิดอยู่"
+end)
+CreateToggle(TabSetting.Left, "ป้องกันหลุด Anti-AFK (ทุกแมพ)", "ขยับสถานะจำลองอัตโนมัติไม่ให้โดนเตะออกจากเซิร์ฟเวอร์", Config.AntiAFK, function(state)
+    Config.AntiAFK = state
+end)
+CreateSlider(TabSetting.Left, "ขนาดตัวอักษร (%)", 90, 125, Config.UIFontScale, function(val)
+    ApplyFontScale(val)
+end)
+CreateSlider(TabSetting.Left, "ความโปร่งใสพื้นหลัง (%)", 0, 80, _mathFloor(Config.UITransparency * 100), function(val)
+    ApplyTransparency(val / 100)
+end)
+CreateToggle(TabSetting.Left, "เบลอฉากหลังขณะเปิดเมนู", "เปิดเอฟเฟกต์เบลอภาพพื้นหลังเพื่อความสมูทสบายตา", Config.UIBlur, function(state)
+    Config.UIBlur = state
+    BlurEffect.Enabled = state and isWindowOpen and not isMinimized
+    if BlurEffect.Enabled then
+        BlurEffect.Size = 12
+    end
+end)
+
+CreateButton(TabSetting.Right, "เปลี่ยนธีมสีเมนู (5 สไตล์)", Config.ThemePreset, function(btn)
+    local order = {"เขียวมรกต", "เขียวซอฟต์", "น้ำเงินไซเบอร์", "ม่วงนีออน", "แดงดาร์ก"}
+    local nextIdx = 1
+    for i, name in ipairs(order) do
+        if name == Config.ThemePreset then
+            nextIdx = (i % #order) + 1
+            break
+        end
+    end
+    local chosen = order[nextIdx]
+    ApplyThemePreset(chosen)
+    btn.Text = chosen
+end)
+CreateButton(TabSetting.Right, "บันทึกการตั้งค่าทั้งหมด", "เซฟลงเครื่อง", function(btn)
+    if SaveConfig() then
+        btn.Text = "บันทึกสำเร็จ!"
+    else
+        btn.Text = "ไม่รองรับเซฟไฟล์"
+    end
+    task.wait(1.4)
+    btn.Text = "เซฟลงเครื่อง"
+end)
+CreateButton(TabSetting.Right, "โหลดการตั้งค่าที่บันทึกไว้", "โหลดตั้งค่า", function(btn)
+    if LoadConfig() then
+        ApplyThemePreset(Config.ThemePreset)
+        ApplyFontScale(Config.UIFontScale)
+        ApplyTransparency(Config.UITransparency)
+        btn.Text = "โหลดสำเร็จ!"
+    else
+        btn.Text = "ไม่พบไฟล์เซฟ"
+    end
+    task.wait(1.4)
+    btn.Text = "โหลดตั้งค่า"
+end)
+CreateButton(TabSetting.Right, "ดิสคอร์ดกลุ่มพูดคุย", "คัดลอกลิงก์", function(btn)
+    pcall(function()
+        if _setclipboard then
+            _setclipboard("https://discord.gg/gZpkSgmR8")
+            btn.Text = "คัดลอกแล้ว!"
+            task.wait(1.5)
+            btn.Text = "คัดลอกลิงก์"
+        end
+    end)
+end)
+CreateButton(TabSetting.Right, "รีเซ็ตตำแหน่งปุ่มเปิด/ปิด", "ซ้ายบนกลางๆ", function()
+    Tween(OpenButton, SmoothInfo, {Position = DefaultOpenBtnPos})
+end)
+CreateButton(TabSetting.Right, "ปิดสคริปต์ถาวร", "ลบเมนู", function()
+    Config.ESPMaster = false
+    Config.ESPWallXRay = false
+    Config.SpeedBoost = false
+    Config.HighJump = false
+    Config.FlyMode = false
+    Config.Noclip = false
+    Config.CharacterAura = false
+    SyncCharacterMovement()
+    UpdateCharacterAura()
+    CleanupExistingUI()
+end)
+
+-- Activate First Tab by Default
+ActiveTabIndex = 1
+AllTabs[1].Page.Visible = true
+AllTabs[1].Button.BackgroundColor3 = Theme.AccentDark
+AllTabs[1].Label.TextColor3 = Theme.Background
+AllTabs[1].Pill.BackgroundColor3 = Theme.Background
+AllTabs[1].Pill.Size = UDim2.new(0, 4, 0, 22)
+
+-- Apply Loaded Theme, Transparency & Font Scale Immediately
+ApplyThemePreset(Config.ThemePreset)
+ApplyFontScale(Config.UIFontScale)
+ApplyTransparency(Config.UITransparency)
+
+-- Resize Handle Interaction
+local isResizing = false
+local resizeInput = nil
+local resizeStart = nil
+local initialSize = nil
+
+TrackConnection(ResizeHandle.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+        isResizing = true
+        resizeStart = input.Position
+        initialSize = MainFrame.Size
+
+        input.Changed:Connect(function()
+            if input.UserInputState == Enum.UserInputState.End then
+                isResizing = false
+            end
+        end)
+    end
+end))
+
+TrackConnection(ResizeHandle.InputChanged:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+        resizeInput = input
+    end
+end))
+
+TrackConnection(UserInputService.InputChanged:Connect(function(input)
+    if input == resizeInput and isResizing and not isMinimized then
+        local delta = input.Position - resizeStart
+        local scaleDiv = MainScale.Scale > 0 and MainScale.Scale or 1
+        local newW = _mathClamp(initialSize.X.Offset + (delta.X / scaleDiv), MinW, MaxW)
+        local newH = _mathClamp(initialSize.Y.Offset + (delta.Y / scaleDiv), MinH, MaxH)
+        MainFrame.Size = UDim2.new(0, newW, 0, newH)
+        savedSize = MainFrame.Size
+    end
+end))
+
+-- ==========================================
+-- MOBILE TOUCH FLY UP/DOWN CONTROLS (ERGONOMIC THUMB PAD)
+-- ==========================================
+local MobileFlyUpHeld = false
+local MobileFlyDownHeld = false
+
+local MobileFlyPad = Instance.new("Frame")
+MobileFlyPad.Name = "MobileFlyPad"
+MobileFlyPad.Parent = ScreenGui
+MobileFlyPad.BackgroundTransparency = 1
+MobileFlyPad.AnchorPoint = Vector2.new(1, 0.5)
+MobileFlyPad.Position = UDim2.new(1, -28, 0.48, 0)
+MobileFlyPad.Size = UDim2.new(0, 62, 0, 134)
+MobileFlyPad.Visible = false
+MobileFlyPad.ZIndex = 180
+
+local function CreateFlyPadBtn(textStr, yPos, onHoldChange)
+    local btn = Instance.new("TextButton")
+    btn.Parent = MobileFlyPad
+    btn.BackgroundColor3 = Theme.Background
+    btn.BackgroundTransparency = 0.14
+    btn.Position = UDim2.new(0, 0, 0, yPos)
+    btn.Size = UDim2.new(0, 60, 0, 60)
+    btn.AutoButtonColor = false
+    btn.Font = Typography.FontHeading
+    btn.Text = textStr
+    btn.TextColor3 = Theme.AccentLight
+    btn.TextSize = 18
+    btn.ZIndex = 181
+
+    local c = Instance.new("UICorner")
+    c.CornerRadius = UDim.new(1, 0)
+    c.Parent = btn
+
+    local st = Instance.new("UIStroke")
+    st.Color = Theme.AccentLight
+    st.Thickness = 1.8
+    st.Parent = btn
+
+    TrackConnection(btn.InputBegan:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.Touch or input.UserInputType == Enum.UserInputType.MouseButton1 then
+            onHoldChange(true)
+            btn.BackgroundColor3 = Theme.AccentDark
+            btn.TextColor3 = Theme.Background
+        end
+    end))
+    TrackConnection(btn.InputEnded:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.Touch or input.UserInputType == Enum.UserInputType.MouseButton1 then
+            onHoldChange(false)
+            btn.BackgroundColor3 = Theme.Background
+            btn.TextColor3 = Theme.AccentLight
+        end
+    end))
+end
+
+CreateFlyPadBtn("ขึ้น", 0, function(held) MobileFlyUpHeld = held end)
+CreateFlyPadBtn("ลง", 72, function(held) MobileFlyDownHeld = held end)
+
+ToggleMobileFlyPad = function(state)
+    if IsTouchDevice then
+        MobileFlyPad.Visible = state
+        if state then ClampWidgetToViewport(MobileFlyPad, 12) end
+    else
+        MobileFlyPad.Visible = false
+    end
+end
+
+-- ==========================================
+-- UNIVERSAL ANTI-BAN, ANTI-SERVERHOP & EVENT-DRIVEN NAME SPOOFER
+-- ==========================================
+local BlockedRemoteNames = {
+    ["WarZFespRemote"] = true,
+    ["MotionProbe"] = true,
+    ["CharacterSyncProbeReport"] = true,
+    ["WarZPlayerReport"] = true,
+    ["Killcam_Report"] = true,
+    ["WarZOwnerMovementDiagnostics"] = true,
+    ["WarZLatencyDebug"] = true,
+    ["WarZRemotePlayerMotionDiagnostics"] = true,
+    ["WarZVisibilityDiagnostics"] = true,
+    ["WarZStartupReport"] = true,
+    ["WarZSwimDebug"] = true,
+    ["WarZPlayerListDebug"] = true,
+    ["WarZPOVCaptureDebug"] = true,
+    ["WarZMobileDebug"] = true,
+    ["WarZDevFlight"] = true,
+    ["WarZDevSpectate"] = true,
+    ["WarZDevAction"] = true,
+    ["MovementCorrection"] = true,
+    ["AntiCheat"] = true,
+    ["ExploitReport"] = true,
+    ["KickPlayer"] = true,
+    ["BanPlayer"] = true,
+    ["SecurityCheck"] = true,
+    ["IntegrityCheck"] = true
+}
+
+local ServerHopRemoteKeywords = {"serverhop", "joinserver", "teleport", "switchserver", "transferserver", "kick", "ban", "punish"}
+
+pcall(function()
+    if _hookmetamethod and _getnamecallmethod then
+        local oldNamecall
+        oldNamecall = _hookmetamethod(game, "__namecall", _newcclosure(function(self, ...)
+            local method = _getnamecallmethod()
+            if not _checkcaller() then
+                if Config.AntiBan and (method == "FireServer" or method == "InvokeServer" or method == "Fire" or method == "Invoke") then
+                    if typeof(self) == "Instance" then
+                        local rName = self.Name
+                        if BlockedRemoteNames[rName] then
+                            return nil
+                        end
+                        local lowerName = _strLower(rName)
+                        if _strFind(lowerName, "anticheat") or _strFind(lowerName, "exploit") or _strFind(lowerName, "probe") or _strFind(lowerName, "telemetry") then
+                            return nil
+                        end
+                        if Config.AntiServerHop then
+                            for _, kw in ipairs(ServerHopRemoteKeywords) do
+                                if _strFind(lowerName, kw) and not _strFind(lowerName, "fasttravel") then
+                                    return nil
+                                end
+                            end
+                        end
+                    end
+                end
+
+                if Config.AntiBan and method == "Kick" and self == LocalPlayer then
+                    return nil
+                end
+
+                if Config.AntiServerHop and self == TeleportService and (method == "Teleport" or method == "TeleportToPlaceInstance" or method == "TeleportAsync") then
+                    return nil
+                end
+            end
+            return oldNamecall(self, ...)
+        end))
+    end
+end)
+
+-- Hook TeleportService Direct Calls
+pcall(function()
+    if _hookfunction then
+        local oldTp = TeleportService.Teleport
+        _hookfunction(oldTp, _newcclosure(function(self, ...)
+            if not _checkcaller() and Config.AntiServerHop then
+                return nil
+            end
+            return oldTp(self, ...)
+        end))
+    end
+end)
+
+-- Event-Driven Admin Name Spoofer (Zero periodic GetDescendants stutter)
+local RealName = LocalPlayer.Name
+local RealDisplayName = LocalPlayer.DisplayName
+
+local function SpoofTextLabel(gui)
+    if not Config.HideNameAdmin then return end
+    if (gui:IsA("TextLabel") or gui:IsA("TextBox")) and not gui:IsDescendantOf(ScreenGui) then
+        local txt = gui.Text
+        if txt == RealName or txt == RealDisplayName then
+            gui.Text = Config.SpoofedName
+        elseif _strFind(txt, RealName, 1, true) then
+            gui.Text = _strGsub(txt, RealName, Config.SpoofedName)
+        end
+    end
+end
+
+local function ApplyAdminNameSpoofInitial()
+    if not Config.HideNameAdmin then return end
+    local spoof = Config.SpoofedName
+    local char = LocalPlayer.Character
+    if char then
+        local hum = char:FindFirstChildOfClass("Humanoid")
+        if hum and hum.DisplayName ~= spoof then
+            pcall(function() hum.DisplayName = spoof end)
+        end
+        for _, desc in ipairs(char:GetDescendants()) do
+            SpoofTextLabel(desc)
+        end
+    end
+    task.spawn(function()
+        for idx, gui in ipairs(PlayerGui:GetDescendants()) do
+            SpoofTextLabel(gui)
+            if idx % 250 == 0 then task.wait() end
+        end
+    end)
+end
+
+TrackConnection(PlayerGui.DescendantAdded:Connect(function(desc)
+    if Config.HideNameAdmin and (desc:IsA("TextLabel") or desc:IsA("TextBox")) then
+        task.defer(SpoofTextLabel, desc)
+    end
+end))
+
+task.spawn(ApplyAdminNameSpoofInitial)
+
+TrackConnection(LocalPlayer.Idled:Connect(function()
+    if Config.AntiAFK then
+        pcall(function()
+            VirtualUser:CaptureController()
+            VirtualUser:ClickButton2(Vector2.new())
+        end)
+    end
+end))
+
+-- ==========================================
+-- TRUE VISIBLE CHARACTER RIG RESOLVER (ANTI-FESP DECOY BYPASS)
+-- ==========================================
+local HeadPartNames = {"Head", "HeadHB", "FakeHead", "HeadHitbox", "HitboxHead", "HeadPart", "HeadBox", "head"}
+local TorsoPartNames = {"UpperTorso", "Torso", "LowerTorso", "Chest", "Body", "HumanoidRootPart", "RootPart", "Collider", "Hitbox"}
+
+local UniversalPlayerFolders = {
+    "Cosmetics", "RC55_PrivateCandidateDynamics", "Characters", "Players", "Entities", "Live", "Actors", "Bodies", "Units", "PlayerModels", "Ingame",
+    "PorZHitboxes", "WarZSpatialActors_farm_colorado"
+}
+
+local function FindVisiblePartByNames(model, namesList)
+    for _, name in ipairs(namesList) do
+        local found = model:FindFirstChild(name)
+        if found and found:IsA("BasePart") and found.Transparency < 0.85 then
+            return found
+        end
+    end
+    for _, name in ipairs(namesList) do
+        local found = model:FindFirstChild(name, true)
+        if found and found:IsA("BasePart") and found.Transparency < 0.85 and not found:FindFirstAncestorOfClass("Tool") and not found:FindFirstAncestorOfClass("Accessory") then
+            return found
+        end
+    end
+    for _, name in ipairs(namesList) do
+        local found = model:FindFirstChild(name) or model:FindFirstChild(name, true)
+        if found and found:IsA("BasePart") then
+            return found
+        end
+    end
+    return nil
+end
+
+local function EvaluateVisibleRig(model)
+    if not model or not model.Parent then return 0, nil, nil, nil, nil end
+    local visCount = 0
+    local firstVisPart = nil
+
+    for _, desc in ipairs(model:GetDescendants()) do
+        if desc:IsA("BasePart") and desc.Name ~= "HumanoidRootPart" and desc.Transparency < 0.85 then
+            local sz = desc.Size
+            if sz.X > 0.1 and sz.Y > 0.1 and sz.Z > 0.1 and sz.X < 15 and sz.Y < 15 and sz.Z < 15 then
+                visCount = visCount + 1
+                if not firstVisPart then
+                    firstVisPart = desc
+                end
+            end
+        end
+    end
+
+    local hum = model:FindFirstChildOfClass("Humanoid")
+    local head = FindVisiblePartByNames(model, HeadPartNames) or firstVisPart
+    local torso = FindVisiblePartByNames(model, TorsoPartNames) or firstVisPart
+    local hrp = model:FindFirstChild("HumanoidRootPart")
+
+    local stableRoot = (torso and torso.Transparency < 0.85 and torso)
+        or (head and head.Transparency < 0.85 and head)
+        or firstVisPart
+        or hrp
+        or (model:IsA("Model") and model.PrimaryPart)
+        or model:FindFirstChildWhichIsA("BasePart", true)
+
+    if not head then head = stableRoot end
+    if not torso then torso = stableRoot end
+
+    return visCount, stableRoot, head, torso, hum
+end
+
+local MyCachedModel, MyCachedRoot, MyCachedHum = nil, nil, nil
+
+local function GetLocalAnatomy()
+    local char = LocalPlayer.Character
+    if not char or not char.Parent then
+        local wsChar = Workspace:FindFirstChild(LocalPlayer.Name)
+        if wsChar and wsChar:IsA("Model") then
+            char = wsChar
+        else
+            char = MyCachedModel
+        end
+    end
+    if not char or not char.Parent then
+        return nil, nil, nil
+    end
+
+    local hum = char:FindFirstChildOfClass("Humanoid") or MyCachedHum
+    local root = char:FindFirstChild("HumanoidRootPart")
+        or char.PrimaryPart
+        or char:FindFirstChild("UpperTorso")
+        or char:FindFirstChild("Torso")
+        or char:FindFirstChildWhichIsA("BasePart", true)
+        or MyCachedRoot
+
+    MyCachedModel = char
+    MyCachedHum = hum
+    MyCachedRoot = root
+    return char, hum, root
+end
+
+local function GetActiveMoveDirection(hum)
+    if hum and hum.MoveDirection.Magnitude > 0.02 then
+        local md = hum.MoveDirection
+        local flat = Vector3.new(md.X, 0, md.Z)
+        if flat.Magnitude > 0.01 then
+            return flat.Unit
+        end
+        return md.Unit
+    end
+
+    if not IsTouchDevice and not UserInputService:GetFocusedTextBox() and Camera then
+        local fwd, right = 0, 0
+        if UserInputService:IsKeyDown(Enum.KeyCode.W) or UserInputService:IsKeyDown(Enum.KeyCode.Up) then fwd = fwd + 1 end
+        if UserInputService:IsKeyDown(Enum.KeyCode.S) or UserInputService:IsKeyDown(Enum.KeyCode.Down) then fwd = fwd - 1 end
+        if UserInputService:IsKeyDown(Enum.KeyCode.D) or UserInputService:IsKeyDown(Enum.KeyCode.Right) then right = right + 1 end
+        if UserInputService:IsKeyDown(Enum.KeyCode.A) or UserInputService:IsKeyDown(Enum.KeyCode.Left) then right = right - 1 end
+
+        if fwd ~= 0 or right ~= 0 then
+            local camLook = Camera.CFrame.LookVector
+            local camRight = Camera.CFrame.RightVector
+            local flatLook = Vector3.new(camLook.X, 0, camLook.Z)
+            local flatRight = Vector3.new(camRight.X, 0, camRight.Z)
+            local combined = (flatLook.Magnitude > 0.01 and flatLook.Unit * fwd or Vector3.zero)
+                + (flatRight.Magnitude > 0.01 and flatRight.Unit * right or Vector3.zero)
+            if combined.Magnitude > 0.01 then
+                return combined.Unit
+            end
+        end
+    end
+
+    return Vector3.zero
+end
+
+SyncCharacterMovement = function()
+    local _, hum, _ = GetLocalAnatomy()
+    if not hum then return end
+    pcall(function()
+        hum.WalkSpeed = Config.SpeedBoost and Config.WalkSpeed or 16
+        if Config.HighJump then
+            hum:SetStateEnabled(Enum.HumanoidStateType.Jumping, true)
+            hum.UseJumpPower = true
+            hum.JumpPower = Config.JumpPower
+            hum.JumpHeight = _mathClamp(Config.JumpPower * 0.16, 7.2, 80)
+        else
+            hum.JumpPower = 50
+            hum.JumpHeight = 7.2
+        end
+    end)
+end
+
+-- ==========================================
+-- GUARANTEED MULTI-FRAME HIGH JUMP & INFINITE JUMP ENGINE
+-- ==========================================
+local ActiveJumpBoostUntil = 0
+local ActiveJumpTargetVel = 50
+local LastJumpTriggerTick = 0
+
+local function TriggerUniversalJump(isAirJump)
+    local _, hum, root = GetLocalAnatomy()
+    if not root or not root.Parent then return end
+
+    local now = _tick()
+    if not isAirJump and (now - LastJumpTriggerTick < 0.18) then return end
+    LastJumpTriggerTick = now
+
+    local jumpVel = Config.HighJump and Config.JumpPower or 56
+    ActiveJumpTargetVel = jumpVel
+    ActiveJumpBoostUntil = now + 0.16
+
+    pcall(function()
+        if hum then
+            hum:SetStateEnabled(Enum.HumanoidStateType.Jumping, true)
+            hum.UseJumpPower = true
+            hum.JumpPower = jumpVel
+            hum:ChangeState(Enum.HumanoidStateType.Jumping)
+        end
+        local curVel = root.AssemblyLinearVelocity
+        root.AssemblyLinearVelocity = Vector3.new(curVel.X, jumpVel, curVel.Z)
+        root.CFrame = root.CFrame + Vector3.new(0, 1.25, 0)
+    end)
+end
+
+TrackConnection(UserInputService.JumpRequest:Connect(function()
+    local _, hum, root = GetLocalAnatomy()
+    if not root then return end
+
+    if Config.InfiniteJump then
+        TriggerUniversalJump(true)
+    elseif Config.HighJump then
+        local isGrounded = (not hum)
+            or (hum.FloorMaterial ~= Enum.Material.Air)
+            or (_mathAbs(root.AssemblyLinearVelocity.Y) < 6)
+        if isGrounded then
+            TriggerUniversalJump(false)
+        end
+    end
+end))
+
+local isSlideKeyHeld = false
+
+TrackConnection(UserInputService.InputBegan:Connect(function(input, gp)
+    if input.KeyCode == Enum.KeyCode.C or input.KeyCode == Enum.KeyCode.LeftControl then
+        isSlideKeyHeld = true
+    end
+    if not gp and input.KeyCode == Enum.KeyCode.Space then
+        if Config.InfiniteJump then
+            TriggerUniversalJump(true)
+        elseif Config.HighJump then
+            local _, hum, root = GetLocalAnatomy()
+            local isGrounded = (not hum)
+                or (hum.FloorMaterial ~= Enum.Material.Air)
+                or (root and _mathAbs(root.AssemblyLinearVelocity.Y) < 6)
+            if isGrounded then
+                TriggerUniversalJump(false)
+            end
+        end
+    end
+end))
+
+TrackConnection(UserInputService.InputEnded:Connect(function(input)
+    if input.KeyCode == Enum.KeyCode.C or input.KeyCode == Enum.KeyCode.LeftControl then
+        isSlideKeyHeld = false
+    end
+end))
+
+local BoundJumpButtons = {}
+local function TryBindJumpButton(guiObj)
+    if (guiObj:IsA("ImageButton") or guiObj:IsA("TextButton")) and not BoundJumpButtons[guiObj] and not guiObj:IsDescendantOf(ScreenGui) then
+        local n = _strLower(guiObj.Name)
+        if n == "jumpbutton" or _strFind(n, "jump") then
+            BoundJumpButtons[guiObj] = true
+            TrackConnection(guiObj.InputBegan:Connect(function(input)
+                if input.UserInputType == Enum.UserInputType.Touch or input.UserInputType == Enum.UserInputType.MouseButton1 then
+                    if Config.InfiniteJump then
+                        TriggerUniversalJump(true)
+                    elseif Config.HighJump then
+                        TriggerUniversalJump(false)
+                    end
+                end
+            end))
+        end
+    end
+end
+
+local function BindMobileJumpButtons()
+    pcall(function()
+        for idx, guiObj in ipairs(PlayerGui:GetDescendants()) do
+            TryBindJumpButton(guiObj)
+            if idx % 250 == 0 then task.wait() end
+        end
+    end)
+end
+
+TrackConnection(PlayerGui.DescendantAdded:Connect(function(guiObj)
+    if IsTouchDevice and (guiObj:IsA("ImageButton") or guiObj:IsA("TextButton")) then
+        task.defer(TryBindJumpButton, guiObj)
+    end
+end))
+
+if IsTouchDevice then
+    task.spawn(BindMobileJumpButtons)
+end
+
+-- ==========================================
+-- GUARANTEED CROSS-MAP WALKSPEED, NOCLIP & FLY ENGINE
+-- ==========================================
+local MoveRayParams = RaycastParams.new()
+MoveRayParams.FilterType = Enum.RaycastFilterType.Exclude
+MoveRayParams.IgnoreWater = true
+
+RunService:BindToRenderStep("ProScriptMovementOverride", Enum.RenderPriority.Character.Value + 5, function(dt)
+    if not ScreenGui.Parent then return end
+    local char, hum, root = GetLocalAnatomy()
+    if not char or not root or not root.Parent then return end
+
+    local clampedDt = _mathClamp(dt, 0.001, 0.05)
+
+    -- 1. Sustained Multi-Frame HighJump / InfiniteJump Upward Lift
+    if _tick() < ActiveJumpBoostUntil and not Config.FlyMode then
+        pcall(function()
+            local curVel = root.AssemblyLinearVelocity
+            if curVel.Y < ActiveJumpTargetVel * 0.92 then
+                root.AssemblyLinearVelocity = Vector3.new(curVel.X, ActiveJumpTargetVel, curVel.Z)
+            end
+            root.CFrame = root.CFrame + Vector3.new(0, ActiveJumpTargetVel * 0.28 * clampedDt, 0)
+        end)
+    end
+
+    -- 2. Guaranteed Cross-Map WalkSpeed
+    if Config.SpeedBoost and (not hum or not hum.SeatPart) and not Config.FlyMode then
+        if hum then
+            pcall(function() hum.WalkSpeed = Config.WalkSpeed end)
+        end
+
+        local moveDir = GetActiveMoveDirection(hum)
+        if moveDir.Magnitude > 0.02 then
+            local currentWalkProp = (hum and hum.WalkSpeed) or 16
+            local isWarpMode = (Config.SpeedMethod == "วาร์ปสเต็ป (ทะลุล็อค)")
+
+            local extraSpeed = 0
+            if isWarpMode or currentWalkProp < (Config.WalkSpeed - 1) then
+                extraSpeed = _mathMax(4, Config.WalkSpeed - 14)
+            else
+                extraSpeed = _mathMax(0, (Config.WalkSpeed - 16) * 0.55)
+            end
+
+            if extraSpeed > 0 then
+                local stepVec = moveDir * (extraSpeed * clampedDt)
+                local canStep = true
+
+                if not Config.Noclip then
+                    MoveRayParams.FilterDescendantsInstances = {char, Camera}
+                    local hit = Workspace:Raycast(root.Position, moveDir * (stepVec.Magnitude + 1.6), MoveRayParams)
+                    if hit and hit.Instance and hit.Instance.CanCollide then
+                        canStep = false
+                    end
+                end
+
+                if canStep then
+                    root.CFrame = root.CFrame + stepVec
+                end
+            end
+
+            if not isWarpMode and _tick() >= ActiveJumpBoostUntil then
+                pcall(function()
+                    local curVel = root.AssemblyLinearVelocity
+                    local targetXZ = moveDir * Config.WalkSpeed
+                    root.AssemblyLinearVelocity = Vector3.new(
+                        curVel.X + (targetXZ.X - curVel.X) * 0.55,
+                        curVel.Y,
+                        curVel.Z + (targetXZ.Z - curVel.Z) * 0.55
+                    )
+                end)
+            end
+        end
+    end
+
+    -- 3. HighJump Property Enforcement
+    if Config.HighJump and hum then
+        pcall(function()
+            hum.UseJumpPower = true
+            hum.JumpPower = Config.JumpPower
+        end)
+    end
+end)
+
+-- Physics Stepped Loop for Noclip & FullBright
+TrackConnection(RunService.Stepped:Connect(function()
+    if Config.Noclip then
+        local char = LocalPlayer.Character or MyCachedModel
+        if char then
+            for _, part in ipairs(char:GetDescendants()) do
+                if part:IsA("BasePart") and part.CanCollide then
+                    part.CanCollide = false
+                end
+            end
+        end
+    end
+
+    if Config.FullBright or Config.NightVision then
+        Lighting.Ambient = Color3.fromRGB(205, 205, 205)
+        Lighting.OutdoorAmbient = Color3.fromRGB(205, 205, 205)
+        Lighting.Brightness = 2.4
+        Lighting.ClockTime = 14
+        Lighting.FogEnd = 9e9
+    elseif Config.NoFog then
+        Lighting.FogEnd = 9e9
+    end
+end))
+
+-- Dynamic Active ESP Color Resolver
+local function GetActiveESPColor(entity)
+    if Config.ESPRainbow then
+        local hue = (_tick() * 0.28) % 1
+        return Color3.fromHSV(hue, 0.85, 1)
+    elseif entity and entity.IsNPC then
+        return Color3.fromRGB(255, 80, 80)
+    elseif Config.ESPUseTeamColor and entity and entity.TeamColor then
+        return entity.TeamColor
+    end
+    return ActiveESPColor
+end
+
+-- Cosmetics: Character Aura & Neon Weapon/Knife Updater
+UpdateCharacterAura = function()
+    local _, _, root = GetLocalAnatomy()
+    if not root then return end
+    local existingLight = root:FindFirstChild("ProScriptAuraLight")
+    local existingSpark = root:FindFirstChild("ProScriptAuraSpark")
+    local activeCol = GetActiveESPColor(nil)
+
+    if Config.CharacterAura then
+        if not existingLight then
+            existingLight = Instance.new("PointLight")
+            existingLight.Name = "ProScriptAuraLight"
+            existingLight.Brightness = 3.5
+            existingLight.Range = 16
+            existingLight.Parent = root
+        end
+        if not existingSpark then
+            existingSpark = Instance.new("Sparkles")
+            existingSpark.Name = "ProScriptAuraSpark"
+            existingSpark.Parent = root
+        end
+        existingLight.Color = activeCol
+        existingSpark.SparkleColor = activeCol
+    else
+        if existingLight then existingLight:Destroy() end
+        if existingSpark then existingSpark:Destroy() end
+    end
+end
+
+ApplyNeonWeapon = function()
+    if not Config.NeonWeapon then return end
+    local char = LocalPlayer.Character or MyCachedModel
+    local activeCol = GetActiveESPColor(nil)
+
+    if char then
+        for _, child in ipairs(char:GetChildren()) do
+            if child:IsA("Tool") or child:IsA("Model") or child:IsA("Accessory") then
+                local lowerN = _strLower(child.Name)
+                if child:IsA("Tool") or _strFind(lowerN, "knife") or _strFind(lowerN, "melee") or _strFind(lowerN, "sword") or _strFind(lowerN, "gun") or _strFind(lowerN, "weapon") then
+                    for _, part in ipairs(child:GetDescendants()) do
+                        if part:IsA("BasePart") then
+                            part.Material = Enum.Material.Neon
+                            part.Color = activeCol
+                        end
+                    end
+                end
+            end
+        end
+    end
+
+    local weaponVisualFolders = {"TpsWeapons", "WarZClientWeaponVisuals", "WarZClientGear"}
+    for _, fName in ipairs(weaponVisualFolders) do
+        local folder = Workspace:FindFirstChild(fName)
+        if folder then
+            local myWep = folder:FindFirstChild(LocalPlayer.Name)
+            if myWep then
+                for _, part in ipairs(myWep:GetDescendants()) do
+                    if part:IsA("BasePart") then
+                        part.Material = Enum.Material.Neon
+                        part.Color = activeCol
+                    end
+                end
+            end
+        end
+    end
+end
+
+TrackConnection(LocalPlayer.CharacterAdded:Connect(function()
+    task.wait(0.3)
+    SyncCharacterMovement()
+    UpdateCharacterAura()
+    ApplyAdminNameSpoofInitial()
+end))
+
+-- ==========================================
+-- STREAMING MAP WALL X-RAY (OPTIONAL SEE-THROUGH WALLS)
+-- ==========================================
+local function ApplyXRayToSinglePart(obj)
+    if not (Config.ESPMaster and Config.ESPWallXRay) then return end
+    if not obj or not obj:IsA("BasePart") or obj:IsA("Terrain") then return end
+    if obj.Transparency >= 0.65 or obj.Size.Y <= 2.2 then return end
+
+    for _, plr in ipairs(Players:GetPlayers()) do
+        if plr.Character and obj:IsDescendantOf(plr.Character) then
+            return
+        end
+    end
+    local cam = Workspace.CurrentCamera
+    if cam and obj:IsDescendantOf(cam) then
+        return
+    end
+
+    pcall(function()
+        obj.LocalTransparencyModifier = 0.74
+        XRayModifiedParts[obj] = true
+    end)
+end
+
+UpdateWallXRay = function()
+    if not (Config.ESPMaster and Config.ESPWallXRay) then
+        RestoreWallXRay()
+        return
+    end
+
+    task.spawn(function()
+        for idx, obj in ipairs(Workspace:GetDescendants()) do
+            if not (Config.ESPMaster and Config.ESPWallXRay) then break end
+            ApplyXRayToSinglePart(obj)
+            if idx % 400 == 0 then task.wait() end
+        end
+    end)
+end
+
+TrackConnection(Workspace.DescendantAdded:Connect(function(obj)
+    if Config.ESPMaster and Config.ESPWallXRay and obj:IsA("BasePart") then
+        task.defer(ApplyXRayToSinglePart, obj)
+    end
+end))
+
+-- ==========================================
+-- UNIVERSAL TRUE VISUAL RIG & ENTITY SCANNER (OPTIMIZED FOR ZERO STUTTER)
+-- ==========================================
+local IsSingleTeamServer = false
+local function UpdateServerTeamMode()
+    local plrs = Players:GetPlayers()
+    if #plrs <= 1 or not LocalPlayer.Team then
+        IsSingleTeamServer = true
+        return
+    end
+    local sameTeamCount = 0
+    for _, p in ipairs(plrs) do
+        if p.Team == LocalPlayer.Team then
+            sameTeamCount = sameTeamCount + 1
+        end
+    end
+    IsSingleTeamServer = (sameTeamCount / #plrs) >= 0.85
+end
+
+local function IsPlayerEnemy(plr, charModel)
+    if not plr or plr == LocalPlayer then return false end
+    if not Config.ESPTeamCheck or IsSingleTeamServer then
+        return true
+    end
+    if plr.Team ~= nil and LocalPlayer.Team ~= nil then
+        return plr.Team ~= LocalPlayer.Team
+    end
+    if plr.TeamColor ~= nil and LocalPlayer.TeamColor ~= nil and not plr.Neutral and not LocalPlayer.Neutral then
+        return plr.TeamColor ~= LocalPlayer.TeamColor
+    end
+    local myTeamAttr = LocalPlayer:GetAttribute("Team") or (LocalPlayer.Character and LocalPlayer.Character:GetAttribute("Team"))
+    local theirTeamAttr = plr:GetAttribute("Team") or (charModel and charModel:GetAttribute("Team"))
+    if myTeamAttr ~= nil and theirTeamAttr ~= nil then
+        return myTeamAttr ~= theirTeamAttr
+    end
+    return true
+end
+
+local function IsModelAlive(model, hum)
+    if not model or not model.Parent then return false end
+    if hum then
+        return hum.Health > 0 and hum:GetState() ~= Enum.HumanoidStateType.Dead
+    end
+    local hpAttr = model:GetAttribute("Health") or model:GetAttribute("HP")
+    if type(hpAttr) == "number" then
+        return hpAttr > 0
+    end
+    local hpVal = model:FindFirstChild("Health") or model:FindFirstChild("HP")
+    if hpVal and (hpVal:IsA("NumberValue") or hpVal:IsA("IntValue")) then
+        return hpVal.Value > 0
+    end
+    return true
+end
+
+local function ResolveEquippedWeapon(plr, model)
+    if not model then return nil end
+    local tool = model:FindFirstChildOfClass("Tool")
+    if tool then return tool.Name end
+
+    local wepAttr = model:GetAttribute("EquippedWeapon") or model:GetAttribute("Weapon") or model:GetAttribute("CurrentWeapon") or (plr and plr:GetAttribute("EquippedWeapon"))
+    if type(wepAttr) == "string" and #wepAttr > 0 then
+        return wepAttr
+    end
+
+    local tpsFolder = Workspace:FindFirstChild("TpsWeapons") or Workspace:FindFirstChild("WarZClientWeaponVisuals")
+    if tpsFolder and plr then
+        local wepObj = tpsFolder:FindFirstChild(plr.Name)
+        if wepObj then
+            local subModel = wepObj:FindFirstChildOfClass("Model")
+            return (subModel and subModel.Name) or wepObj.Name
+        end
+    end
+
+    return nil
+end
+
+local function GetObjectWorldPosition(obj, cachedPart)
+    if cachedPart and cachedPart.Parent then
+        return cachedPart.Position
+    end
+    if not obj or not obj.Parent then return nil end
+    if obj:IsA("BasePart") then
+        return obj.Position
+    elseif obj:IsA("Model") then
+        local ok, pivot = pcall(function() return obj:GetPivot() end)
+        if ok and pivot then
+            return pivot.Position
+        end
+    end
+    local anyPart = obj:FindFirstChildWhichIsA("BasePart", true)
+    return anyPart and anyPart.Position or nil
+end
+
+local function ModelMatchesPlayer(model, plr)
+    local mName = model.Name
+    local pName = plr.Name
+    local dName = plr.DisplayName
+    local uidStr = tostring(plr.UserId)
+
+    if mName == pName or mName == dName or mName == uidStr then
+        return true
+    end
+    if _strFind(mName, pName, 1, true) or _strFind(mName, uidStr, 1, true) then
+        return true
+    end
+    local attrUid = model:GetAttribute("UserId") or model:GetAttribute("OwnerId") or model:GetAttribute("PlayerId")
+    if attrUid ~= nil and tostring(attrUid) == uidStr then
+        return true
+    end
+    local attrName = model:GetAttribute("PlayerName") or model:GetAttribute("Owner") or model:GetAttribute("Username")
+    if type(attrName) == "string" and (attrName == pName or attrName == dName) then
+        return true
+    end
+    return false
+end
+
+local ActiveEntities = {}
+local DroppedItemEntries = {}
+local ExtraObjectEntries = {}
+local PlayerRigCache = {}
+
+-- Background Scanner (Sleeps at 0% CPU when ESP is off; caches player rigs when ESP is on)
+task.spawn(function()
+    while ScreenGui.Parent do
+        if Config.CharacterAura and Config.ESPRainbow then
+            UpdateCharacterAura()
+        end
+        if Config.NeonWeapon then
+            pcall(ApplyNeonWeapon)
+        end
+
+        if not Config.ESPMaster then
+            if next(ActiveEntities) ~= nil then ActiveEntities = {} end
+            if next(DroppedItemEntries) ~= nil then DroppedItemEntries = {} end
+            if next(ExtraObjectEntries) ~= nil then ExtraObjectEntries = {} end
+            task.wait(0.35)
+        else
+            UpdateServerTeamMode()
+            local myChar, _, myHrp = GetLocalAnatomy()
+            local cam = Workspace.CurrentCamera
+            local now = _tick()
+
+            local newEntities = {}
+            local newItems = {}
+            local newExtras = {}
+            local claimedModels = {}
+
+            if myChar then claimedModels[myChar] = true end
+            if LocalPlayer.Character then claimedModels[LocalPlayer.Character] = true end
+
+            local presentationPools = {}
+            if cam then
+                for _, obj in ipairs(cam:GetChildren()) do
+                    if obj:IsA("Model") and not claimedModels[obj] then
+                        _tblInsert(presentationPools, {Model = obj, Bonus = 60})
+                    end
+                end
+            end
+            for _, fName in ipairs(UniversalPlayerFolders) do
+                local folder = Workspace:FindFirstChild(fName)
+                if folder then
+                    for _, obj in ipairs(folder:GetChildren()) do
+                        if obj:IsA("Model") and not claimedModels[obj] then
+                            _tblInsert(presentationPools, {Model = obj, Bonus = 40})
+                        end
+                    end
+                end
+            end
+
+            -- 1. Scan All Players & Use Cached Rig Anatomy for 1.5s to Eliminate Mobile Stutter
+            for _, plr in ipairs(Players:GetPlayers()) do
+                if plr ~= LocalPlayer then
+                    local cached = PlayerRigCache[plr]
+                    local bestModel, bestRoot, bestHead, bestTorso, bestHum = nil, nil, nil, nil, nil
+
+                    if cached and (now - cached.Time < 1.5) and cached.Model and cached.Model.Parent and cached.Torso and cached.Torso.Parent and IsModelAlive(cached.Model, cached.Humanoid) then
+                        bestModel = cached.Model
+                        bestRoot = cached.Root
+                        bestHead = cached.Head
+                        bestTorso = cached.Torso
+                        bestHum = cached.Humanoid
+                        claimedModels[bestModel] = true
+                        if plr.Character then claimedModels[plr.Character] = true end
+                    else
+                        local candidateModels = {}
+
+                        for _, entry in ipairs(presentationPools) do
+                            if not claimedModels[entry.Model] and ModelMatchesPlayer(entry.Model, plr) then
+                                _tblInsert(candidateModels, {Model = entry.Model, Bonus = entry.Bonus})
+                            end
+                        end
+
+                        local wsModel = Workspace:FindFirstChild(plr.Name) or Workspace:FindFirstChild(plr.DisplayName)
+                        if wsModel and wsModel:IsA("Model") and not claimedModels[wsModel] then
+                            _tblInsert(candidateModels, {Model = wsModel, Bonus = 10})
+                        end
+
+                        if plr.Character and plr.Character.Parent and not claimedModels[plr.Character] then
+                            _tblInsert(candidateModels, {Model = plr.Character, Bonus = 0})
+                            for _, sub in ipairs(plr.Character:GetChildren()) do
+                                if sub:IsA("Model") and not claimedModels[sub] then
+                                    _tblInsert(candidateModels, {Model = sub, Bonus = 25})
+                                end
+                            end
+                        end
+
+                        local bestScore = -1
+                        for _, cand in ipairs(candidateModels) do
+                            local visCount, root, head, torso, hum = EvaluateVisibleRig(cand.Model)
+                            if IsModelAlive(cand.Model, hum) then
+                                local score = (visCount > 0) and (visCount * 10 + cand.Bonus) or 1
+                                if score > bestScore then
+                                    bestScore = score
+                                    bestModel = cand.Model
+                                    bestRoot, bestHead, bestTorso, bestHum = root, head, torso, hum
+                                end
+                            end
+                        end
+
+                        for _, cand in ipairs(candidateModels) do
+                            claimedModels[cand.Model] = true
+                        end
+
+                        if bestModel then
+                            local statHum = bestHum or (plr.Character and plr.Character:FindFirstChildOfClass("Humanoid"))
+                            bestHum = statHum
+                            PlayerRigCache[plr] = {
+                                Time = now,
+                                Model = bestModel,
+                                Root = bestRoot,
+                                Head = bestHead,
+                                Torso = bestTorso,
+                                Humanoid = statHum
+                            }
+                        end
+                    end
+
+                    if bestModel then
+                        local wep = Config.ESPWeapon and (ResolveEquippedWeapon(plr, bestModel) or (plr.Character and ResolveEquippedWeapon(plr, plr.Character))) or nil
+                        newEntities[bestModel] = {
+                            Model = bestModel,
+                            Player = plr,
+                            Name = plr.DisplayName or plr.Name,
+                            IsNPC = false,
+                            IsEnemy = IsPlayerEnemy(plr, bestModel),
+                            Root = bestRoot,
+                            Head = bestHead,
+                            Torso = bestTorso,
+                            Humanoid = bestHum,
+                            Weapon = wep,
+                            TeamColor = plr.TeamColor and plr.TeamColor.Color or nil
+                        }
+                    end
+                end
+            end
+
+            -- 1B. Scan Anonymous Client Presentation Rigs inside Workspace.Camera
+            if cam then
+                local myPos = (myHrp and myHrp.Parent and myHrp.Position) or cam.CFrame.Position
+                for _, obj in ipairs(cam:GetChildren()) do
+                    if obj:IsA("Model") and not claimedModels[obj] and not ModelMatchesPlayer(obj, LocalPlayer) then
+                        local visCount, root, head, torso, hum = EvaluateVisibleRig(obj)
+                        if visCount >= 3 and root and (root.Position - myPos).Magnitude > 5.5 and IsModelAlive(obj, hum) then
+                            claimedModels[obj] = true
+                            newEntities[obj] = {
+                                Model = obj,
+                                Player = nil,
+                                Name = obj:GetAttribute("DisplayName") or obj:GetAttribute("Name") or "ผู้เล่น",
+                                IsNPC = false,
+                                IsEnemy = true,
+                                Root = root,
+                                Head = head,
+                                Torso = torso,
+                                Humanoid = hum,
+                                Weapon = Config.ESPWeapon and ResolveEquippedWeapon(nil, obj) or nil,
+                                TeamColor = nil
+                            }
+                        end
+                    end
+                end
+            end
+
+            -- 2. Scan Zombies / Bots / Monsters
+            if Config.ESPZombies then
+                local zombieFolders = {"BloxZZombies", "WZ_NPCs", "Zombies", "Enemies", "Mobs", "NPCs", "Monsters", "Bots"}
+                for _, fName in ipairs(zombieFolders) do
+                    local folder = Workspace:FindFirstChild(fName)
+                    if folder then
+                        for _, zObj in ipairs(folder:GetChildren()) do
+                            if (zObj:IsA("Model") or zObj:IsA("BasePart")) and not claimedModels[zObj] then
+                                local _, root, head, torso, hum = EvaluateVisibleRig(zObj)
+                                if IsModelAlive(zObj, hum) then
+                                    claimedModels[zObj] = true
+                                    local cleanName = _strGsub(zObj.Name, "_rc%d+:[%w%-]+:%d+", "")
+                                    newEntities[zObj] = {
+                                        Model = zObj,
+                                        Player = nil,
+                                        Name = "ซอมบี้: " .. cleanName,
+                                        IsNPC = true,
+                                        IsEnemy = true,
+                                        Root = root,
+                                        Head = head,
+                                        Torso = torso,
+                                        Humanoid = hum,
+                                        Weapon = nil,
+                                        TeamColor = nil
+                                    }
+                                end
+                            end
+                        end
+                    end
+                end
+
+                for _, obj in ipairs(Workspace:GetChildren()) do
+                    if obj:IsA("Model") and not claimedModels[obj] and not Players:GetPlayerFromCharacter(obj) then
+                        local lowerObjName = _strLower(obj.Name)
+                        local isSafezoneNPC = _strFind(lowerObjName, "shopnpc")
+                            or _strFind(lowerObjName, "vaultnpc")
+                            or _strFind(lowerObjName, "merchant")
+                            or _strFind(lowerObjName, "vendor")
+                            or _strFind(lowerObjName, "safezone")
+                            or _strFind(lowerObjName, "preview")
+                            or _strFind(lowerObjName, "frontend")
+
+                        if not isSafezoneNPC then
+                            local isZombieName = _strFind(lowerObjName, "zombie") or _strFind(lowerObjName, "boss") or _strFind(lowerObjName, "npc")
+                            local hum = obj:FindFirstChildOfClass("Humanoid")
+                            if isZombieName or (hum and hum.Health > 0) then
+                                local _, root, head, torso, resolvedHum = EvaluateVisibleRig(obj)
+                                if IsModelAlive(obj, resolvedHum) then
+                                    claimedModels[obj] = true
+                                    local cleanName = _strGsub(obj.Name, "_rc%d+:[%w%-]+:%d+", "")
+                                    newEntities[obj] = {
+                                        Model = obj,
+                                        Player = nil,
+                                        Name = "บอท: " .. cleanName,
+                                        IsNPC = true,
+                                        IsEnemy = true,
+                                        Root = root,
+                                        Head = head,
+                                        Torso = torso,
+                                        Humanoid = resolvedHum,
+                                        Weapon = nil,
+                                        TeamColor = nil
+                                    }
+                                end
+                            end
+                        end
+                    end
+                end
+            end
+
+            -- 3. Scan Dropped Items / Crates / Lockboxes
+            if Config.ESPItems then
+                local lootFolderNames = {
+                    "WarZWorldDrops", "WarZSummonCrates", "WarZPendingDrops_" .. tostring(LocalPlayer.UserId),
+                    "WarzLoot", "DroppedItems", "BloxZWorldLoot", "WarZLockboxes", "Drops", "Items", "Loot"
+                }
+
+                for _, fName in ipairs(lootFolderNames) do
+                    local lFolder = Workspace:FindFirstChild(fName)
+                    if lFolder then
+                        for _, itemObj in ipairs(lFolder:GetChildren()) do
+                            if itemObj:IsA("Model") or itemObj:IsA("BasePart") or itemObj:IsA("Tool") then
+                                local part = itemObj:IsA("BasePart") and itemObj or itemObj:FindFirstChild("Handle") or itemObj:FindFirstChildWhichIsA("BasePart", true)
+                                local itemName = itemObj:GetAttribute("ItemName") or itemObj:GetAttribute("Name") or itemObj:GetAttribute("ItemId") or itemObj.Name
+                                newItems[itemObj] = {
+                                    Model = itemObj,
+                                    Part = part,
+                                    Name = tostring(itemName)
+                                }
+                            end
+                        end
+                    end
+                end
+
+                for _, obj in ipairs(Workspace:GetChildren()) do
+                    if obj:IsA("Tool") and not newItems[obj] then
+                        local part = obj:FindFirstChild("Handle") or obj:FindFirstChildWhichIsA("BasePart", true)
+                        newItems[obj] = {Model = obj, Part = part, Name = obj.Name}
+                    end
+                end
+            end
+
+            -- 4. Scan Map Extras (Vehicles, LogoutBodies, Shields)
+            if Config.ESPExtras then
+                local vehicleFolder = Workspace:FindFirstChild("WarZVehicles") or Workspace:FindFirstChild("Vehicles")
+                if vehicleFolder then
+                    for _, vObj in ipairs(vehicleFolder:GetChildren()) do
+                        if vObj:IsA("Model") or vObj:IsA("BasePart") then
+                            local part = vObj:IsA("BasePart") and vObj or vObj:FindFirstChildWhichIsA("BasePart", true)
+                            newExtras[vObj] = {
+                                Model = vObj,
+                                Part = part,
+                                Name = "รถ: " .. vObj.Name,
+                                Color = Color3.fromRGB(65, 205, 255)
+                            }
+                        end
+                    end
+                end
+
+                local logoutFolder = Workspace:FindFirstChild("LogoutBodies")
+                if logoutFolder then
+                    for _, bObj in ipairs(logoutFolder:GetChildren()) do
+                        if bObj:IsA("Model") or bObj:IsA("BasePart") then
+                            local part = bObj:IsA("BasePart") and bObj or bObj:FindFirstChildWhichIsA("BasePart", true)
+                            newExtras[bObj] = {
+                                Model = bObj,
+                                Part = part,
+                                Name = "ร่างสลบ: " .. bObj.Name,
+                                Color = Color3.fromRGB(255, 145, 55)
+                            }
+                        end
+                    end
+                end
+
+                for _, obj in ipairs(Workspace:GetChildren()) do
+                    if obj.Name == "PlacedShield" and (obj:IsA("Model") or obj:IsA("BasePart")) then
+                        local part = obj:IsA("BasePart") and obj or obj:FindFirstChildWhichIsA("BasePart", true)
+                        newExtras[obj] = {
+                            Model = obj,
+                            Part = part,
+                            Name = "โล่ตั้งพื้น",
+                            Color = Color3.fromRGB(185, 130, 255)
+                        }
+                    end
+                end
+            end
+
+            ActiveEntities = newEntities
+            DroppedItemEntries = newItems
+            ExtraObjectEntries = newExtras
+            task.wait(0.28)
+        end
+    end
+end)
+
+-- ==========================================
+-- STEALTH INDIRECT OVERLAYS (ZERO WORKSPACE FOOTPRINT + ANTI-SWAY DEADZONE + DIRTY CACHE)
+-- ==========================================
+
+-- 1. Fullscreen ViewportFrame for 3D Silhouette Mirroring
+local ViewportESP = Instance.new("ViewportFrame")
+ViewportESP.Name = "ProScriptViewportESP"
+ViewportESP.Parent = ScreenGui
+ViewportESP.BackgroundTransparency = 1
+ViewportESP.Size = UDim2.new(1, 0, 1, 0)
+ViewportESP.ImageTransparency = 0.35
+ViewportESP.Ambient = Color3.fromRGB(255, 255, 255)
+ViewportESP.LightColor = Color3.fromRGB(255, 255, 255)
+ViewportESP.LightDirection = Vector3.new(0, -1, 0)
+ViewportESP.ZIndex = 10
+ViewportESP.Visible = false
+
+-- 2. Fullscreen HUD Layer for Stabilized 2D Boxes, Tracers, LookLines & HeadDots
+local ESPOverlayFrame = Instance.new("Frame")
+ESPOverlayFrame.Name = "ProScriptESPOverlay"
+ESPOverlayFrame.Parent = ScreenGui
+ESPOverlayFrame.BackgroundTransparency = 1
+ESPOverlayFrame.Size = UDim2.new(1, 0, 1, 0)
+ESPOverlayFrame.ZIndex = 12
+
+-- 3. Draggable 2D Tactical Mini-Radar (Top-Right Corner, Clamped to Screen)
+local RadarFrame = Instance.new("Frame")
+RadarFrame.Name = "ProScriptRadar"
+RadarFrame.Parent = ScreenGui
+RadarFrame.BackgroundColor3 = Theme.Background
+RadarFrame.BackgroundTransparency = 0.22
+RadarFrame.Position = UDim2.new(1, -154, 0, 24)
+RadarFrame.Size = UDim2.new(0, 132, 0, 132)
+RadarFrame.Visible = false
+RadarFrame.ZIndex = 90
+_tblInsert(ThemeElements.MainBg, RadarFrame)
+
+do
+    local RadarCorner = Instance.new("UICorner")
+    RadarCorner.CornerRadius = UDim.new(1, 0)
+    RadarCorner.Parent = RadarFrame
+
+    local RadarStroke = Instance.new("UIStroke")
+    RadarStroke.Color = Theme.AccentLight
+    RadarStroke.Thickness = 1.6
+    RadarStroke.Transparency = 0.25
+    RadarStroke.Parent = RadarFrame
+
+    local RadarCrossH = Instance.new("Frame")
+    RadarCrossH.Parent = RadarFrame
+    RadarCrossH.AnchorPoint = Vector2.new(0.5, 0.5)
+    RadarCrossH.Position = UDim2.new(0.5, 0, 0.5, 0)
+    RadarCrossH.Size = UDim2.new(0.86, 0, 0, 1)
+    RadarCrossH.BackgroundColor3 = Theme.Stroke
+    RadarCrossH.BackgroundTransparency = 0.45
+    RadarCrossH.BorderSizePixel = 0
+    RadarCrossH.ZIndex = 91
+
+    local RadarCrossV = Instance.new("Frame")
+    RadarCrossV.Parent = RadarFrame
+    RadarCrossV.AnchorPoint = Vector2.new(0.5, 0.5)
+    RadarCrossV.Position = UDim2.new(0.5, 0, 0.5, 0)
+    RadarCrossV.Size = UDim2.new(0, 1, 0.86, 0)
+    RadarCrossV.BackgroundColor3 = Theme.Stroke
+    RadarCrossV.BackgroundTransparency = 0.45
+    RadarCrossV.BorderSizePixel = 0
+    RadarCrossV.ZIndex = 91
+
+    local RadarCenterDot = Instance.new("Frame")
+    RadarCenterDot.Parent = RadarFrame
+    RadarCenterDot.AnchorPoint = Vector2.new(0.5, 0.5)
+    RadarCenterDot.Position = UDim2.new(0.5, 0, 0.5, 0)
+    RadarCenterDot.Size = UDim2.new(0, 6, 0, 6)
+    RadarCenterDot.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    RadarCenterDot.BorderSizePixel = 0
+    RadarCenterDot.ZIndex = 93
+
+    local RadarCenterCorner = Instance.new("UICorner")
+    RadarCenterCorner.CornerRadius = UDim.new(1, 0)
+    RadarCenterCorner.Parent = RadarCenterDot
+end
+
+MakeDraggable(RadarFrame, RadarFrame, nil, true)
+
+-- Viewport Resize Listener (Re-scales MainFrame and keeps OpenButton/Radar inside viewport)
+TrackConnection(Camera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+    BaseScale = GetResponsiveBaseScale()
+    if MainFrame.Visible then
+        MainScale.Scale = BaseScale
+    end
+    ClampWidgetToViewport(OpenButton, 8)
+    ClampWidgetToViewport(RadarFrame, 8)
+end))
+
+-- Helper: Draw a 2D Line on HUD Frame without creating Workspace objects
+local function UpdateHudLine(lineFrame, x1, y1, x2, y2, thickness, color)
+    local dx = x2 - x1
+    local dy = y2 - y1
+    local len = _mathSqrt(dx * dx + dy * dy)
+    if len < 1 then
+        if lineFrame.Visible then lineFrame.Visible = false end
+        return
+    end
+    lineFrame.Position = UDim2.new(0, (x1 + x2) * 0.5, 0, (y1 + y2) * 0.5)
+    lineFrame.Size = UDim2.new(0, len, 0, thickness)
+    lineFrame.Rotation = _mathDeg(_mathAtan2(dy, dx))
+    if lineFrame.BackgroundColor3 ~= color then
+        lineFrame.BackgroundColor3 = color
+    end
+    if not lineFrame.Visible then
+        lineFrame.Visible = true
+    end
+end
+
+local OverheadCache = {}
+local TagCache = {}
+
+local function CreateStealthEntityUI(modelKey)
+    local bbg = Instance.new("BillboardGui")
+    bbg.Name = "ProScriptOverhead"
+    bbg.Parent = ScreenGui
+    bbg.AlwaysOnTop = true
+    bbg.ResetOnSpawn = false
+    bbg.LightInfluence = 0
+    bbg.Size = UDim2.new(0, 220, 0, 44)
+    bbg.StudsOffsetWorldSpace = Vector3.new(0, 3.15, 0)
+    bbg.MaxDistance = Config.ESPMaxDist / 0.28
+    bbg.Enabled = false
+
+    local nameLbl = Instance.new("TextLabel")
+    nameLbl.Parent = bbg
+    nameLbl.BackgroundTransparency = 1
+    nameLbl.Position = UDim2.new(0, 0, 0, 0)
+    nameLbl.Size = UDim2.new(1, 0, 0, 16)
+    nameLbl.Font = Typography.FontBold
+    nameLbl.TextColor3 = ActiveESPColor
+    nameLbl.TextStrokeTransparency = 0.15
+    nameLbl.TextSize = 12
+    nameLbl.Visible = false
+
+    local hbBg = Instance.new("Frame")
+    hbBg.Parent = bbg
+    hbBg.AnchorPoint = Vector2.new(0.5, 0)
+    hbBg.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+    hbBg.BorderSizePixel = 0
+    hbBg.Position = UDim2.new(0.5, 0, 0, 18)
+    hbBg.Size = UDim2.new(0, 62, 0, 4)
+    hbBg.Visible = false
+
+    local hbCorner = Instance.new("UICorner")
+    hbCorner.CornerRadius = UDim.new(1, 0)
+    hbCorner.Parent = hbBg
+
+    local hbFill = Instance.new("Frame")
+    hbFill.Parent = hbBg
+    hbFill.BackgroundColor3 = Theme.AccentLight
+    hbFill.BorderSizePixel = 0
+    hbFill.Size = UDim2.new(1, 0, 1, 0)
+
+    local hbFillCorner = Instance.new("UICorner")
+    hbFillCorner.CornerRadius = UDim.new(1, 0)
+    hbFillCorner.Parent = hbFill
+
+    local wepLbl = Instance.new("TextLabel")
+    wepLbl.Parent = bbg
+    wepLbl.BackgroundTransparency = 1
+    wepLbl.Position = UDim2.new(0, 0, 0, 24)
+    wepLbl.Size = UDim2.new(1, 0, 0, 14)
+    wepLbl.Font = Typography.FontMedium
+    wepLbl.TextColor3 = Color3.fromRGB(230, 240, 235)
+    wepLbl.TextStrokeTransparency = 0.2
+    wepLbl.TextSize = 11
+    wepLbl.Visible = false
+
+    local boxFrame = Instance.new("Frame")
+    boxFrame.Parent = ESPOverlayFrame
+    boxFrame.BackgroundColor3 = ActiveESPColor
+    boxFrame.BackgroundTransparency = 0.90
+    boxFrame.BorderSizePixel = 0
+    boxFrame.Visible = false
+    boxFrame.ZIndex = 13
+
+    local boxStroke = Instance.new("UIStroke")
+    boxStroke.Color = ActiveESPColor
+    boxStroke.Thickness = Config.ESPThickness
+    boxStroke.Transparency = 0.05
+    boxStroke.Parent = boxFrame
+
+    local tracerLine = Instance.new("Frame")
+    tracerLine.Parent = ESPOverlayFrame
+    tracerLine.AnchorPoint = Vector2.new(0.5, 0.5)
+    tracerLine.BorderSizePixel = 0
+    tracerLine.BackgroundColor3 = ActiveESPColor
+    tracerLine.BackgroundTransparency = 0.15
+    tracerLine.Visible = false
+    tracerLine.ZIndex = 12
+
+    local lookLine = Instance.new("Frame")
+    lookLine.Parent = ESPOverlayFrame
+    lookLine.AnchorPoint = Vector2.new(0.5, 0.5)
+    lookLine.BorderSizePixel = 0
+    lookLine.BackgroundColor3 = Color3.fromRGB(255, 235, 90)
+    lookLine.BackgroundTransparency = 0.1
+    lookLine.Visible = false
+    lookLine.ZIndex = 14
+
+    local headDot = Instance.new("Frame")
+    headDot.Parent = ESPOverlayFrame
+    headDot.AnchorPoint = Vector2.new(0.5, 0.5)
+    headDot.Size = UDim2.new(0, 7, 0, 7)
+    headDot.BackgroundColor3 = ActiveESPColor
+    headDot.BorderSizePixel = 0
+    headDot.Visible = false
+    headDot.ZIndex = 15
+
+    local hdc = Instance.new("UICorner")
+    hdc.CornerRadius = UDim.new(1, 0)
+    hdc.Parent = headDot
+
+    local hds = Instance.new("UIStroke")
+    hds.Color = Color3.fromRGB(255, 255, 255)
+    hds.Thickness = 1
+    hds.Parent = headDot
+
+    local radarDot = Instance.new("Frame")
+    radarDot.Parent = RadarFrame
+    radarDot.AnchorPoint = Vector2.new(0.5, 0.5)
+    radarDot.Size = UDim2.new(0, 6, 0, 6)
+    radarDot.BackgroundColor3 = ActiveESPColor
+    radarDot.BorderSizePixel = 0
+    radarDot.Visible = false
+    radarDot.ZIndex = 92
+
+    local rdc = Instance.new("UICorner")
+    rdc.CornerRadius = UDim.new(1, 0)
+    rdc.Parent = radarDot
+
+    local silPart = Instance.new("Part")
+    silPart.Name = "ProxyRig"
+    silPart.Anchored = true
+    silPart.CanCollide = false
+    silPart.Material = Enum.Material.Neon
+    silPart.Size = Vector3.new(2.2, 5.2, 1.2)
+    silPart.Color = ActiveESPColor
+    silPart.Transparency = 1
+    silPart.Parent = ViewportESP
+
+    OverheadCache[modelKey] = {
+        BBG = bbg,
+        NameLbl = nameLbl,
+        HealthBG = hbBg,
+        HealthFill = hbFill,
+        WeaponLbl = wepLbl,
+        BoxFrame = boxFrame,
+        BoxStroke = boxStroke,
+        TracerLine = tracerLine,
+        LookLine = lookLine,
+        HeadDot = headDot,
+        RadarDot = radarDot,
+        SilPart = silPart,
+        SmoothedPos = nil,
+        LastMeters = -1,
+        LastColor = nil,
+        LastThickness = -1
+    }
+end
+
+local function DestroyStealthEntityUI(modelKey)
+    local ui = OverheadCache[modelKey]
+    if not ui then return end
+    pcall(function() if ui.BBG then ui.BBG:Destroy() end end)
+    pcall(function() if ui.BoxFrame then ui.BoxFrame:Destroy() end end)
+    pcall(function() if ui.TracerLine then ui.TracerLine:Destroy() end end)
+    pcall(function() if ui.LookLine then ui.LookLine:Destroy() end end)
+    pcall(function() if ui.HeadDot then ui.HeadDot:Destroy() end end)
+    pcall(function() if ui.RadarDot then ui.RadarDot:Destroy() end end)
+    pcall(function() if ui.SilPart then ui.SilPart:Destroy() end end)
+    OverheadCache[modelKey] = nil
+end
+
+local function CreateFloatingTag3D(objKey)
+    local bbg = Instance.new("BillboardGui")
+    bbg.Name = "ProScriptTag"
+    bbg.Parent = ScreenGui
+    bbg.AlwaysOnTop = true
+    bbg.ResetOnSpawn = false
+    bbg.LightInfluence = 0
+    bbg.Size = UDim2.new(0, 220, 0, 18)
+    bbg.StudsOffsetWorldSpace = Vector3.new(0, 1.35, 0)
+    bbg.MaxDistance = Config.ESPMaxDist / 0.28
+    bbg.Enabled = false
+
+    local tag = Instance.new("TextLabel")
+    tag.Parent = bbg
+    tag.BackgroundTransparency = 1
+    tag.Size = UDim2.new(1, 0, 1, 0)
+    tag.Font = Typography.FontBold
+    tag.TextColor3 = Color3.fromRGB(255, 215, 55)
+    tag.TextStrokeTransparency = 0.15
+    tag.TextSize = 12
+
+    TagCache[objKey] = {BBG = bbg, Label = tag, LastMeters = -1}
+end
+
+-- Fast Slide, Fast Car & Fly Physics Loop
+local FlyBV, FlyBG = nil, nil
+
+TrackConnection(RunService.RenderStepped:Connect(function()
+    if not ScreenGui.Parent then return end
+    if not (Config.FastSlide or Config.FastCar or Config.FlyMode or FlyBV or FlyBG) then return end
+
+    Camera = Workspace.CurrentCamera
+    if not Camera then return end
+
+    local myChar, myHum, myHrp = GetLocalAnatomy()
+    if myChar and myHrp then
+        if Config.FastSlide and (not myHum or not myHum.SeatPart) then
+            local moveDir = GetActiveMoveDirection(myHum)
+            if moveDir.Magnitude > 0.02 then
+                local isSliding = isSlideKeyHeld
+                    or (myHum and myHum.HipHeight < 1.2 and myHum.RigType == Enum.HumanoidRigType.R15)
+                    or myHrp:FindFirstChildOfClass("BodyVelocity")
+                    or myHrp:FindFirstChildOfClass("LinearVelocity")
+                if isSliding then
+                    local slideVec = moveDir * Config.SlideSpeed
+                    myHrp.AssemblyLinearVelocity = Vector3.new(slideVec.X, myHrp.AssemblyLinearVelocity.Y, slideVec.Z)
+                end
+            end
+        end
+
+        local seat = myHum and myHum.SeatPart
+        if Config.FastCar and seat and seat:IsA("BasePart") then
+            if seat:IsA("VehicleSeat") then
+                seat.MaxSpeed = Config.CarSpeed
+                seat.Torque = _mathMax(seat.Torque, 55000)
+                if _mathAbs(seat.ThrottleFloat) > 0.05 then
+                    local forwardDir = seat.CFrame.LookVector * seat.ThrottleFloat
+                    local currentVel = seat.AssemblyLinearVelocity
+                    local targetVel = forwardDir * Config.CarSpeed
+                    seat.AssemblyLinearVelocity = currentVel:Lerp(Vector3.new(targetVel.X, currentVel.Y, targetVel.Z), 0.18)
+                end
+            else
+                local moveDir = GetActiveMoveDirection(myHum)
+                if moveDir.Magnitude > 0.02 then
+                    local moveVel = moveDir * Config.CarSpeed
+                    seat.AssemblyLinearVelocity = seat.AssemblyLinearVelocity:Lerp(Vector3.new(moveVel.X, seat.AssemblyLinearVelocity.Y, moveVel.Z), 0.18)
+                end
+            end
+        end
+
+        if Config.FlyMode then
+            if not FlyBV or FlyBV.Parent ~= myHrp then
+                FlyBV = Instance.new("BodyVelocity")
+                FlyBV.MaxForce = Vector3.new(9e9, 9e9, 9e9)
+                FlyBV.Velocity = Vector3.zero
+                FlyBV.Parent = myHrp
+            end
+            if not FlyBG or FlyBG.Parent ~= myHrp then
+                FlyBG = Instance.new("BodyGyro")
+                FlyBG.MaxTorque = Vector3.new(9e9, 9e9, 9e9)
+                FlyBG.P = 9e4
+                FlyBG.Parent = myHrp
+            end
+            if myHum then myHum.PlatformStand = true end
+            FlyBG.CFrame = Camera.CFrame
+
+            local moveDir = GetActiveMoveDirection(myHum)
+            local verticalBoost = 0
+            if UserInputService:IsKeyDown(Enum.KeyCode.Space) or MobileFlyUpHeld then
+                verticalBoost = 1
+            elseif UserInputService:IsKeyDown(Enum.KeyCode.LeftControl) or UserInputService:IsKeyDown(Enum.KeyCode.C) or MobileFlyDownHeld then
+                verticalBoost = -1
+            end
+
+            if moveDir.Magnitude > 0.02 or verticalBoost ~= 0 then
+                local camLook = Camera.CFrame.LookVector
+                local camRight = Camera.CFrame.RightVector
+                local flatLook = Vector3.new(camLook.X, 0, camLook.Z)
+                local forwardDot = (flatLook.Magnitude > 0.01) and moveDir:Dot(flatLook.Unit) or 0
+                local rightDot = moveDir:Dot(Vector3.new(camRight.X, 0, camRight.Z).Unit)
+                local flyDir = (camLook * forwardDot + camRight * rightDot) + Vector3.new(0, verticalBoost, 0)
+                if flyDir.Magnitude > 0.01 then
+                    FlyBV.Velocity = flyDir.Unit * Config.FlySpeed
+                else
+                    FlyBV.Velocity = moveDir.Unit * Config.FlySpeed
+                end
+            else
+                FlyBV.Velocity = Vector3.zero
+            end
+        else
+            if FlyBV then FlyBV:Destroy() FlyBV = nil end
+            if FlyBG then FlyBG:Destroy() FlyBG = nil end
+            if myHum and myHum.PlatformStand then
+                myHum.PlatformStand = false
+            end
+        end
+    end
+end))
+
+-- ==========================================
+-- STEALTH INDIRECT ESP RENDERER (0% IDLE CPU + DIRTY-FLAG CACHE + PRE-ALLOCATED VECTORS)
+-- ==========================================
+local VEC_TOP_OFFSET = Vector3.new(0, 2.65, 0)
+local VEC_BOT_OFFSET = Vector3.new(0, 2.95, 0)
+local VEC_LOOK_OFFSET = Vector3.new(0, 2.1, 0)
+local LOOK_COLOR = Color3.fromRGB(255, 235, 90)
+local ITEM_COLOR = Color3.fromRGB(255, 215, 55)
+
+local WasESPMasterOn = false
+local TagUpdateCounter = 0
+
+TrackConnection(RunService.Heartbeat:Connect(function()
+    if not ScreenGui.Parent then return end
+
+    -- Instant 0% CPU early exit when ESP is off
+    if not Config.ESPMaster then
+        if WasESPMasterOn then
+            WasESPMasterOn = false
+            ViewportESP.Visible = false
+            RadarFrame.Visible = false
+            for modelKey, _ in pairs(OverheadCache) do
+                DestroyStealthEntityUI(modelKey)
+            end
+            for objKey, tagEntry in pairs(TagCache) do
+                pcall(function() tagEntry.BBG:Destroy() end)
+                TagCache[objKey] = nil
+            end
+        end
+        return
+    end
+    WasESPMasterOn = true
+
+    Camera = Workspace.CurrentCamera
+    if not Camera then return end
+
+    local _, _, myHrp = GetLocalAnatomy()
+    local refOrigin = (myHrp and myHrp.Parent and myHrp.Position) or Camera.CFrame.Position
+    local maxStuds = Config.ESPMaxDist / 0.28
+    local vpSize = Camera.ViewportSize
+    local tracerOriginX = vpSize.X * 0.5
+    local tracerOriginY = (Config.ESPTracerOrigin == "กลางจอ") and (vpSize.Y * 0.5) or (vpSize.Y - 10)
+
+    local showSil = Config.ESPSilhouette
+    if ViewportESP.Visible ~= showSil then ViewportESP.Visible = showSil end
+    if showSil then ViewportESP.CurrentCamera = Camera end
+
+    local showRadar = Config.ESPRadar
+    if RadarFrame.Visible ~= showRadar then RadarFrame.Visible = showRadar end
+
+    local cosYaw, sinYaw = 0, 0
+    if showRadar then
+        local camLook = Camera.CFrame.LookVector
+        local camYaw = _mathAtan2(-camLook.X, -camLook.Z)
+        cosYaw = _mathCos(camYaw)
+        sinYaw = _mathSin(camYaw)
+    end
+
+    local visitedModels = {}
+
+    for model, entity in pairs(ActiveEntities) do
+        if model and model.Parent then
+            visitedModels[model] = true
+            local ui = OverheadCache[model]
+            if not ui then
+                CreateStealthEntityUI(model)
+                ui = OverheadCache[model]
+            end
+
+            local hum = entity.Humanoid
+            local shouldRenderEntity = entity.IsEnemy and ((not entity.IsNPC) or Config.ESPZombies)
+            local anchorPart = (entity.Torso and entity.Torso.Parent and entity.Torso)
+                or (entity.Root and entity.Root.Parent and entity.Root)
+                or (entity.Head and entity.Head.Parent and entity.Head)
+
+            if shouldRenderEntity and anchorPart and IsModelAlive(model, hum) then
+                local rawPos = anchorPart.Position
+                if not ui.SmoothedPos or (rawPos - ui.SmoothedPos).Magnitude > 14 then
+                    ui.SmoothedPos = rawPos
+                elseif (rawPos - ui.SmoothedPos).Magnitude > 0.28 then
+                    ui.SmoothedPos = ui.SmoothedPos:Lerp(rawPos, 0.45)
+                end
+
+                local stablePos = ui.SmoothedPos
+                local worldDist = (stablePos - refOrigin).Magnitude
+                local meters = _mathFloor(worldDist * 0.28)
+
+                if meters <= Config.ESPMaxDist then
+                    local activeColor = GetActiveESPColor(entity)
+                    local thickness = Config.ESPThickness
+                    local colorChanged = (ui.LastColor ~= activeColor)
+                    local thickChanged = (ui.LastThickness ~= thickness)
+                    local distChanged = (ui.LastMeters ~= meters)
+
+                    ui.LastColor = activeColor
+                    ui.LastThickness = thickness
+                    ui.LastMeters = meters
+
+                    -- 1. Stabilized WorldSpace Overhead Info
+                    local showOverhead = Config.ESPNameDist or Config.ESPHealth or Config.ESPWeapon
+                    if ui.BBG.Adornee ~= anchorPart then ui.BBG.Adornee = anchorPart end
+                    if ui.BBG.MaxDistance ~= maxStuds then ui.BBG.MaxDistance = maxStuds end
+                    if ui.BBG.Enabled ~= showOverhead then ui.BBG.Enabled = showOverhead end
+
+                    if Config.ESPNameDist then
+                        if not ui.NameLbl.Visible then ui.NameLbl.Visible = true end
+                        if colorChanged then ui.NameLbl.TextColor3 = activeColor end
+                        if distChanged then
+                            ui.NameLbl.Text = _strFormat("%s (%d ม.)", entity.Name, meters)
+                        end
+                    elseif ui.NameLbl.Visible then
+                        ui.NameLbl.Visible = false
+                    end
+
+                    if Config.ESPHealth then
+                        if not ui.HealthBG.Visible then ui.HealthBG.Visible = true end
+                        local curHp = (hum and hum.Health) or (model:GetAttribute("Health")) or (model:GetAttribute("HP")) or 100
+                        local maxHp = (hum and hum.MaxHealth) or (model:GetAttribute("MaxHealth")) or 100
+                        local hpRatio = _mathClamp(curHp / _mathMax(maxHp, 1), 0, 1)
+                        ui.HealthFill.Size = UDim2.new(hpRatio, 0, 1, 0)
+                        ui.HealthFill.BackgroundColor3 = Color3.fromRGB(255 * (1 - hpRatio), 255 * hpRatio, 65)
+                    elseif ui.HealthBG.Visible then
+                        ui.HealthBG.Visible = false
+                    end
+
+                    if Config.ESPWeapon and entity.Weapon then
+                        if not ui.WeaponLbl.Visible then ui.WeaponLbl.Visible = true end
+                        local wepStr = tostring(entity.Weapon)
+                        if ui.WeaponLbl.Text ~= wepStr then ui.WeaponLbl.Text = wepStr end
+                    elseif ui.WeaponLbl.Visible then
+                        ui.WeaponLbl.Visible = false
+                    end
+
+                    -- 2. ViewportFrame 3D Silhouette Proxy
+                    if showSil and ui.SilPart then
+                        if colorChanged then ui.SilPart.Color = activeColor end
+                        if ui.SilPart.Transparency ~= 0.2 then ui.SilPart.Transparency = 0.2 end
+                        ui.SilPart.CFrame = CFrame.new(stablePos) * anchorPart.CFrame.Rotation
+                    elseif ui.SilPart and ui.SilPart.Transparency ~= 1 then
+                        ui.SilPart.Transparency = 1
+                    end
+
+                    -- 3. 2D Tactical Radar Blip
+                    if showRadar then
+                        local relX = stablePos.X - refOrigin.X
+                        local relZ = stablePos.Z - refOrigin.Z
+                        local rotX = relX * cosYaw - relZ * sinYaw
+                        local rotZ = relX * sinYaw + relZ * cosYaw
+                        local radarScale = 56 / _mathMax(Config.ESPMaxDist, 100)
+                        local blipX = rotX * 0.28 * radarScale
+                        local blipY = rotZ * 0.28 * radarScale
+                        local mag = _mathSqrt(blipX * blipX + blipY * blipY)
+                        if mag > 56 then
+                            blipX = (blipX / mag) * 56
+                            blipY = (blipY / mag) * 56
+                        end
+                        ui.RadarDot.Position = UDim2.new(0.5, blipX, 0.5, blipY)
+                        if colorChanged then ui.RadarDot.BackgroundColor3 = activeColor end
+                        if not ui.RadarDot.Visible then ui.RadarDot.Visible = true end
+                    elseif ui.RadarDot.Visible then
+                        ui.RadarDot.Visible = false
+                    end
+
+                    -- 4. Stabilized 2D Box, Tracer, HeadDot & LookLine
+                    local needProjection = Config.ESPBox2D or Config.ESPTracer or Config.ESPHeadDot or Config.ESPLookLine
+                    if needProjection then
+                        local topPt, topVis = Camera:WorldToViewportPoint(stablePos + VEC_TOP_OFFSET)
+                        local botPt, botVis = Camera:WorldToViewportPoint(stablePos - VEC_BOT_OFFSET)
+                        local centerPt, centerVis = Camera:WorldToViewportPoint(stablePos)
+
+                        if centerVis and centerPt.Z > 0 and (topVis or botVis) then
+                            local boxH = _mathMax(_mathAbs(botPt.Y - topPt.Y), 10)
+                            local boxW = boxH * 0.58
+
+                            if Config.ESPBox2D then
+                                ui.BoxFrame.Position = UDim2.new(0, centerPt.X - boxW * 0.5, 0, topPt.Y)
+                                ui.BoxFrame.Size = UDim2.new(0, boxW, 0, boxH)
+                                if colorChanged then
+                                    ui.BoxFrame.BackgroundColor3 = activeColor
+                                    ui.BoxStroke.Color = activeColor
+                                end
+                                if thickChanged then ui.BoxStroke.Thickness = thickness end
+                                if not ui.BoxFrame.Visible then ui.BoxFrame.Visible = true end
+                            elseif ui.BoxFrame.Visible then
+                                ui.BoxFrame.Visible = false
+                            end
+
+                            if Config.ESPTracer then
+                                UpdateHudLine(ui.TracerLine, tracerOriginX, tracerOriginY, centerPt.X, botPt.Y, thickness, activeColor)
+                            elseif ui.TracerLine.Visible then
+                                ui.TracerLine.Visible = false
+                            end
+
+                            if Config.ESPHeadDot then
+                                local headScreenY = topPt.Y + (boxH * 0.14)
+                                ui.HeadDot.Position = UDim2.new(0, centerPt.X, 0, headScreenY)
+                                if colorChanged then ui.HeadDot.BackgroundColor3 = activeColor end
+                                if not ui.HeadDot.Visible then ui.HeadDot.Visible = true end
+                            elseif ui.HeadDot.Visible then
+                                ui.HeadDot.Visible = false
+                            end
+
+                            if Config.ESPLookLine then
+                                local lookOrigin = stablePos + VEC_LOOK_OFFSET
+                                local lookEndWorld = lookOrigin + (anchorPart.CFrame.LookVector * 6)
+                                local lookStartScreen = Camera:WorldToViewportPoint(lookOrigin)
+                                local lookEndScreen, lookEndVis = Camera:WorldToViewportPoint(lookEndWorld)
+                                if lookEndVis and lookEndScreen.Z > 0 then
+                                    UpdateHudLine(ui.LookLine, lookStartScreen.X, lookStartScreen.Y, lookEndScreen.X, lookEndScreen.Y, _mathMax(1, thickness * 0.8), LOOK_COLOR)
+                                elseif ui.LookLine.Visible then
+                                    ui.LookLine.Visible = false
+                                end
+                            elseif ui.LookLine.Visible then
+                                ui.LookLine.Visible = false
+                            end
+                        else
+                            if ui.BoxFrame.Visible then ui.BoxFrame.Visible = false end
+                            if ui.TracerLine.Visible then ui.TracerLine.Visible = false end
+                            if ui.HeadDot.Visible then ui.HeadDot.Visible = false end
+                            if ui.LookLine.Visible then ui.LookLine.Visible = false end
+                        end
+                    else
+                        if ui.BoxFrame.Visible then ui.BoxFrame.Visible = false end
+                        if ui.TracerLine.Visible then ui.TracerLine.Visible = false end
+                        if ui.HeadDot.Visible then ui.HeadDot.Visible = false end
+                        if ui.LookLine.Visible then ui.LookLine.Visible = false end
+                    end
+                else
+                    if ui.BBG.Enabled then ui.BBG.Enabled = false end
+                    if ui.BoxFrame.Visible then ui.BoxFrame.Visible = false end
+                    if ui.TracerLine.Visible then ui.TracerLine.Visible = false end
+                    if ui.HeadDot.Visible then ui.HeadDot.Visible = false end
+                    if ui.LookLine.Visible then ui.LookLine.Visible = false end
+                    if ui.RadarDot.Visible then ui.RadarDot.Visible = false end
+                    if ui.SilPart and ui.SilPart.Transparency ~= 1 then ui.SilPart.Transparency = 1 end
+                end
+            else
+                if ui.BBG.Enabled then ui.BBG.Enabled = false end
+                if ui.BoxFrame.Visible then ui.BoxFrame.Visible = false end
+                if ui.TracerLine.Visible then ui.TracerLine.Visible = false end
+                if ui.HeadDot.Visible then ui.HeadDot.Visible = false end
+                if ui.LookLine.Visible then ui.LookLine.Visible = false end
+                if ui.RadarDot.Visible then ui.RadarDot.Visible = false end
+                if ui.SilPart and ui.SilPart.Transparency ~= 1 then ui.SilPart.Transparency = 1 end
+            end
+        end
+    end
+
+    for modelKey, _ in pairs(OverheadCache) do
+        if not visitedModels[modelKey] or not modelKey.Parent then
+            DestroyStealthEntityUI(modelKey)
+        end
+    end
+
+    -- 3D BillboardGui Tags for Dropped Items & Map Extras (Throttled every 3 frames since BillboardGui tracks 3D natively)
+    TagUpdateCounter = TagUpdateCounter + 1
+    if TagUpdateCounter >= 3 then
+        TagUpdateCounter = 0
+        local visitedTags = {}
+
+        if Config.ESPItems then
+            for itemObj, itemData in pairs(DroppedItemEntries) do
+                if itemObj and itemObj.Parent then
+                    local adornee = (itemData.Part and itemData.Part.Parent and itemData.Part) or itemObj
+                    local pos = GetObjectWorldPosition(itemObj, itemData.Part)
+                    if pos then
+                        visitedTags[itemObj] = true
+                        local tagEntry = TagCache[itemObj]
+                        if not tagEntry then
+                            CreateFloatingTag3D(itemObj)
+                            tagEntry = TagCache[itemObj]
+                        end
+                        local distMeters = _mathFloor((pos - refOrigin).Magnitude * 0.28)
+                        if distMeters <= Config.ESPMaxDist then
+                            if tagEntry.BBG.Adornee ~= adornee then tagEntry.BBG.Adornee = adornee end
+                            if tagEntry.BBG.MaxDistance ~= maxStuds then tagEntry.BBG.MaxDistance = maxStuds end
+                            if not tagEntry.BBG.Enabled then tagEntry.BBG.Enabled = true end
+                            if tagEntry.LastMeters ~= distMeters then
+                                tagEntry.LastMeters = distMeters
+                                tagEntry.Label.TextColor3 = ITEM_COLOR
+                                tagEntry.Label.Text = _strFormat("ของดรอป: %s (%d ม.)", itemData.Name, distMeters)
+                            end
+                        elseif tagEntry.BBG.Enabled then
+                            tagEntry.BBG.Enabled = false
+                        end
+                    end
+                end
+            end
+        end
+
+        if Config.ESPExtras then
+            for extraObj, extraData in pairs(ExtraObjectEntries) do
+                if extraObj and extraObj.Parent then
+                    local adornee = (extraData.Part and extraData.Part.Parent and extraData.Part) or extraObj
+                    local pos = GetObjectWorldPosition(extraObj, extraData.Part)
+                    if pos then
+                        visitedTags[extraObj] = true
+                        local tagEntry = TagCache[extraObj]
+                        if not tagEntry then
+                            CreateFloatingTag3D(extraObj)
+                            tagEntry = TagCache[extraObj]
+                        end
+                        local distMeters = _mathFloor((pos - refOrigin).Magnitude * 0.28)
+                        if distMeters <= Config.ESPMaxDist then
+                            if tagEntry.BBG.Adornee ~= adornee then tagEntry.BBG.Adornee = adornee end
+                            if tagEntry.BBG.MaxDistance ~= maxStuds then tagEntry.BBG.MaxDistance = maxStuds end
+                            if not tagEntry.BBG.Enabled then tagEntry.BBG.Enabled = true end
+                            if tagEntry.LastMeters ~= distMeters then
+                                tagEntry.LastMeters = distMeters
+                                tagEntry.Label.TextColor3 = extraData.Color
+                                tagEntry.Label.Text = _strFormat("%s (%d ม.)", extraData.Name, distMeters)
+                            end
+                        elseif tagEntry.BBG.Enabled then
+                            tagEntry.BBG.Enabled = false
+                        end
+                    end
+                end
+            end
+        end
+
+        for objKey, tagEntry in pairs(TagCache) do
+            if not visitedTags[objKey] or not objKey.Parent then
+                pcall(function() tagEntry.BBG:Destroy() end)
+                TagCache[objKey] = nil
+            end
+        end
+    end
+end))
+
+-- ==========================================
+-- STEALTH HIGHLIGHT CHAMS MANAGER (STORED IN gethui, ZERO WORKSPACE INSTANCES)
+-- ==========================================
+local HLFolder = Instance.new("Folder")
+HLFolder.Name = "ProScriptStealthChams"
+HLFolder.Parent = ScreenGui
+
+local ActiveHighlights = {}
+
+local function SetModelHighlight(targetModel, color, enabled)
+    if not targetModel or not targetModel.Parent then return end
+    local hl = ActiveHighlights[targetModel]
+
+    if enabled then
+        if not hl or not hl.Parent then
+            hl = Instance.new("Highlight")
+            hl.Name = "StealthHL"
+            hl.FillTransparency = 0.52
+            hl.OutlineTransparency = 0.0
+            hl.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+            hl.Adornee = targetModel
+            hl.Parent = HLFolder
+            ActiveHighlights[targetModel] = hl
+        end
+        if hl.Adornee ~= targetModel then hl.Adornee = targetModel end
+        if hl.FillColor ~= color then
+            hl.FillColor = color
+            hl.OutlineColor = color
+        end
+        if not hl.Enabled then hl.Enabled = true end
+    else
+        if hl then pcall(function() hl:Destroy() end) end
+        ActiveHighlights[targetModel] = nil
+    end
+end
+
+task.spawn(function()
+    while ScreenGui.Parent do
+        if not Config.ESPMaster then
+            if next(ActiveHighlights) ~= nil then
+                for model, _ in pairs(ActiveHighlights) do
+                    SetModelHighlight(model, Color3.new(1, 1, 1), false)
+                end
+            end
+            task.wait(0.35)
+        else
+            local candidates = {}
+            local _, _, myHrp = GetLocalAnatomy()
+            local refPos = (myHrp and myHrp.Parent and myHrp.Position) or (Camera and Camera.CFrame.Position) or Vector3.zero
+
+            for model, entity in pairs(ActiveEntities) do
+                if model and model.Parent and entity.IsEnemy then
+                    local wantChams = (not entity.IsNPC and Config.ESPChams) or (entity.IsNPC and Config.ESPZombies)
+                    if wantChams then
+                        local pos = GetObjectWorldPosition(model, entity.Root)
+                        if pos then
+                            _tblInsert(candidates, {
+                                Model = model,
+                                Color = GetActiveESPColor(entity),
+                                Dist = (pos - refPos).Magnitude
+                            })
+                        end
+                    end
+                end
+            end
+
+            if Config.ESPItems then
+                for itemObj, itemData in pairs(DroppedItemEntries) do
+                    if itemObj and itemObj.Parent then
+                        local pos = GetObjectWorldPosition(itemObj, itemData.Part)
+                        if pos then
+                            _tblInsert(candidates, {
+                                Model = itemObj,
+                                Color = Color3.fromRGB(255, 215, 0),
+                                Dist = (pos - refPos).Magnitude
+                            })
+                        end
+                    end
+                end
+            end
+
+            if Config.ESPExtras then
+                for extraObj, extraData in pairs(ExtraObjectEntries) do
+                    if extraObj and extraObj.Parent then
+                        local pos = GetObjectWorldPosition(extraObj, extraData.Part)
+                        if pos then
+                            _tblInsert(candidates, {
+                                Model = extraObj,
+                                Color = extraData.Color,
+                                Dist = (pos - refPos).Magnitude
+                            })
+                        end
+                    end
+                end
+            end
+
+            _tblSort(candidates, function(a, b)
+                return a.Dist < b.Dist
+            end)
+
+            local keepSet = {}
+            local maxHighlights = _mathMin(#candidates, 30)
+            for i = 1, maxHighlights do
+                local entry = candidates[i]
+                keepSet[entry.Model] = true
+                SetModelHighlight(entry.Model, entry.Color, true)
+            end
+
+            for model, _ in pairs(ActiveHighlights) do
+                if not keepSet[model] or not model.Parent then
+                    SetModelHighlight(model, Color3.new(1, 1, 1), false)
+                end
+            end
+
+            task.wait(0.28)
+        end
+    end
+end)
